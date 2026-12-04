@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millikan – Schwebemethode</title>
+<style>
+  :root { --ink:#1e293b; --accent:#4f46e5; --muted:#64748b; --warn:#b91c1c; --ok:#047857; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; color: var(--ink); background:#f8fafc; }
+  h1 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  h2 { font-size: .95rem; margin: 1rem 0 .3rem; }
+  #wrap { max-width: 32rem; margin: 0 auto; }
+  canvas { width: 100%; background:#0f172a; border:1px solid #cbd5e1; border-radius: 12px; touch-action:none; display:block; }
+  .hintbox { background:#fff; border:1px solid #e2e8f0; border-left:4px solid var(--accent);
+             border-radius:10px; padding:.6rem .8rem; font-size:.84rem; line-height:1.45; margin-bottom:.7rem; }
+  .hintbox ol { margin:.35rem 0 0 1.1rem; padding:0; }
+  .hintbox li { margin:.15rem 0; }
+  .row { display:flex; align-items:center; gap:.6rem; margin:.55rem 0; font-size:.92rem; }
+  .row label { flex:0 0 7rem; }
+  .row input[type=range] { flex:1; accent-color: var(--accent); height:1.6rem; }
+  .row output { flex:0 0 5rem; text-align:right; font-variant-numeric: tabular-nums; font-weight:600; }
+  #stats { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem; font-size:.95rem; }
+  .stat { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:.45rem .7rem; }
+  .stat b { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .btns { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.6rem; }
+  button { padding:.6rem 1rem; border:0; border-radius:10px; background:var(--accent); color:#fff;
+           font-size:.95rem; min-height:2.6rem; cursor:pointer; }
+  button.sec { background:#e2e8f0; color:var(--ink); }
+  button.on { background:var(--ok); }
+  button:disabled { opacity:.45; }
+  #msg { margin-top:.55rem; font-size:.88rem; min-height:1.2rem; font-weight:600; color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; background:#fff; margin-top:.4rem;
+          border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; }
+  th, td { padding:.35rem .5rem; text-align:right; border-bottom:1px solid #eef2f7; font-variant-numeric: tabular-nums; }
+  th { background:#f1f5f9; font-weight:600; }
+  td:first-child, th:first-child { text-align:left; }
+  .hint { color:var(--muted); font-size:.8rem; margin-top:.5rem; line-height:1.45; }
+  .chk { display:flex; align-items:center; gap:.45rem; font-size:.86rem; color:var(--muted); margin-top:.5rem; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>Millikan-Versuch – Schwebemethode</h1>
+
+  <div class="hintbox">
+    <b>So gehst du vor:</b>
+    <ol>
+      <li>Knopf <b>Neues Tröpfchen</b> drücken.</li>
+      <li><b>Feld ein</b> und die Spannung <i>U</i> so einstellen, dass das Tröpfchen <b>stillsteht</b> → <i>U</i> notieren.</li>
+      <li><b>Feld aus</b> und mit der Stoppuhr die <b>Fallzeit von Marke A bis Marke B</b> messen → <i>t</i> notieren.</li>
+      <li><b>Messung übernehmen</b> (schreibt <i>U</i> und <i>t</i> in die Tabelle).</li>
+      <li>Für <b>mindestens 8 verschiedene Tröpfchen</b> wiederholen.</li>
+    </ol>
+  </div>
+
+  <canvas id="c" width="600" height="534"></canvas>
+
+  <h2>Bedienfeld</h2>
+  <div class="btns">
+    <button id="neu">Neues Tröpfchen</button>
+    <button id="feld" class="sec">Feld ein</button>
+  </div>
+
+  <div class="row">
+    <label>Spannung U</label>
+    <input id="U" type="range" min="0" max="600" step="1" value="0">
+    <output id="Uo">U = 0 V</output>
+  </div>
+
+  <div id="stats">
+    <span class="stat">Stoppuhr: <b id="uhr">t = 0,0 s</b></span>
+    <span class="stat">Feld: <b id="feldst">aus</b></span>
+  </div>
+  <div class="btns">
+    <button id="start">Start</button>
+    <button id="stop" class="sec">Stopp</button>
+    <button id="uhrnull" class="sec">Uhr auf 0</button>
+  </div>
+
+  <div id="msg"></div>
+
+  <h2>Messwerte</h2>
+  <table id="tab">
+    <thead><tr><th>Nr.</th><th>U in V</th><th>t in s</th></tr></thead>
+    <tbody><tr><td colspan="3" style="text-align:center;color:#94a3b8">noch keine Messung</td></tr></tbody>
+  </table>
+  <div class="btns">
+    <button id="uebernehmen">Messung übernehmen</button>
+    <button id="leeren" class="sec">Tabelle leeren</button>
+  </div>
+
+  <label class="chk"><input id="zitter" type="checkbox" checked> Brownsches Zittern andeuten (nur Darstellung)</label>
+
+  <p class="hint">
+    <b>Gegeben:</b> Plattenabstand d = 6,00 mm · Abstand Marke A–B = 1,00 mm ·
+    Dichte Öl ρ<sub>Öl</sub> = 875 kg/m³ · Dichte Luft ρ<sub>Luft</sub> = 1,2 kg/m³ ·
+    Viskosität Luft η = 1,81·10⁻⁵ Pa·s · g = 9,81 m/s².<br>
+    Für das Sinken ohne Feld gilt das Stokes-Gesetz F<sub>R</sub> = 6π·η·r·v.
+  </p>
+</div>
+<script>
+"use strict";
+
+/* ---------- Konstanten (SI) ---------- */
+const RHO_OEL  = 875;        // kg/m^3
+const RHO_LUFT = 1.2;        // kg/m^3
+const RHO      = RHO_OEL - RHO_LUFT;   // = 873,8 kg/m^3 (wirksame Dichte)
+const ETA      = 1.81e-5;    // Pa s
+const G        = 9.81;       // m/s^2
+const D_PLATTE = 6.00e-3;    // m
+const E_ELEM   = 1.602e-19;  // C
+
+/* ---------- Gesichtsfeld ---------- */
+const FIELD_MM = 1.60;       // sichtbare Höhe des Gesichtsfeldes in mm
+const MARK_A   = 0.25;       // Marke A (mm von oben)
+const MARK_B   = 1.25;       // Marke B -> Abstand genau 1,00 mm
+const START_MM = 0.08;       // Startposition eines neuen Tröpfchens
+
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const el = id => document.getElementById(id);
+const fmt = (x, d) => x.toFixed(d).replace(".", ",");
+
+/* ---------- Zustand ---------- */
+let drop = null;             // {r, n, m, q, y}
+let fieldOn = false;
+let U = 0;
+let lost = false;
+let swRunning = false, swTime = 0;
+let rows = [];
+let jitterX = 0, jitterY = 0, jitterT = 0;
+
+/* Schwebespannung eines Tröpfchens (intern, wird NIE angezeigt) */
+function schwebespannung(r, n) {
+  const m = 4 / 3 * Math.PI * r * r * r * RHO;
+  return m * G * D_PLATTE / (n * E_ELEM);
+}
+
+function neuesTroepfchen() {
+  // r in [0,60 µm; 1,25 µm], n in {1..6}; Verwerfungsmethode, damit die
+  // Schwebespannung im Bereich des Netzgeraets (0..600 V) liegt.
+  let r, n, tries = 0;
+  do {
+    r = (0.60 + Math.random() * 0.65) * 1e-6;
+    n = 1 + Math.floor(Math.random() * 6);
+    tries++;
+  } while (tries < 500 && !(schwebespannung(r, n) >= 80 && schwebespannung(r, n) <= 560));
+  const m = 4 / 3 * Math.PI * r * r * r * RHO;
+  drop = { r: r, n: n, m: m, q: n * E_ELEM, y: START_MM };
+  lost = false;
+  swRunning = false; swTime = 0;
+  setMsg("");
+  updateUhr();
+}
+
+/* stationäre Geschwindigkeit in m/s; positiv = sinkt, negativ = steigt */
+function vStationaer() {
+  if (!drop) return 0;
+  const Fg  = drop.m * G;
+  const Fel = fieldOn ? drop.q * U / D_PLATTE : 0;
+  return (Fg - Fel) / (6 * Math.PI * ETA * drop.r);
+}
+
+/* ---------- Anzeige-Helfer ---------- */
+function setMsg(t, ok) {
+  const m = el("msg");
+  m.textContent = t;
+  m.style.color = ok ? "#047857" : "#b91c1c";
+}
+function updateUhr() { el("uhr").textContent = "t = " + fmt(swTime, 1) + " s"; }
+function updateU() {
+  U = parseInt(el("U").value, 10);
+  el("Uo").textContent = "U = " + U + " V";
+}
+function updateFeld() {
+  el("feldst").textContent = fieldOn ? "ein" : "aus";
+  el("feld").textContent = fieldOn ? "Feld aus" : "Feld ein";
+  el("feld").className = fieldOn ? "on" : "sec";
+}
+
+/* ---------- Tabelle ---------- */
+function renderTab() {
+  const tb = el("tab").querySelector("tbody");
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8">noch keine Messung</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map((r, i) =>
+    "<tr><td>" + (i + 1) + "</td><td>" + r.U + "</td><td>" + fmt(r.t, 1) + "</td></tr>").join("");
+}
+
+/* ---------- Ereignisse ---------- */
+el("neu").addEventListener("click", neuesTroepfchen);
+el("feld").addEventListener("click", () => { fieldOn = !fieldOn; updateFeld(); });
+el("U").addEventListener("input", updateU);
+el("start").addEventListener("click", () => { swTime = 0; swRunning = true; updateUhr(); });
+el("stop").addEventListener("click", () => { swRunning = false; });
+el("uhrnull").addEventListener("click", () => { swTime = 0; swRunning = false; updateUhr(); });
+el("uebernehmen").addEventListener("click", () => {
+  if (swTime <= 0) { setMsg("Erst eine Fallzeit mit der Stoppuhr messen."); return; }
+  rows.push({ U: U, t: swTime });
+  renderTab();
+  setMsg("Messung " + rows.length + " übernommen: U = " + U + " V, t = " + fmt(swTime, 1) + " s.", true);
+});
+el("leeren").addEventListener("click", () => { rows = []; renderTab(); setMsg(""); });
+
+/* ---------- Physik-Schritt ---------- */
+function step(dt) {
+  if (swRunning) { swTime += dt; updateUhr(); }
+  if (!drop || lost) return;
+  const v_mm = vStationaer() * 1000;     // mm/s
+  drop.y += v_mm * dt;
+  if (drop.y < 0) { drop.y = 0; lost = true; setMsg("Tröpfchen oben verloren – neues Tröpfchen erzeugen."); }
+  if (drop.y > FIELD_MM) { drop.y = FIELD_MM; lost = true; setMsg("Tröpfchen unten verloren – neues Tröpfchen erzeugen."); }
+  // rein visuelles Zittern (max. ±0,5 px)
+  jitterT += dt;
+  if (el("zitter").checked && jitterT > 0.08) {
+    jitterT = 0;
+    jitterX = (Math.random() - 0.5);
+    jitterY = (Math.random() - 0.5);
+  } else if (!el("zitter").checked) { jitterX = 0; jitterY = 0; }
+}
+
+/* ---------- Zeichnen ---------- */
+const FX = 20, FY = 74, FW = 560, FH = 400;         // Gesichtsfeld-Rechteck
+const pxPerMm = FH / FIELD_MM;
+const yPx = mm => FY + mm * pxPerMm;
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  // Hintergrund
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  // Kondensatorplatten andeuten
+  const plattenFarbe = fieldOn ? "#f59e0b" : "#64748b";
+  ctx.fillStyle = plattenFarbe;
+  ctx.fillRect(FX, FY - 28, FW, 12);
+  ctx.fillRect(FX, FY + FH + 14, FW, 12);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "13px system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("obere Platte" + (fieldOn ? "  (–)" : ""), FX + 4, FY - 34);
+  ctx.fillText("untere Platte" + (fieldOn ? "  (+)" : ""), FX + 4, FY + FH + 40);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#94a3b8";
+  ctx.fillText("Plattenabstand d = 6,00 mm   (Bildausschnitt)", FX + FW, FY + FH + 40);
+  ctx.fillText(fieldOn ? "Feld ein:  U = " + U + " V" : "Feld aus", FX + FW, FY - 34);
+
+  // Gesichtsfeld (dunkel, leicht abgedunkelter Rand)
+  ctx.fillStyle = "#070b16";
+  ctx.fillRect(FX, FY, FW, FH);
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+  ctx.strokeRect(FX, FY, FW, FH);
+
+  // Messskala am linken Rand
+  const sx = FX + 30;
+  ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(sx, yPx(MARK_A) - 14); ctx.lineTo(sx, yPx(MARK_B) + 14); ctx.stroke();
+  // feine Teilstriche alle 0,25 mm
+  ctx.lineWidth = 1; ctx.strokeStyle = "#38bdf8";
+  for (let k = 0; k <= 4; k++) {
+    const y = yPx(MARK_A + k * 0.25);
+    const len = (k === 0 || k === 4) ? 0 : 12;   // A/B werden als Volllinie gezeichnet
+    if (len) { ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + len, y); ctx.stroke(); }
+  }
+  // Marken A und B als durchgehende Linien
+  ctx.setLineDash([]);
+  ctx.lineWidth = 2;
+  [[MARK_A, "Marke A"], [MARK_B, "Marke B"]].forEach(([mm, label]) => {
+    const y = yPx(mm);
+    ctx.strokeStyle = "#fbbf24";
+    ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(FX + FW - 10, y); ctx.stroke();
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 14px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(label, sx + 8, y - 6);
+  });
+  // Abstandspfeil + Beschriftung
+  const yA = yPx(MARK_A), yB = yPx(MARK_B);
+  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.5;
+  const ax = FX + FW - 110;
+  ctx.beginPath(); ctx.moveTo(ax, yA); ctx.lineTo(ax, yB); ctx.stroke();
+  [[yA, 1], [yB, -1]].forEach(([y, dir]) => {
+    ctx.beginPath();
+    ctx.moveTo(ax, y); ctx.lineTo(ax - 4, y + 8 * dir); ctx.lineTo(ax + 4, y + 8 * dir);
+    ctx.closePath(); ctx.fillStyle = "#fbbf24"; ctx.fill();
+  });
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 14px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("Abstand", ax + 8, (yA + yB) / 2 - 4);
+  ctx.fillText("1,00 mm", ax + 8, (yA + yB) / 2 + 14);
+
+  // Tröpfchen
+  if (drop) {
+    const cx = FX + FW / 2 - 40 + jitterX;
+    const cy = yPx(drop.y) + jitterY;
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 16);
+    grad.addColorStop(0, "rgba(255,255,255,0.95)");
+    grad.addColorStop(0.25, "rgba(226,232,240,0.45)");
+    grad.addColorStop(1, "rgba(226,232,240,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(cx, cy, 16, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = lost ? "#f87171" : "#ffffff";
+    ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, 2 * Math.PI); ctx.fill();
+  } else {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "15px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Knopf „Neues Tröpfchen“ drücken", FX + FW / 2, FY + FH / 2);
+  }
+
+  // Titelzeile oben links
+  ctx.fillStyle = "#64748b";
+  ctx.font = "12px system-ui, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("Blick durch das Mikroskop", FX, 18);
+}
+
+/* ---------- Animationsschleife: Zeitskala 1:1 ---------- */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+  step(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+updateU(); updateFeld(); updateUhr(); renderTab();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
