@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernliste Klausur Q2 – Elektrisches Feld, Querfeld, Coulomb, Millikan – Physik-LK 12NP</title>
+
+<!-- MathJax -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'], ['$','$']], displayMath: [['\\[','\\]'], ['$$','$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+    startup: { typeset: false }
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f2eb;
+  --surface: #ffffff;
+  --surface2: #f0ece2;
+  --border: #d4cfc4;
+  --text: #1a1915;
+  --text-muted: #6b6760;
+  --accent: #2b4c8c;
+  --accent-light: #dce6f5;
+  --green: #1a6b3a;
+  --green-light: #d4edde;
+  --yellow-light: #fdf5d0;
+  --formula-bg: #0f1923;
+  --afb1: #1a5c8c;  --afb1-bg: #dceef8;
+  --afb2: #7a5200;  --afb2-bg: #fef0cc;
+  --afb3: #7a1a1a;  --afb3-bg: #fde8e8;
+  --star: #b06000;  --star-bg: #fff0d0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── Header ── */
+header {
+  background: var(--accent);
+  color: white;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.22);
+}
+.header-inner {
+  max-width: 920px; margin: 0 auto;
+  padding: 16px 24px 8px;
+}
+.header-school { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.header-title  { font-size: 1.3rem; font-weight: 700; margin: 3px 0 4px; }
+.header-sub    { font-size: 0.8rem; opacity: 0.78; font-family: 'IBM Plex Serif', serif; font-style: italic; }
+.progress-wrap { max-width: 920px; margin: 0 auto; padding: 6px 24px 14px; }
+.progress-label { font-size: 0.73rem; color: rgba(255,255,255,0.7); display: flex; justify-content: space-between; margin-bottom: 4px; }
+.progress-track { height: 7px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+.progress-fill  { height: 100%; background: #7ecba0; border-radius: 4px; transition: width .5s; width: 0; }
+
+/* ── AFB legend ── */
+.afb-legend {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.afb-legend-inner {
+  max-width: 920px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.afb-legend-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.afb-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 4px; padding: 3px 9px; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.04em;
+  border: 1.5px solid transparent;
+}
+.afb1 { background: var(--afb1-bg); color: var(--afb1); border-color: #9ac4de; }
+.afb2 { background: var(--afb2-bg); color: var(--afb2); border-color: #e8c96a; }
+.afb3 { background: var(--afb3-bg); color: var(--afb3); border-color: #e8a0a0; }
+.star-pill { background: var(--star-bg); color: var(--star); border-color: #e8c070; }
+
+/* ── Formula strip ── */
+.formula-strip {
+  background: var(--formula-bg);
+  color: #c8e8ff;
+  padding: 10px 0;
+  overflow-x: auto;
+}
+.formula-strip-inner {
+  max-width: 920px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.formula-strip-label { font-size: 0.68rem; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; flex-shrink: 0; }
+.fchip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 4px; padding: 3px 10px;
+  font-size: 0.82rem; white-space: nowrap;
+  color: #ddf0ff;
+}
+.fchip .mjx-container { display: inline !important; }
+
+/* ── Main ── */
+main { max-width: 920px; margin: 0 auto; padding: 26px 24px 60px; }
+
+/* ── Section ── */
+.section { margin-bottom: 26px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.section-icon {
+  width: 32px; height: 32px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; flex-shrink: 0;
+}
+.s-feld      .section-icon { background: #e0f0ff; }
+.s-spannung  .section-icon { background: #fdecd8; }
+.s-bewegung  .section-icon { background: #f5f0d8; }
+.s-influenz  .section-icon { background: #ece0f5; }
+.s-kapazitaet .section-icon { background: #dce6f5; }
+.s-energie   .section-icon { background: #d8f5dc; }
+.s-rc        .section-icon { background: #fde8e8; }
+.s-praktikum .section-icon { background: #e8f0e0; }
+.section-title { font-size: 0.98rem; font-weight: 700; }
+.section-count { font-size: 0.72rem; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; margin-left: auto; }
+
+/* ── Cards ── */
+.card-list { display: flex; flex-direction: column; gap: 5px; }
+
+.comp-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: stretch;
+  transition: border-color .18s, box-shadow .18s;
+  overflow: hidden;
+}
+.comp-card:hover { border-color: #a8bed8; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.comp-card.done { background: var(--green-light); border-color: #a0d4b8; }
+.comp-card.done .comp-text { text-decoration: line-through; color: #3a7a54; opacity: 0.72; }
+.comp-card.star-card { border-color: #e0c060; background: var(--yellow-light); }
+.comp-card.star-card.done { background: var(--green-light); border-color: #a0d4b8; }
+
+/* Checkbox */
+.comp-check {
+  width: 46px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.comp-check:hover { background: rgba(0,0,0,0.03); }
+.checkbox {
+  width: 19px; height: 19px;
+  border: 2px solid var(--border); border-radius: 4px;
+  background: white; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; transition: all .15s;
+}
+.comp-card.done .checkbox { background: var(--green); border-color: var(--green); }
+.checkbox::after {
+  content: ''; display: none;
+  width: 4px; height: 8px;
+  border: 2px solid white; border-top: none; border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+.comp-card.done .checkbox::after { display: block; }
+
+/* Body */
+.comp-body { flex: 1; padding: 9px 10px; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comp-text { font-size: 0.875rem; line-height: 1.45; flex: 1; min-width: 160px; }
+.comp-text .mjx-container { display: inline !important; }
+
+/* AFB badge on card */
+.card-afb { flex-shrink: 0; }
+
+/* Üben button */
+.comp-btn {
+  padding: 0 14px; background: none; border: none;
+  border-left: 1.5px solid var(--border);
+  color: var(--accent); font-size: 0.76rem; font-weight: 700;
+  font-family: 'IBM Plex Sans', sans-serif;
+  cursor: pointer; white-space: nowrap; letter-spacing: 0.03em;
+  transition: background .14s;
+}
+.comp-btn:hover { background: var(--accent-light); }
+
+/* ── Modal ── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,10,14,0.54); z-index: 500;
+  justify-content: center; align-items: flex-start;
+  padding: 36px 14px 20px; overflow-y: auto;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border-radius: 12px;
+  width: 100%; max-width: 640px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  animation: slideUp .2s ease; overflow: hidden;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+.modal-head {
+  background: var(--accent); color: white;
+  padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+}
+.modal-head h3 { font-size: 0.93rem; font-weight: 600; }
+.modal-close {
+  background: rgba(255,255,255,0.15); border: none; color: white;
+  width: 26px; height: 26px; border-radius: 5px; cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: rgba(255,255,255,0.28); }
+
+.modal-tabs { display: flex; border-bottom: 2px solid var(--border); background: var(--surface2); }
+.mtab {
+  flex: 1; padding: 9px 8px; border: none; background: none;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2.5px solid transparent; margin-bottom: -2px;
+  transition: color .14s;
+}
+.mtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+
+.modal-body { padding: 18px 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Task / solution content */
+.task-box {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 13px 15px; font-size: 0.875rem; line-height: 1.65;
+  margin-bottom: 12px;
+}
+.task-box p { margin-bottom: 5px; }
+.task-box p:last-child { margin-bottom: 0; }
+.given {
+  display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.8em;
+  background: rgba(0,0,0,0.06); padding: 7px 10px; border-radius: 5px; margin: 7px 0;
+  line-height: 1.7;
+}
+/* Structured subtasks replacing .given */
+.subtasks {
+  margin: 8px 0 4px; display: flex; flex-direction: column; gap: 5px;
+}
+.subtask {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 0.875rem; line-height: 1.55;
+}
+.subtask-label {
+  flex-shrink: 0; width: 20px;
+  font-weight: 700; color: var(--accent);
+}
+.subtask-body { flex: 1; }
+.given-box {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
+  padding: 7px 11px; margin: 9px 0 4px; font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.80rem; line-height: 1.6; color: var(--text);
+}
+.given-box::before {
+  content: 'Gegeben'; display: block; font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.66rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 3px;
+}
+.hint-box {
+  background: rgba(43,76,140,0.07); border-left: 3px solid var(--accent);
+  border-radius: 0 5px 5px 0; padding: 5px 10px;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;
+  font-style: italic;
+}
+.sol-toggle {
+  width: 100%; background: none; border: 1.5px solid var(--border); border-radius: 6px;
+  padding: 8px 14px; font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+  margin-bottom: 10px; transition: all .14s; text-align: left;
+}
+.sol-toggle:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.sol-box {
+  display: none; background: var(--green-light); border: 1.5px solid #a0d4b8;
+  border-radius: 8px; padding: 13px 15px; font-size: 0.855rem; line-height: 1.65;
+}
+.sol-box.open { display: block; animation: fadeIn .18s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.sol-step { display: flex; gap: 8px; margin-bottom: 9px; }
+.sol-step:last-child { margin-bottom: 0; }
+.snum {
+  width: 19px; height: 19px; flex-shrink: 0; margin-top: 2px;
+  background: var(--green); color: white; border-radius: 50%;
+  font-size: 0.67rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.sol-step .mjx-container { display: inline !important; }
+.fbox {
+  display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.82em;
+  background: rgba(255,255,255,0.72); padding: 3px 8px; border-radius: 4px; margin: 2px 0;
+}
+.result {
+  display: inline-block; background: var(--green); color: white;
+  border-radius: 5px; padding: 5px 12px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.83em; font-weight: 600; margin-top: 8px;
+}
+/* for display math in modal */
+.dmath { text-align: center; margin: 8px 0; overflow-x: auto; }
+
+/* Prompt tab */
+.prompt-box {
+  background: var(--formula-bg); color: #c8e8ff;
+  border-radius: 8px; padding: 13px 15px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.77rem; line-height: 1.65;
+  white-space: pre-wrap; max-height: 230px; overflow-y: auto; margin-bottom: 12px;
+}
+.ai-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.ai-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border: 1.5px solid var(--border); border-radius: 6px;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; background: white; color: var(--text);
+  transition: all .14s;
+}
+.ai-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.ai-btn.copy { background: var(--accent); color: white; border-color: var(--accent); }
+.ai-btn.copy:hover { background: #1e3d74; }
+
+/* Footer */
+footer {
+  text-align: center; color: var(--text-muted); font-size: 0.73rem;
+  padding: 18px; border-top: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.05em;
+}
+
+@media(max-width:500px) {
+  main { padding: 18px 14px 40px; }
+  .comp-btn { padding: 0 9px; font-size: 0.7rem; }
+}
+
+/* ── Einklappbare Sektionen (Akkordeon) ── */
+.section { margin-bottom: 10px; }
+.section-header {
+  cursor: pointer; user-select: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 13px;
+  margin-bottom: 0;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.section-header:hover { border-color: #a8bed8; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.section.open .section-header { border-color: #a8bed8; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sec-chevron {
+  flex-shrink: 0; width: 18px; text-align: center;
+  color: var(--text-muted); font-size: 0.8rem;
+  transition: transform .18s;
+}
+.section.open .sec-chevron { transform: rotate(90deg); }
+.sec-meta { display: flex; align-items: center; gap: 9px; margin-left: auto; flex-shrink: 0; }
+.sec-mini { width: 54px; height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.sec-mini-fill { height: 100%; width: 0; background: #4fa877; transition: width .4s; }
+.section:not(.open) .card-list { display: none; }
+.section.open .card-list {
+  border: 1.5px solid #a8bed8; border-top: none;
+  border-radius: 0 0 9px 9px;
+  padding: 9px 10px; gap: 6px;
+  background: rgba(255,255,255,0.45);
+}
+.section-sub { font-size: 0.74rem; color: var(--text-muted); font-family: 'IBM Plex Serif', serif; font-style: italic; }
+.section-title-wrap { min-width: 0; }
+
+/* ── Werkzeugleiste ── */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.tool-btn {
+  padding: 6px 13px; border: 1.5px solid var(--border); border-radius: 6px;
+  background: white; color: var(--text); cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 0.77rem; font-weight: 600;
+  transition: all .14s;
+}
+.tool-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.toolbar-hint { font-size: 0.74rem; color: var(--text-muted); margin-left: auto; font-family: 'IBM Plex Mono', monospace; }
+
+/* ── Hinweiskasten oben ── */
+.intro-box {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 12px 15px; margin-bottom: 18px;
+  font-size: 0.85rem; line-height: 1.6;
+}
+.intro-box strong { color: var(--accent); }
+
+/* ── Abschnittsfarben Q2 ── */
+.s-laengs   .section-icon { background: #fdecd8; }
+.s-quer     .section-icon { background: #f5f0d8; }
+.s-coulomb  .section-icon { background: #ece0f5; }
+.s-millikan .section-icon { background: #d8f5dc; }
+
+/* ── Klausur-Hinweise ── */
+.exam-box {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 14px 17px; margin-top: 22px;
+  font-size: 0.86rem; line-height: 1.65;
+}
+.exam-box h2 { font-size: 0.98rem; font-weight: 700; margin-bottom: 8px; color: var(--accent); }
+.exam-box ul { margin: 0 0 0 18px; }
+.exam-box li { margin-bottom: 5px; }
+.exam-box li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <div class="header-school">Lore-Lorentz-Schule &nbsp;·&nbsp; Physik-LK 12NP</div>
+    <div class="header-title">Lernliste Klausur Q2 &mdash; Elektrisches Feld, Querfeld, Coulomb, Millikan</div>
+    <div class="header-sub">Klausur am Freitag, 15.01.2027 &middot; 180 Minuten &nbsp;&middot;&nbsp; AFB I&ndash;III</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Ihr Fortschritt</span>
+      <span id="prog-text">0 von 0 Kompetenzen</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</header>
+
+<!-- ══ AFB LEGENDE ══ -->
+<div class="afb-legend">
+  <div class="afb-legend-inner">
+    <span class="afb-legend-label">Anforderungsbereiche:</span>
+    <span class="afb-pill afb1">AFB I &nbsp;Reproduktion</span>
+    <span class="afb-pill afb2">AFB II &nbsp;Transfer</span>
+    <span class="afb-pill afb3">AFB III &nbsp;Reflexion</span>
+    <span class="afb-pill star-pill">★ Knobelaufgabe</span>
+  </div>
+</div>
+
+<!-- ══ FORMELLEISTE ══ -->
+<div class="formula-strip">
+  <div class="formula-strip-inner">
+    <span class="formula-strip-label">Formeln</span>
+    <span class="fchip">\(E = \frac{U}{d}\)</span>
+    <span class="fchip">\(F = q \cdot E\)</span>
+    <span class="fchip">\(W = q \cdot U\)</span>
+    <span class="fchip">\(C = \varepsilon_0 \varepsilon_r \frac{A}{d}\)</span>
+    <span class="fchip">\(W_C = \tfrac{1}{2} C U^2\)</span>
+    <span class="fchip">\(\tau = R \cdot C\)</span>
+    <span class="fchip">\(v_0 = \sqrt{\frac{2qU}{m}}\)</span>
+    <span class="fchip">\(a = \frac{e\,U_y}{m_e\,d}\)</span>
+    <span class="fchip">\(y(x) = \frac{U_y}{4\,d\,U_a}\,x^2\)</span>
+    <span class="fchip">\(F = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\)</span>
+    <span class="fchip">\(q = \frac{m\,g\,d}{U}\)</span>
+    <span class="fchip">\(r = \sqrt{\frac{9\eta v}{2\varrho g}}\)</span>
+  </div>
+</div>
+
+<main>
+
+<div class="intro-box">
+  <strong>So arbeiten Sie mit dieser Liste:</strong> Jeder Themenblock l&auml;sst sich auf- und zuklappen &ndash;
+  arbeiten Sie einen Block nach dem anderen durch, statt alles auf einmal anzusehen.
+  Hinter jedem &bdquo;&Uuml;ben&ldquo; steckt eine Aufgabe mit vollst&auml;ndiger L&ouml;sung und ein KI&#8209;Prompt,
+  mit dem Sie sich beliebig viele weitere Aufgaben zu genau dieser Kompetenz erzeugen k&ouml;nnen.
+  Das H&auml;kchen setzen Sie erst, wenn Sie die Aufgabe <em>ohne</em> L&ouml;sung geschafft haben.
+</div>
+
+<div class="toolbar">
+  <button class="tool-btn" onclick="openAll()">⊞ Alle ausklappen</button>
+  <button class="tool-btn" onclick="closeAll()">⊟ Alle einklappen</button>
+  <button class="tool-btn" onclick="resetAll()">↺ H&auml;kchen zur&uuml;cksetzen</button>
+  <span class="toolbar-hint" id="toolbar-hint"></span>
+</div>
+
+<!-- ============================================================
+     1 ELEKTRISCHES FELD UND KONDENSATOR
+============================================================ -->
+<div class="section s-feld" id="s-feld">
+  <div class="section-header" onclick="toggleSec('feld')">
+    <div class="sec-chevron">▶</div>
+    <div class="section-icon">🔋</div>
+    <div class="section-title-wrap">
+      <div class="section-title">1 &nbsp;Elektrisches Feld und Kondensator</div>
+      <div class="section-sub">Grundlagen aus Q1 — bleiben klausurrelevant</div>
+    </div>
+    <div class="sec-meta">
+      <div class="sec-mini"><div class="sec-mini-fill" id="mini-feld"></div></div>
+      <div class="section-count" id="cnt-feld"></div>
+    </div>
+  </div>
+  <div class="card-list" id="sec-feld">
+
+    <div class="comp-card" data-id="k1" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann \(E = \frac{U}{d}\) auf den Plattenkondensator anwenden, nach \(U\) oder \(d\) umstellen und mit \(F = q \cdot E\) die Kraft auf eine Ladung berechnen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k1')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k2" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Arbeit \(W = q \cdot U\) im elektrischen Feld berechnen und die Gleichung nach jeder Größe umstellen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k2')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k3" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann begründen, dass die Arbeit im elektrischen Feld nur von der durchlaufenen Spannung und nicht vom Weg abhängt.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k3')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k4" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Kapazität mit \(C = \frac{Q}{U}\) und \(C = \varepsilon_0 \varepsilon_r \frac{A}{d}\) berechnen und sicher mit pF, nF und µF rechnen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k4')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k5" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Wirkung eines Dielektrikums erklären und den Einfluss von Fläche, Abstand und \(\varepsilon_r\) auf \(C\) diskutieren.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k5')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k6" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Influenz beschreiben (Ladungsverschiebung, feldfreier Innenraum) und Elektrometer-Versuche deuten.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k6')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k7" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Energie eines geladenen Kondensators mit \(W = \tfrac{1}{2}QU = \tfrac{1}{2}CU^2 = \frac{Q^2}{2C}\) berechnen und begründen, warum \(W = Q \cdot U\) falsch ist.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k7')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k8" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann Lade- und Entladekurve auswerten: \(\tau = R \cdot C\), die 63-%/37-%-Regel und \(u_C(t) = U_0 e^{-t/\tau}\) nach \(t\) umstellen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k8')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="k9" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann unterscheiden, was bei einer Änderung am Kondensator konstant bleibt: Spannung bei angeschlossener Quelle, Ladung bei getrennter Quelle.</span>
+        <span class="afb-pill afb3 card-afb">AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('k9')">Üben</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     2 GELADENE TEILCHEN LÄNGS DES FELDES
+============================================================ -->
+<div class="section s-laengs" id="s-laengs">
+  <div class="section-header" onclick="toggleSec('laengs')">
+    <div class="sec-chevron">▶</div>
+    <div class="section-icon">⚡</div>
+    <div class="section-title-wrap">
+      <div class="section-title">2 &nbsp;Geladene Teilchen längs des Feldes</div>
+      <div class="section-sub">Beschleunigungsspannung, Energieerhaltung und die Endgeschwindigkeit</div>
+    </div>
+    <div class="sec-meta">
+      <div class="sec-mini"><div class="sec-mini-fill" id="mini-laengs"></div></div>
+      <div class="section-count" id="cnt-laengs"></div>
+    </div>
+  </div>
+  <div class="card-list" id="sec-laengs">
+
+    <div class="comp-card" data-id="l1" data-sec="laengs">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die potenzielle Energie einer Ladung im homogenen Feld mit \(E_{\text{pot}} = q\,E\,s = q\,U\) berechnen und die Analogie zu \(m\,g\,h\) erläutern.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('l1')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="l2" data-sec="laengs">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann \(v = \sqrt{\frac{2qU}{m}}\) aus \(\tfrac{1}{2}mv^2 = qU\) herleiten und die Endgeschwindigkeit nach einer Beschleunigungsspannung berechnen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('l2')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="l3" data-sec="laengs">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann den Energieerhaltungssatz als Ansatz formulieren und erläutern, welche Energieform in welche umgewandelt wird.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('l3')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="l4" data-sec="laengs">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann Elektron und Proton bei gleicher Spannung vergleichen: gleiche Energie, aber \(\sqrt{1836} \approx 43\)-fach kleinere Geschwindigkeit.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('l4')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="l5" data-sec="laengs">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann aus \(v \sim \sqrt{U}\) Vorhersagen begründen, etwa dass der halbe Startabstand nur den Faktor \(1/\sqrt{2}\) bei der Geschwindigkeit bedeutet.</span>
+        <span class="afb-pill afb3 card-afb">AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('l5')">Üben</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     3 QUERFELD-ABLENKUNG
+============================================================ -->
+<div class="section s-quer" id="s-quer">
+  <div class="section-header" onclick="toggleSec('quer')">
+    <div class="sec-chevron">▶</div>
+    <div class="section-icon">📈</div>
+    <div class="section-title-wrap">
+      <div class="section-title">3 &nbsp;Querfeld-Ablenkung — der Schwerpunkt</div>
+      <div class="section-sub">Waagerechter Wurf mit Elektronen: Bahngleichung herleiten und anwenden</div>
+    </div>
+    <div class="sec-meta">
+      <div class="sec-mini"><div class="sec-mini-fill" id="mini-quer"></div></div>
+      <div class="section-count" id="cnt-quer"></div>
+    </div>
+  </div>
+  <div class="card-list" id="sec-quer">
+
+    <div class="comp-card" data-id="q1" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Analogie zum waagerechten Wurf erklären: längs der Platten gleichförmig, quer dazu gleichmäßig beschleunigt, überlagert zu einer Parabel.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q1')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q2" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Querbeschleunigung \(a = \frac{e\,U_y}{m_e\,d}\) und die Einschussgeschwindigkeit \(v_0\) berechnen und die Flugzeit \(t = l/v_0\) bestimmen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q2')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q3" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Bahngleichung \(y(x) = \frac{U_y}{4\,d\,U_a}\,x^2\) vollständig herleiten und jeden Schritt begründen.</span>
+        <span class="afb-pill afb3 card-afb">AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q3')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q4" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann mit der Bahngleichung die Ablenkung am Plattenende \(y(l)\) berechnen und sie nach jeder gesuchten Größe umstellen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q4')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q5" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann prüfen, ob das Elektron die Platte trifft (\(y(l) \le d/2\)), und die größtmögliche Ablenkspannung \(U_y = \frac{2d^2U_a}{l^2}\) bestimmen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q5')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q6" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann erklären, an welcher Stelle der Herleitung \(e\) und \(m_e\) herausfallen, und was daraus für die Messbarkeit folgt.</span>
+        <span class="afb-pill afb3 card-afb">AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q6')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="q7" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann qualitativ begründen, wie sich \(U_a\), \(U_y\), \(d\) und \(l\) auf die Ablenkung auswirken, ohne neu zu rechnen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q7')">Üben</button>
+    </div>
+
+    <div class="comp-card star-card" data-id="q8" data-sec="quer">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">★ Ich kann die Ablenkung auf einem Schirm hinter den Platten über den Austrittswinkel \(\tan\alpha = \frac{v_y}{v_0}\) berechnen.</span>
+        <span class="afb-pill star-pill card-afb">★ AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('q8')">Üben</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     4 COULOMBGESETZ
+============================================================ -->
+<div class="section s-coulomb" id="s-coulomb">
+  <div class="section-header" onclick="toggleSec('coulomb')">
+    <div class="sec-chevron">▶</div>
+    <div class="section-icon">🔴</div>
+    <div class="section-title-wrap">
+      <div class="section-title">4 &nbsp;Das Coulombgesetz</div>
+      <div class="section-sub">Punktladungen, Superposition und der Vergleich mit der Gravitation</div>
+    </div>
+    <div class="sec-meta">
+      <div class="sec-mini"><div class="sec-mini-fill" id="mini-coulomb"></div></div>
+      <div class="section-count" id="cnt-coulomb"></div>
+    </div>
+  </div>
+  <div class="card-list" id="sec-coulomb">
+
+    <div class="comp-card" data-id="c1" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann \(F = \frac{1}{4\pi\varepsilon_0}\cdot\frac{q_1 q_2}{r^2}\) berechnen und angeben, ob die Kraft anziehend oder abstoßend ist.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c1')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="c2" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann Proportionalitäten ohne Taschenrechner durchspielen (\(F \sim q_1 q_2\), \(F \sim 1/r^2\)) und das Ergebnis mit der Formel begründen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c2')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="c3" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann eine Messreihe durch Auftragen von \(F\) über \(1/r^2\) linearisieren und aus der Steigung die Ladung bestimmen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c3')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="c4" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Kräfte mehrerer Ladungen überlagern (Superposition) und die kräftefreie Stelle zwischen zwei Ladungen bestimmen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c4')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="c5" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann Coulombgesetz und Gravitationsgesetz \(F_G = G\frac{m_1 m_2}{r^2}\) vergleichen und das Kräfteverhältnis im Wasserstoffatom bewerten.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c5')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="c6" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann \(k = \frac{1}{4\pi\varepsilon_0}\) nachrechnen und erläutern, dass \(\varepsilon_0\) im Coulombgesetz und in \(C = \varepsilon_0\varepsilon_r\frac{A}{d}\) dieselbe Konstante ist.</span>
+        <span class="afb-pill afb3 card-afb">AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c6')">Üben</button>
+    </div>
+
+    <div class="comp-card star-card" data-id="c7" data-sec="coulomb">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">★ Ich kann zwei Coulombkräfte, die im rechten Winkel zueinander wirken, vektoriell zur Gesamtkraft zusammensetzen.</span>
+        <span class="afb-pill star-pill card-afb">★ AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('c7')">Üben</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     5 MILLIKAN UND DIE ELEMENTARLADUNG
+============================================================ -->
+<div class="section s-millikan" id="s-millikan">
+  <div class="section-header" onclick="toggleSec('millikan')">
+    <div class="sec-chevron">▶</div>
+    <div class="section-icon">💧</div>
+    <div class="section-title-wrap">
+      <div class="section-title">5 &nbsp;Millikan und die Elementarladung</div>
+      <div class="section-sub">Schwebemethode, Stokes-Reibung und die Quantelung der Ladung</div>
+    </div>
+    <div class="sec-meta">
+      <div class="sec-mini"><div class="sec-mini-fill" id="mini-millikan"></div></div>
+      <div class="section-count" id="cnt-millikan"></div>
+    </div>
+  </div>
+  <div class="card-list" id="sec-millikan">
+
+    <div class="comp-card" data-id="m1" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann das schwebende Öltröpfchen mit allen Kräften skizzieren und das Kräftegleichgewicht \(q \cdot E = m \cdot g\) aufstellen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m1')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="m2" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann aus dem Gleichgewicht \(q = \frac{m\,g\,d}{U}\) herleiten und die Ladung eines Tröpfchens aus der Schwebespannung berechnen.</span>
+        <span class="afb-pill afb1 card-afb">AFB I</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m2')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="m3" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Stokes-Reibung \(F_R = 6\pi\eta r v\) nutzen, um bei der Fallmethode aus der Sinkgeschwindigkeit Radius und Masse zu bestimmen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m3')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="m4" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann ein Tröpfchen vollständig auswerten: \(v \to r \to m \to q \to q/e\) in SI-Einheiten und mit drei signifikanten Stellen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m4')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="m5" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann aus einer Messreihe die Quantelung der Ladung begründen und zu jedem Tröpfchen die Anzahl \(n\) der überzähligen Elektronen angeben.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m5')">Üben</button>
+    </div>
+
+    <div class="comp-card" data-id="m6" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">Ich kann die Elementarladung als Mittelwert der Quotienten \(q/n\) bestimmen (\(\approx 1{,}60 \cdot 10^{-19}\,\text{C}\)) und mit dem Literaturwert vergleichen.</span>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m6')">Üben</button>
+    </div>
+
+    <div class="comp-card star-card" data-id="m7" data-sec="millikan">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <span class="comp-text">★ Ich kann begründen, warum ein Zeitfehler bei der Fallmessung wegen \(q \sim t^{-3/2}\) anderthalbfach in das Ergebnis eingeht.</span>
+        <span class="afb-pill star-pill card-afb">★ AFB III</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('m7')">Üben</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ HINWEISE ZUR KLAUSUR ══ -->
+<div class="exam-box">
+  <h2>Hinweise zur Klausur</h2>
+  <ul>
+    <li><strong>Termin und Dauer:</strong> Freitag, 15.01.2027, 180 Minuten.</li>
+    <li><strong>Hilfsmittel:</strong> Taschenrechner und die im Unterricht verwendete Formelsammlung.</li>
+    <li><strong>Hilfekarten:</strong> Zu einzelnen Teilaufgaben liegen gestufte Hilfekarten aus. Wer eine Karte nimmt, erhält die Teilaufgabe mit einem festen Punktabzug gewertet; der Abzug steht auf der Karte.</li>
+    <li><strong>Rundung:</strong> Zwischenergebnisse in Zehnerpotenzen notieren, erst das Endergebnis auf drei signifikante Stellen runden. Einheiten immer mitschreiben, Dezimalkomma.</li>
+    <li><strong>Darstellung:</strong> Ansatz, Umstellung und Einsetzen getrennt notieren &ndash; der Rechenweg wird mitbewertet.</li>
+    <li><strong>Themen:</strong> Abschnitte 1 bis 5 dieser Liste. Das Magnetfeld ist nicht Gegenstand dieser Klausur.</li>
+  </ul>
+</div>
+
+</main>
+<footer>Lore-Lorentz-Schule &nbsp;&middot;&nbsp; Physik-LK 12NP &nbsp;&middot;&nbsp; Lernliste Klausur Q2 &bdquo;Elektrisches Feld, Querfeld, Coulomb, Millikan&ldquo;<!-- legal-links --><div style="margin-top:0.8rem;font-size:0.8rem"><a href="impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Datenschutz</a></div></footer>
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="m-title">Übungsaufgabe</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="mtab active" onclick="switchTab(0)">📝 Aufgabe</button>
+      <button class="mtab" onclick="switchTab(1)">✅ Lösung</button>
+      <button class="mtab" onclick="switchTab(2)">🤖 KI-Prompt</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-panel active" id="tp0"></div>
+      <div class="tab-panel" id="tp1"></div>
+      <div class="tab-panel" id="tp2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// TASK DATA
+// ─────────────────────────────────────────────
+const T = {
+
+k1:{title:"E = U/d anwenden und die Kraft berechnen (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Plattenkondensator liegt an einer Gleichspannungsquelle.</p>
+  <div class="given-box">d = 2,0 mm<br>U = 600 V<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Feldstärke zwischen den Platten.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Kraft auf ein Elektron in diesem Feld.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Der Abstand wird auf 5,0 mm vergrößert. Welche Spannung liefert dieselbe Feldstärke?</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> 1 N/C = 1 V/m &ndash; beide Einheiten beschreiben dasselbe.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(E = \\dfrac{U}{d} = \\dfrac{600\\,\\text{V}}{0{,}0020\\,\\text{m}} = 3{,}0 \\cdot 10^{5}\\,\\tfrac{\\text{V}}{\\text{m}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(F = e \\cdot E = 1{,}602 \\cdot 10^{-19}\\,\\text{C} \\cdot 3{,}0 \\cdot 10^{5}\\,\\tfrac{\\text{V}}{\\text{m}} = 4{,}8 \\cdot 10^{-14}\\,\\text{N}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(U = E \\cdot d = 3{,}0 \\cdot 10^{5}\\,\\tfrac{\\text{V}}{\\text{m}} \\cdot 0{,}0050\\,\\text{m} = 1{,}5\\,\\text{kV}\\) &ndash; der 2,5-fache Abstand braucht die 2,5-fache Spannung.
+</div></div>
+<div class="result">E = 3,0 &middot; 10&#8309; V/m &nbsp;|&nbsp; F = 4,8 &middot; 10&#8315;&#185;&#8308; N &nbsp;|&nbsp; U = 1,5 kV</div>`,
+prompt:`Ich übe E = U/d und F = q·E am Plattenkondensator (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben, in denen jeweils eine andere Größe gesucht ist (E, U, d, F), einmal mit einem Elektron und einmal mit einem Proton. Realistische Werte (mm bis cm, V bis kV). Vollständige Lösungen mit Umstellschritt, SI-Einheiten, Dezimalkomma.`},
+
+k2:{title:"Arbeit im elektrischen Feld: W = q · U (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Eine Ladung durchläuft im homogenen Feld eines Plattenkondensators eine Potenzialdifferenz.</p>
+  <div class="given-box">q = 2,5 nC<br>U = 400 V<br>d = 4,0 cm</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Arbeit, die das Feld an der Ladung von Platte zu Platte verrichtet.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Welche Arbeit wird verrichtet, wenn die Ladung nur bis zur Mitte wandert? Begründen Sie über \\(W = q\\,E\\,s\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Welche Spannung müsste anliegen, damit an derselben Ladung die Arbeit 2,0 µJ verrichtet wird?</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(W = q \\cdot U = 2{,}5 \\cdot 10^{-9}\\,\\text{C} \\cdot 400\\,\\text{V} = 1{,}0 \\cdot 10^{-6}\\,\\text{J} = 1{,}0\\,\\text{µJ}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(E = U/d = 400\\,\\text{V} / 0{,}040\\,\\text{m} = 1{,}0 \\cdot 10^{4}\\,\\tfrac{\\text{V}}{\\text{m}}\\), halber Weg \\(s = 0{,}020\\,\\text{m}\\):<br>
+  \\(W = q\\,E\\,s = 2{,}5 \\cdot 10^{-9} \\cdot 1{,}0 \\cdot 10^{4} \\cdot 0{,}020\\,\\text{J} = 0{,}50\\,\\text{µJ}\\) &ndash; genau die Hälfte, weil nur die halbe Spannung durchlaufen wird.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(U = \\dfrac{W}{q} = \\dfrac{2{,}0 \\cdot 10^{-6}\\,\\text{J}}{2{,}5 \\cdot 10^{-9}\\,\\text{C}} = 800\\,\\text{V}\\)
+</div></div>
+<div class="result">W = 1,0 µJ &nbsp;|&nbsp; W(halber Weg) = 0,50 µJ &nbsp;|&nbsp; U = 800 V</div>`,
+prompt:`Ich übe die Arbeit im homogenen elektrischen Feld, W = q·U und W = q·E·s (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben, bei denen abwechselnd W, q, U und s gesucht sind, davon eine mit einem Elektron (Ergebnis auch in Elektronvolt). Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+k3:{title:"Warum die Arbeit nicht vom Weg abhängt (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Im homogenen Feld eines Plattenkondensators (\\(U = 500\\,\\text{V}\\), \\(d = 5{,}0\\,\\text{cm}\\)) wird eine Ladung \\(q = 10\\,\\text{nC}\\) auf drei Wegen von der negativen zur positiven Platte gebracht: (1) direkt senkrecht, (2) auf einer schrägen Geraden, (3) in einem Zickzackweg.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Arbeit für Weg (1).</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Erläutern Sie, warum für die Wege (2) und (3) dasselbe Ergebnis herauskommt, obwohl die Strecken länger sind.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Begründen Sie, dass die Arbeit auf einem geschlossenen Weg null ist, und nennen Sie eine mechanische Analogie.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Zerlegen Sie eine schräge Verschiebung in einen Anteil längs der Feldlinien und einen quer dazu.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(W = q \\cdot U = 10 \\cdot 10^{-9}\\,\\text{C} \\cdot 500\\,\\text{V} = 5{,}0 \\cdot 10^{-6}\\,\\text{J}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Die Kraft \\(\\vec F = q\\vec E\\) zeigt überall in Feldlinienrichtung. Zerlegt man eine beliebige Verschiebung in einen Anteil <em>längs</em> und einen <em>quer</em> zu den Feldlinien, so leistet der Queranteil keine Arbeit (Kraft steht senkrecht zum Weg). Es zählt nur die insgesamt in Feldrichtung zurückgelegte Strecke &ndash; und die ist bei allen drei Wegen gleich \\(d\\). Also \\(W = q\\,E\\,d = q\\,U\\) für jeden Weg.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Hin- und Rückweg durchlaufen dieselbe Spannung mit umgekehrtem Vorzeichen, die Beiträge heben sich auf: \\(W_{\\text{Umlauf}} = 0\\). Das elektrostatische Feld ist damit ein <em>konservatives</em> Feld &ndash; genau wie das Schwerefeld, in dem die Hubarbeit \\(m\\,g\\,h\\) nur von der Höhendifferenz abhängt, nicht vom Weg der Treppe.
+</div></div>
+<div class="result">W = 5,0 µJ auf jedem Weg; Umlaufarbeit = 0 (konservatives Feld)</div>`,
+prompt:`Ich übe die Wegunabhängigkeit der Arbeit im elektrischen Feld (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben, in denen verschiedene Wege zwischen denselben Punkten verglichen werden, eine mit schräger Verschiebung und Zerlegung in Komponenten, eine mit einem geschlossenen Umlauf und eine mit der Analogie zum Schwerefeld. Vollständige Begründungen, SI-Einheiten, Dezimalkomma.`},
+
+k4:{title:"Kapazität berechnen und Einheiten umrechnen (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Plattenkondensator besteht aus zwei kreisrunden Platten mit Radius \\(r = 12\\,\\text{cm}\\).</p>
+  <div class="given-box">r = 12 cm<br>d = 2,0 mm<br>U = 600 V<br>&epsilon;&#8320; = 8,854 &middot; 10&#8315;&#185;&#178; As/(Vm)<br>Luft: &epsilon;&#7523; &asymp; 1</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Plattenfläche und die Kapazität. Geben Sie das Ergebnis in pF an.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die gespeicherte Ladung.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Welche Fläche bräuchte ein Kondensator gleicher Bauart für 1,0 nF?</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(A = \\pi r^2 = \\pi \\cdot (0{,}12\\,\\text{m})^2 = 0{,}0452\\,\\text{m}^2\\)<br>
+  \\(C = \\varepsilon_0 \\dfrac{A}{d} = 8{,}854 \\cdot 10^{-12} \\cdot \\dfrac{0{,}0452}{0{,}0020}\\,\\text{F} = 2{,}0 \\cdot 10^{-10}\\,\\text{F} = 200\\,\\text{pF}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(Q = C \\cdot U = 2{,}0 \\cdot 10^{-10}\\,\\text{F} \\cdot 600\\,\\text{V} = 1{,}2 \\cdot 10^{-7}\\,\\text{C} = 0{,}12\\,\\text{µC}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(A = \\dfrac{C\\,d}{\\varepsilon_0} = \\dfrac{1{,}0 \\cdot 10^{-9} \\cdot 0{,}0020}{8{,}854 \\cdot 10^{-12}}\\,\\text{m}^2 = 0{,}226\\,\\text{m}^2\\) &ndash; also die fünffache Fläche, Radius rund 27 cm.
+</div></div>
+<div class="result">C = 200 pF &nbsp;|&nbsp; Q = 0,12 µC &nbsp;|&nbsp; A = 0,226 m&sup2;</div>`,
+prompt:`Ich übe C = Q/U und C = ε0·εr·A/d (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben mit wechselnder gesuchter Größe (C, A, d, Q), davon eine mit kreisrunden und eine mit quadratischen Platten, und achte auf Einheitenumrechnung pF/nF/µF. Vollständige Lösungen mit Umstellschritt, SI-Einheiten, Dezimalkomma.`},
+
+k5:{title:"Dielektrikum und Einfluss der Bauparameter (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein luftgefüllter Plattenkondensator hat \\(C_0 = 150\\,\\text{pF}\\). Nun wird der Raum zwischen den Platten vollständig mit einem Dielektrikum (\\(\\varepsilon_r = 4{,}5\\)) ausgefüllt.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die neue Kapazität.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Erklären Sie auf Teilchenebene, warum ein Dielektrikum die Kapazität erhöht.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Wie ändert sich \\(C\\), wenn man zusätzlich den Plattenabstand halbiert und die Fläche auf ein Drittel verkleinert? Rechnen Sie mit Faktoren, nicht mit Zahlenwerten.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Faktorrechnung: \\(C \\sim \\varepsilon_r\\), \\(C \\sim A\\), \\(C \\sim 1/d\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(C = \\varepsilon_r \\cdot C_0 = 4{,}5 \\cdot 150\\,\\text{pF} = 675\\,\\text{pF}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Im Feld richten sich die Moleküle des Dielektrikums aus bzw. werden polarisiert. An den Grenzflächen entstehen gebundene Ladungen, deren eigenes Feld dem äußeren entgegengesetzt ist. Das Gesamtfeld im Inneren wird dadurch um den Faktor \\(\\varepsilon_r\\) geschwächt, die Spannung \\(U = E\\,d\\) sinkt bei gleicher Ladung &ndash; und damit steigt \\(C = Q/U\\) um denselben Faktor.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(C_{\\text{neu}} = C \\cdot \\tfrac{1}{3} \\cdot 2 = 675\\,\\text{pF} \\cdot \\tfrac{2}{3} = 450\\,\\text{pF}\\). Halber Abstand verdoppelt, ein Drittel der Fläche drittelt &ndash; zusammen Faktor 2/3.
+</div></div>
+<div class="result">C = 675 pF &nbsp;|&nbsp; nach Umbau 450 pF</div>`,
+prompt:`Ich übe die Wirkung eines Dielektrikums und den Einfluss von A, d und εr auf die Kapazität (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben: eine reine Faktorrechnung ohne Taschenrechner, eine mit Zahlenwerten und Teileinschub eines Dielektrikums, und eine Erklärungsaufgabe zur Polarisation. Vollständige Lösungen, Dezimalkomma.`},
+
+k6:{title:"Influenz und der feldfreie Innenraum (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein ungeladener Metallstab wird in das Feld eines Plattenkondensators gebracht und dort in der Mitte durchgetrennt; danach werden die beiden Hälften einzeln aus dem Feld genommen und an ein Elektrometer gehalten.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Beschreiben Sie, was mit den Elektronen im Stab geschieht, solange er im Feld ist.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Erklären Sie, welche Ladung die beiden Hälften nach dem Trennen tragen und warum.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Begründen Sie, warum das Innere eines geschlossenen Metallkörpers im statischen Fall feldfrei ist, und nennen Sie eine Anwendung.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Die frei beweglichen Elektronen werden entgegen der Feldrichtung verschoben. Das der positiven Platte zugewandte Ende wird dadurch negativ, das andere positiv. Insgesamt bleibt der Stab neutral &ndash; es wird nur <em>umverteilt</em> (Influenz). Die Verschiebung endet, sobald das Feld der verschobenen Ladungen das äußere Feld im Inneren gerade aufhebt.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Trennt man den Stab <em>im</em> Feld, so sitzt auf jeder Hälfte der jeweilige Ladungsüberschuss fest. Außerhalb des Feldes zeigt das Elektrometer daher für die eine Hälfte eine negative, für die andere eine betragsgleiche positive Ladung. Ladungserhaltung: die Summe ist weiterhin null.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Jede verbleibende Feldstärke im Metall würde die freien Elektronen weiter verschieben; der Zustand ist erst statisch, wenn \\(E = 0\\) im Inneren gilt. Alle Überschussladungen sitzen auf der Oberfläche. Anwendung: faradayscher Käfig &ndash; Auto, Flugzeug, Abschirmung von Messkabeln.
+</div></div>
+<div class="result">Influenz = Ladungstrennung ohne Ladungsänderung; im Metall gilt statisch E = 0</div>`,
+prompt:`Ich übe Influenz und faradayschen Käfig (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben: eine mit geteiltem Metallstab im Feld, eine mit Elektrometer und Annäherung eines geladenen Stabes ohne Berührung, und eine Transferaufgabe zur Abschirmung. Vollständige, fachsprachlich saubere Lösungen.`},
+
+k7:{title:"Energie des geladenen Kondensators (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Kondensator wird aufgeladen.</p>
+  <div class="given-box">C = 200 pF<br>U = 600 V</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die gespeicherte Energie.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Erläutern Sie, warum nicht \\(W = Q \\cdot U\\) gilt, obwohl \\(Q\\) Ladungen die Spannung \\(U\\) durchlaufen haben.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Um welchen Faktor ändert sich die Energie, wenn die Spannung verdreifacht wird?</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Die Fläche unter dem \\(U(Q)\\)-Diagramm ist ein Dreieck, kein Rechteck.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(W = \\tfrac{1}{2}C U^2 = 0{,}5 \\cdot 2{,}0 \\cdot 10^{-10}\\,\\text{F} \\cdot (600\\,\\text{V})^2 = 3{,}6 \\cdot 10^{-5}\\,\\text{J} = 36\\,\\text{µJ}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Die Spannung wächst beim Laden <em>mit</em> der Ladung: Die erste Ladungsportion wird bei \\(U \\approx 0\\) transportiert, die letzte bei vollem \\(U\\). Im \\(U(Q)\\)-Diagramm ist \\(U\\) proportional zu \\(Q\\); die Arbeit ist die Dreiecksfläche \\(\\tfrac{1}{2}QU\\), nicht die Rechteckfläche \\(Q\\,U\\). \\(W = Q\\,U\\) gilt nur, wenn die Spannung während des Transports konstant bleibt.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Wegen \\(W \\sim U^2\\): Faktor \\(3^2 = 9\\), also \\(W = 324\\,\\text{µJ}\\).
+</div></div>
+<div class="result">W = 36 µJ &nbsp;|&nbsp; bei dreifacher Spannung 324 µJ (Faktor 9)</div>`,
+prompt:`Ich übe die Energie des geladenen Kondensators, W = ½CU² = ½QU = Q²/(2C) (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben mit wechselnder gesuchter Größe, davon eine Faktoraufgabe (Spannung bzw. Ladung verdoppeln) und eine mit Energievergleich zweier Kondensatoren. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+k8:{title:"Lade- und Entladekurve mit τ = R · C auswerten (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein Kondensator wird über einen Widerstand aus einer Quelle mit \\(U_0 = 600\\,\\text{V}\\) geladen.</p>
+  <div class="given-box">C = 200 pF<br>R = 4,7 M&Omega;<br>U&#8320; = 600 V</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Zeitkonstante \\(\\tau\\) und geben Sie an, welchen Bruchteil von \\(U_0\\) der Kondensator nach \\(\\tau\\) erreicht hat.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie mit \\(u_C(t) = U_0\\left(1 - e^{-t/\\tau}\\right)\\) die Spannung nach \\(t = 2{,}0\\,\\text{ms}\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Nach dem Umschalten entlädt sich der Kondensator über denselben Widerstand. Nach welcher Zeit ist die Spannung auf 10 % gefallen?</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Für c) \\(u_C = U_0 e^{-t/\\tau}\\) logarithmieren: \\(t = -\\tau \\cdot \\ln(u_C/U_0)\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(\\tau = R \\cdot C = 4{,}7 \\cdot 10^{6}\\,\\Omega \\cdot 2{,}0 \\cdot 10^{-10}\\,\\text{F} = 9{,}4 \\cdot 10^{-4}\\,\\text{s} = 0{,}94\\,\\text{ms}\\).<br>
+  Nach \\(t = \\tau\\) gilt \\(u_C = U_0(1 - e^{-1}) = 0{,}63\\,U_0 \\approx 379\\,\\text{V}\\) &ndash; die 63-%-Regel.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(t/\\tau = 2{,}0\\,\\text{ms} / 0{,}94\\,\\text{ms} = 2{,}13\\)<br>
+  \\(u_C = 600\\,\\text{V} \\cdot (1 - e^{-2{,}13}) = 600\\,\\text{V} \\cdot 0{,}881 = 529\\,\\text{V}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(t = -\\tau \\cdot \\ln(0{,}10) = 0{,}94\\,\\text{ms} \\cdot 2{,}30 = 2{,}2\\,\\text{ms}\\) &ndash; also gut zwei Zeitkonstanten; nach \\(\\tau\\) wären noch 37 % übrig.
+</div></div>
+<div class="result">&tau; = 0,94 ms &nbsp;|&nbsp; u(2,0 ms) = 529 V &nbsp;|&nbsp; t(10 %) = 2,2 ms</div>`,
+prompt:`Ich übe Lade- und Entladevorgang am Kondensator mit τ = R·C (Physik-LK Klasse 12, AFB II). Erstelle 4 Aufgaben: Zeitkonstante berechnen, Spannung nach gegebener Zeit, Zeit bis zu einem gegebenen Spannungswert (mit Logarithmieren) und eine Auswertung einer Messwerttabelle u(t) mit Bestimmung von τ aus der 37-%-Regel. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+k9:{title:"Quelle angeschlossen oder getrennt? (AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Ein Plattenkondensator (\\(C_0 = 200\\,\\text{pF}\\)) ist auf \\(U_0 = 600\\,\\text{V}\\) geladen. Nun wird der Plattenabstand verdoppelt &ndash; einmal <strong>mit</strong> angeschlossener Quelle, einmal <strong>nach</strong> dem Abtrennen der Quelle.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Geben Sie für beide Fälle an, welche Größe konstant bleibt, und begründen Sie das.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie für beide Fälle \\(C\\), \\(Q\\), \\(U\\) und \\(E\\) nach dem Auseinanderziehen.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">In welchem Fall muss beim Auseinanderziehen mehr Arbeit verrichtet werden? Begründen Sie mit der Energiebilanz.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Bei abgetrennter Quelle kann keine Ladung mehr zu- oder abfließen.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  <strong>Quelle angeschlossen:</strong> \\(U = 600\\,\\text{V}\\) bleibt konstant, die Ladung kann nachfließen bzw. abfließen.<br>
+  <strong>Quelle getrennt:</strong> \\(Q = C_0U_0 = 0{,}12\\,\\text{µC}\\) bleibt konstant, denn es gibt keinen Weg für Ladungstransport; die Spannung stellt sich neu ein.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  In beiden Fällen halbiert sich die Kapazität: \\(C = 100\\,\\text{pF}\\).<br>
+  <strong>Angeschlossen:</strong> \\(U = 600\\,\\text{V}\\), \\(Q = C\\,U = 0{,}060\\,\\text{µC}\\) (die Hälfte fließt zurück), \\(E = U/d\\) halbiert sich.<br>
+  <strong>Getrennt:</strong> \\(Q = 0{,}12\\,\\text{µC}\\), \\(U = Q/C = 1200\\,\\text{V}\\) (verdoppelt), \\(E = U/d\\) bleibt <em>unverändert</em>, weil \\(E = \\sigma/\\varepsilon_0\\) nur von der Flächenladungsdichte abhängt.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  <strong>Getrennt:</strong> \\(W\\) steigt von \\(\\tfrac{1}{2}Q^2/C_0 = 36\\,\\text{µJ}\\) auf \\(\\tfrac{1}{2}Q^2/C = 72\\,\\text{µJ}\\) &ndash; die gesamten \\(36\\,\\text{µJ}\\) stammen aus der mechanischen Arbeit.<br>
+  <strong>Angeschlossen:</strong> \\(W\\) sinkt von \\(36\\,\\text{µJ}\\) auf \\(\\tfrac{1}{2}CU^2 = 18\\,\\text{µJ}\\); die Quelle nimmt Energie zurück auf. Mechanisch muss hier weniger aufgewendet werden &ndash; der Kraftaufwand sinkt mit dem abnehmenden Feld.
+</div></div>
+<div class="result">angeschlossen: U fest, Q und E halbiert &nbsp;|&nbsp; getrennt: Q fest, U verdoppelt, E unverändert</div>`,
+prompt:`Ich übe die Unterscheidung "Spannungsquelle angeschlossen" (U konstant) gegenüber "Quelle abgetrennt" (Q konstant) am Plattenkondensator (Physik-LK Klasse 12, AFB III). Erstelle 3 Aufgaben mit Abstandsänderung, Dielektrikum-Einschub und Flächenänderung, jeweils für beide Fälle, mit vollständiger Diskussion von C, Q, U, E und der Energie. Dezimalkomma, SI-Einheiten.`},
+
+l1:{title:"Potenzielle Energie im homogenen Feld (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron startet an der negativen Platte eines Plattenkondensators.</p>
+  <div class="given-box">d = 4,0 cm<br>U = 500 V<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Feldstärke und die Kraft auf das Elektron.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die potenzielle Energie des Elektrons an der Startplatte mit \\(E_{\\text{pot}} = q\\,E\\,d\\) und zur Kontrolle mit \\(E_{\\text{pot}} = q\\,U\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Stellen Sie die Analogie zur Hubarbeit \\(m\\,g\\,h\\) her: Welche Größe entspricht welcher?</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(E = U/d = 500\\,\\text{V} / 0{,}040\\,\\text{m} = 1{,}25 \\cdot 10^{4}\\,\\tfrac{\\text{V}}{\\text{m}}\\)<br>
+  \\(F = e \\cdot E = 1{,}602 \\cdot 10^{-19} \\cdot 1{,}25 \\cdot 10^{4}\\,\\text{N} = 2{,}0 \\cdot 10^{-15}\\,\\text{N}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(E_{\\text{pot}} = e\\,E\\,d = 2{,}0 \\cdot 10^{-15}\\,\\text{N} \\cdot 0{,}040\\,\\text{m} = 8{,}0 \\cdot 10^{-17}\\,\\text{J}\\)<br>
+  Kontrolle: \\(E_{\\text{pot}} = e\\,U = 1{,}602 \\cdot 10^{-19}\\,\\text{C} \\cdot 500\\,\\text{V} = 8{,}0 \\cdot 10^{-17}\\,\\text{J}\\) &ndash; entspricht 500 eV.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(m \\leftrightarrow q\\) (die „Feldladung&ldquo;), \\(g \\leftrightarrow E\\) (die Feldstärke), \\(h \\leftrightarrow s\\) (der Weg längs der Feldlinien). Aus \\(W = m\\,g\\,h\\) wird \\(W = q\\,E\\,s\\). Beide Felder sind homogen und konservativ, deshalb die gleiche Struktur.
+</div></div>
+<div class="result">E = 1,25 &middot; 10&#8308; V/m &nbsp;|&nbsp; F = 2,0 &middot; 10&#8315;&#185;&#8309; N &nbsp;|&nbsp; E_pot = 8,0 &middot; 10&#8315;&#185;&#8311; J = 500 eV</div>`,
+prompt:`Ich übe die potenzielle Energie einer Ladung im homogenen elektrischen Feld, E_pot = q·E·s = q·U, und die Analogie zu m·g·h (Physik-LK Klasse 12, AFB I). Erstelle 3 Aufgaben mit Elektron, Proton und einem geladenen Staubteilchen, jeweils mit Umrechnung Joule <-> Elektronvolt. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+l2:{title:"Endgeschwindigkeit nach Beschleunigungsspannung (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein ruhendes Elektron durchläuft die Beschleunigungsspannung \\(U_a\\).</p>
+  <div class="given-box">U&#8320; = 500 V<br>m&#8337; = 9,109 &middot; 10&#8315;&#179;&#185; kg<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Leiten Sie \\(v = \\sqrt{\\dfrac{2qU}{m}}\\) aus dem Energieansatz her.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Endgeschwindigkeit und geben Sie sie als Anteil der Lichtgeschwindigkeit an.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Welche Spannung wäre nötig, um die doppelte Geschwindigkeit zu erreichen?</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Bei \\(v < 10\\,\\%\\,c\\) darf klassisch gerechnet werden.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Energieerhaltung: \\(\\tfrac{1}{2}mv^2 = q\\,U\\) &nbsp;&rarr;&nbsp; \\(v^2 = \\dfrac{2qU}{m}\\) &nbsp;&rarr;&nbsp; \\(v = \\sqrt{\\dfrac{2qU}{m}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(v = \\sqrt{\\dfrac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 500}{9{,}109 \\cdot 10^{-31}}}\\,\\tfrac{\\text{m}}{\\text{s}} = 1{,}33 \\cdot 10^{7}\\,\\tfrac{\\text{m}}{\\text{s}}\\)<br>
+  Das sind \\(1{,}33 \\cdot 10^{7} / 3{,}00 \\cdot 10^{8} = 4{,}4\\,\\%\\) der Lichtgeschwindigkeit &ndash; klassische Rechnung zulässig.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Wegen \\(v \\sim \\sqrt{U}\\) braucht die doppelte Geschwindigkeit die <em>vierfache</em> Spannung: \\(U = 2000\\,\\text{V}\\).
+</div></div>
+<div class="result">v = 1,33 &middot; 10&#8311; m/s &asymp; 4,4 % c &nbsp;|&nbsp; doppeltes v bei 2000 V</div>`,
+prompt:`Ich übe v = Wurzel(2qU/m) für beschleunigte Ladungsträger (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben: Geschwindigkeit aus Spannung, Spannung aus geforderter Geschwindigkeit, ein Proton und ein einfach geladenes Ion, jeweils mit Prüfung, ob klassisch gerechnet werden darf (Anteil von c). Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+l3:{title:"Energieerhaltung als Ansatz formulieren (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron startet in der <em>Mitte</em> zwischen den Platten (\\(d = 4{,}0\\,\\text{cm}\\), \\(U = 500\\,\\text{V}\\)) aus der Ruhe und erreicht die positive Platte.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Formulieren Sie den Energieansatz und benennen Sie die beteiligten Energieformen.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die aufgenommene Energie und die Endgeschwindigkeit.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Vergleichen Sie mit dem Start an der negativen Platte (\\(v = 1{,}33 \\cdot 10^{7}\\,\\text{m/s}\\)) und erläutern Sie den Faktor.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Die potenzielle Energie der Ladung im Feld wird vollständig in kinetische Energie umgewandelt:
+  \\(E_{\\text{pot}} \\rightarrow E_{\\text{kin}}\\), also \\(q\\,U_{\\text{durchlaufen}} = \\tfrac{1}{2}mv^2\\). Reibung oder Abstrahlung werden vernachlässigt; die Gewichtskraft ist gegenüber \\(F = eE\\) um viele Zehnerpotenzen kleiner.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Von der Mitte aus wird nur die halbe Spannung durchlaufen: \\(U' = 250\\,\\text{V}\\).<br>
+  \\(E_{\\text{kin}} = e\\,U' = 1{,}602 \\cdot 10^{-19} \\cdot 250\\,\\text{J} = 4{,}0 \\cdot 10^{-17}\\,\\text{J}\\)<br>
+  \\(v = \\sqrt{\\dfrac{2 \\cdot 4{,}0 \\cdot 10^{-17}}{9{,}109 \\cdot 10^{-31}}}\\,\\tfrac{\\text{m}}{\\text{s}} = 9{,}4 \\cdot 10^{6}\\,\\tfrac{\\text{m}}{\\text{s}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Die Energie halbiert sich, die Geschwindigkeit aber nur um den Faktor \\(1/\\sqrt{2} = 0{,}707\\): \\(1{,}33 \\cdot 10^{7} \\cdot 0{,}707 = 9{,}4 \\cdot 10^{6}\\,\\text{m/s}\\). Grund: \\(v \\sim \\sqrt{E_{\\text{kin}}}\\).
+</div></div>
+<div class="result">E_kin = 4,0 &middot; 10&#8315;&#185;&#8311; J &nbsp;|&nbsp; v = 9,4 &middot; 10&#8310; m/s (Faktor 1/&radic;2)</div>`,
+prompt:`Ich übe den Energieerhaltungsansatz für geladene Teilchen im elektrischen Feld (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben, bei denen das Teilchen nicht an einer Platte startet oder mit einer Anfangsgeschwindigkeit eintritt, sodass der Ansatz ½mv² + qU-Terme sorgfältig aufgestellt werden muss. Vollständige Lösungen mit benannten Energieformen, Dezimalkomma.`},
+
+l4:{title:"Elektron und Proton bei gleicher Spannung (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron und ein Proton durchlaufen (in entgegengesetzter Richtung) jeweils dieselbe Spannung \\(U = 500\\,\\text{V}\\).</p>
+  <div class="given-box">m&#8337; = 9,109 &middot; 10&#8315;&#179;&#185; kg<br>m&#8346; = 1,673 &middot; 10&#8315;&#178;&#8311; kg<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Vergleichen Sie die aufgenommene kinetische Energie beider Teilchen.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Endgeschwindigkeit des Protons.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Begründen Sie den Geschwindigkeitsunterschied mit einem Faktor, ohne beide Werte einzeln zu berechnen.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> \\(m_p/m_e \\approx 1836\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(E_{\\text{kin}} = q\\,U\\) hängt nur von Ladung und Spannung ab. Beide tragen den Betrag \\(e\\), also nehmen beide dieselbe Energie \\(8{,}0 \\cdot 10^{-17}\\,\\text{J} = 500\\,\\text{eV}\\) auf.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(v_p = \\sqrt{\\dfrac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 500}{1{,}673 \\cdot 10^{-27}}}\\,\\tfrac{\\text{m}}{\\text{s}} = 3{,}1 \\cdot 10^{5}\\,\\tfrac{\\text{m}}{\\text{s}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Bei gleicher Energie gilt \\(v \\sim 1/\\sqrt{m}\\). Mit \\(m_p/m_e \\approx 1836\\) folgt \\(v_e/v_p = \\sqrt{1836} \\approx 43\\).<br>
+  Probe: \\(1{,}33 \\cdot 10^{7} / 3{,}1 \\cdot 10^{5} = 43\\). Das Proton ist also rund 43-mal langsamer, obwohl es dieselbe Energie trägt.
+</div></div>
+<div class="result">gleiche Energie 500 eV &nbsp;|&nbsp; v_p = 3,1 &middot; 10&#8309; m/s &nbsp;|&nbsp; v_e/v_p = &radic;1836 &asymp; 43</div>`,
+prompt:`Ich übe den Vergleich verschiedener Teilchen (Elektron, Proton, Alphateilchen, einfach und zweifach geladene Ionen) bei gleicher Beschleunigungsspannung (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben, in denen Energie und Geschwindigkeit verglichen und die Verhältnisse als Wurzelfaktoren begründet werden. Vollständige Lösungen, Dezimalkomma.`},
+
+l5:{title:"Vorhersagen aus v ~ Wurzel(U) (AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron wird in einem Plattenkondensator (\\(d = 4{,}0\\,\\text{cm}\\), \\(U = 500\\,\\text{V}\\)) beschleunigt.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Sagen Sie <em>ohne</em> Rechnung voraus, wie sich die Endgeschwindigkeit ändert, wenn das Elektron erst bei einem Viertel des Plattenabstands vor der Zielplatte startet. Begründen Sie.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Um welchen Faktor muss die Spannung erhöht werden, damit die Endgeschwindigkeit um 50 % steigt?</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Eine Mitschülerin behauptet: „Doppelte Spannung bedeutet doppelte Geschwindigkeit, weil die Kraft doppelt so groß ist.&ldquo; Nehmen Sie begründet Stellung.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Nur ein Viertel des Weges längs der Feldlinien bedeutet ein Viertel der durchlaufenen Spannung und damit ein Viertel der Energie. Wegen \\(v \\sim \\sqrt{U}\\) halbiert sich die Geschwindigkeit: Faktor \\(\\sqrt{1/4} = 1/2\\), also \\(6{,}6 \\cdot 10^{6}\\,\\text{m/s}\\).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(v' = 1{,}5\\,v\\) verlangt \\(U' = 1{,}5^2 \\cdot U = 2{,}25\\,U\\), also \\(1125\\,\\text{V}\\).
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Die Aussage ist falsch. Zwar verdoppelt sich die Kraft \\(F = eU/d\\) und damit die Beschleunigung &ndash; aber das Teilchen erreicht die Platte dadurch auch <em>früher</em>, die Beschleunigung wirkt kürzer. Der Energieansatz \\(\\tfrac{1}{2}mv^2 = eU\\) zeigt sauber: \\(v \\sim \\sqrt{U}\\). Bei doppelter Spannung steigt \\(v\\) nur um den Faktor \\(\\sqrt{2} \\approx 1{,}41\\); verdoppelt wird die <em>Energie</em>, nicht die Geschwindigkeit.
+</div></div>
+<div class="result">a) halbe Geschwindigkeit &nbsp;|&nbsp; b) Faktor 2,25 &nbsp;|&nbsp; c) falsch: v ~ &radic;U, Faktor &radic;2</div>`,
+prompt:`Ich übe Proportionalitätsargumente bei beschleunigten Ladungsträgern, insbesondere v ~ Wurzel(U) (Physik-LK Klasse 12, AFB III). Erstelle 3 Aufgaben mit Vorhersagen ohne Taschenrechner und je einer Fehlvorstellung ("doppelte Spannung = doppelte Geschwindigkeit", "halber Abstand = halbe Geschwindigkeit"), zu der Stellung genommen werden soll. Vollständige Begründungen, Dezimalkomma.`},
+
+q1:{title:"Analogie zum waagerechten Wurf (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron tritt mit \\(v_0\\) parallel zu den Platten mittig in einen Querfeld-Kondensator ein.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Beschreiben Sie die Bewegung getrennt in \\(x\\)- und \\(y\\)-Richtung und geben Sie die beiden Bewegungsgleichungen an.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Stellen Sie jede Größe des waagerechten Wurfs ihrer Entsprechung im Querfeld gegenüber.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Begründen Sie, warum die Bahn innerhalb der Platten eine Parabel und danach eine Gerade ist.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Unabhängigkeitsprinzip: Die beiden Richtungen beeinflussen sich nicht.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(x\\)-Richtung (längs der Platten, kräftefrei): \\(x(t) = v_0\\,t\\), gleichförmig.<br>
+  \\(y\\)-Richtung (quer, konstante Kraft \\(F = eE = eU_y/d\\)): \\(y(t) = \\tfrac{1}{2}a\\,t^2\\) mit \\(a = \\dfrac{e\\,U_y}{m_e\\,d}\\), \\(v_y(t) = a\\,t\\).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(v_0 \\leftrightarrow v_0\\) (Abwurfgeschwindigkeit), \\(a \\leftrightarrow g\\) (konstante Beschleunigung), \\(y \\leftrightarrow\\) Fallhöhe, \\(l/v_0 \\leftrightarrow\\) Flugzeit. Einziger Unterschied: \\(g\\) ist naturgegeben, \\(a\\) stellt man über \\(U_y\\) und \\(d\\) selbst ein &ndash; und \\(a\\) ist hier um viele Zehnerpotenzen größer als \\(g\\), weshalb die Schwerkraft vernachlässigt wird.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Innerhalb der Platten: \\(t = x/v_0\\) in \\(y(t)\\) eingesetzt liefert \\(y \\sim x^2\\) &ndash; eine Parabel. Hinter den Platten wirkt keine Kraft mehr, das Elektron behält \\(v_0\\) und das am Plattenende erreichte \\(v_y\\) bei: geradlinig-gleichförmige Bewegung unter dem Austrittswinkel.
+</div></div>
+<div class="result">x(t) = v&#8320;t (gleichförmig), y(t) = ½at² mit a = eU_y/(m_e d) &rarr; Wurfparabel</div>`,
+prompt:`Ich übe die Analogie zwischen waagerechtem Wurf und der Ablenkung eines Elektrons im Querfeld (Physik-LK Klasse 12, AFB I). Erstelle 3 Aufgaben: Bewegungsgleichungen aufstellen, Größen einander zuordnen und begründen, warum die Schwerkraft vernachlässigt werden darf (mit Zahlenabschätzung F_el/F_G). Vollständige Lösungen, Dezimalkomma.`},
+
+q2:{title:"Querbeschleunigung, Eintrittsgeschwindigkeit, Flugzeit (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Elektron wird mit \\(U_a\\) beschleunigt und tritt dann mittig in den Ablenkkondensator ein.</p>
+  <div class="given-box">U&#8336; = 2500 V<br>U_y = 2000 V<br>d = 5,0 cm<br>l = 8,0 cm<br>m&#8337; = 9,109 &middot; 10&#8315;&#179;&#185; kg, e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Eintrittsgeschwindigkeit \\(v_0\\) und prüfen Sie, ob klassisch gerechnet werden darf.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Querbeschleunigung \\(a\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Berechnen Sie die Aufenthaltsdauer zwischen den Platten.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(v_0 = \\sqrt{\\dfrac{2eU_a}{m_e}} = \\sqrt{\\dfrac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 2500}{9{,}109 \\cdot 10^{-31}}}\\,\\tfrac{\\text{m}}{\\text{s}} = 2{,}96 \\cdot 10^{7}\\,\\tfrac{\\text{m}}{\\text{s}}\\)<br>
+  Das sind \\(9{,}9\\,\\%\\) von \\(c\\) &ndash; knapp unter der üblichen 10-%-Grenze, klassische Rechnung noch vertretbar.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(a = \\dfrac{e\\,U_y}{m_e\\,d} = \\dfrac{1{,}602 \\cdot 10^{-19} \\cdot 2000}{9{,}109 \\cdot 10^{-31} \\cdot 0{,}050}\\,\\tfrac{\\text{m}}{\\text{s}^2} = 7{,}04 \\cdot 10^{15}\\,\\tfrac{\\text{m}}{\\text{s}^2}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(t = \\dfrac{l}{v_0} = \\dfrac{0{,}080\\,\\text{m}}{2{,}96 \\cdot 10^{7}\\,\\text{m/s}} = 2{,}7 \\cdot 10^{-9}\\,\\text{s} = 2{,}7\\,\\text{ns}\\)
+</div></div>
+<div class="result">v&#8320; = 2,96 &middot; 10&#8311; m/s (9,9 % c) &nbsp;|&nbsp; a = 7,0 &middot; 10&#185;&#8309; m/s² &nbsp;|&nbsp; t = 2,7 ns</div>`,
+prompt:`Ich übe die Grundgrößen der Querfeld-Ablenkung: v0 aus der Beschleunigungsspannung, a = e·U_y/(m_e·d) und die Flugzeit t = l/v0 (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben mit wechselnden Daten, einmal mit einem Proton statt eines Elektrons, jeweils mit Prüfung des Anteils von c. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+q3:{title:"Bahngleichung vollständig herleiten (AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Ein mit \\(U_a\\) beschleunigtes Elektron tritt mittig in einen Ablenkkondensator (Plattenabstand \\(d\\), Ablenkspannung \\(U_y\\)) ein.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Leiten Sie Schritt für Schritt die Bahngleichung \\(y(x) = \\dfrac{U_y}{4\\,d\\,U_a}\\,x^2\\) her.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Begründen Sie jeden Schritt fachlich (welches Gesetz, welche Annahme).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Kontrollieren Sie das Ergebnis mit einer Einheitenbetrachtung.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Erst \\(a\\) und \\(v_0\\) getrennt aufschreiben, dann \\(t = x/v_0\\) einsetzen &ndash; erst ganz am Schluss kürzen.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">1</div><div>
+  <strong>Querrichtung:</strong> konstante Kraft \\(F = e\\,E_y = \\dfrac{e\\,U_y}{d}\\), also \\(a = \\dfrac{e\\,U_y}{m_e\\,d}\\) (2. newtonsches Gesetz).<br>
+  Aus der Ruhe in \\(y\\)-Richtung: \\(y(t) = \\tfrac{1}{2}a\\,t^2\\).
+</div></div>
+<div class="sol-step"><div class="snum">2</div><div>
+  <strong>Längsrichtung:</strong> keine Kraft &rarr; gleichförmig, \\(x = v_0\\,t\\) &rarr; \\(t = \\dfrac{x}{v_0}\\) (Unabhängigkeitsprinzip).
+</div></div>
+<div class="sol-step"><div class="snum">3</div><div>
+  <strong>Einsetzen:</strong> \\(y(x) = \\tfrac{1}{2}\\,\\dfrac{e\\,U_y}{m_e\\,d}\\cdot\\dfrac{x^2}{v_0^{\\,2}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">4</div><div>
+  <strong>\\(v_0\\) ersetzen:</strong> aus \\(\\tfrac{1}{2}m_e v_0^{\\,2} = e\\,U_a\\) folgt \\(v_0^{\\,2} = \\dfrac{2eU_a}{m_e}\\) (Energieerhaltung).
+</div></div>
+<div class="sol-step"><div class="snum">5</div><div>
+  <strong>Kürzen:</strong> \\(y(x) = \\dfrac{1}{2}\\cdot\\dfrac{e\\,U_y}{m_e\\,d}\\cdot\\dfrac{m_e}{2eU_a}\\,x^2 = \\dfrac{U_y}{4\\,d\\,U_a}\\,x^2\\)<br>
+  \\(e\\) und \\(m_e\\) fallen vollständig heraus.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Einheiten: \\(\\dfrac{\\text{V}}{\\text{m}\\cdot\\text{V}}\\cdot\\text{m}^2 = \\text{m}\\) &#10003; &ndash; das Ergebnis ist eine Länge.
+</div></div>
+<div class="result">y(x) = U_y &middot; x² / (4 &middot; d &middot; U&#8336;)</div>`,
+prompt:`Ich übe die Herleitung der Bahngleichung y(x) = U_y·x²/(4·d·U_a) für die Querfeld-Ablenkung (Physik-LK Klasse 12, AFB III). Erstelle 2 Herleitungsaufgaben mit unterschiedlicher Vorgabe (einmal mit gegebenem v0 statt U_a, einmal für ein Teilchen mit Ladung q und Masse m) sowie eine Aufgabe, in der eine fehlerhafte Herleitung gefunden und korrigiert werden soll. Vollständige, kommentierte Lösungsschritte, Dezimalkomma.`},
+
+q4:{title:"Ablenkung am Plattenende berechnen (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Für einen Ablenkkondensator gelten folgende Daten.</p>
+  <div class="given-box">U&#8336; = 2500 V<br>U_y = 1200 V<br>d = 5,0 cm<br>l = 8,0 cm</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Ablenkung \\(y(l)\\) am Plattenende.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Welche Ablenkspannung wäre nötig, um eine Ablenkung von genau 1,0 cm zu erreichen?</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Auf welchen Wert müsste \\(U_a\\) gesetzt werden, damit die Ablenkung aus a) halbiert wird?</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(y(l) = \\dfrac{U_y\\,l^2}{4\\,d\\,U_a} = \\dfrac{1200\\,\\text{V} \\cdot (0{,}080\\,\\text{m})^2}{4 \\cdot 0{,}050\\,\\text{m} \\cdot 2500\\,\\text{V}} = \\dfrac{7{,}68}{500}\\,\\text{m} = 0{,}01536\\,\\text{m} \\approx 1{,}5\\,\\text{cm}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Umstellen nach \\(U_y\\): \\(U_y = \\dfrac{4\\,d\\,U_a\\,y}{l^2} = \\dfrac{4 \\cdot 0{,}050 \\cdot 2500 \\cdot 0{,}010}{(0{,}080)^2}\\,\\text{V} = 781\\,\\text{V}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Wegen \\(y \\sim 1/U_a\\) muss \\(U_a\\) verdoppelt werden: \\(U_a = 5000\\,\\text{V}\\). Schnellere Elektronen sind kürzer im Feld und werden weniger abgelenkt.
+</div></div>
+<div class="result">y(l) = 1,5 cm &nbsp;|&nbsp; U_y = 781 V für 1,0 cm &nbsp;|&nbsp; U&#8336; = 5000 V für halbe Ablenkung</div>`,
+prompt:`Ich übe die Anwendung der Bahngleichung y(x) = U_y·x²/(4·d·U_a) (Physik-LK Klasse 12, AFB II). Erstelle 4 Aufgaben, in denen abwechselnd y, U_y, U_a, d und l gesucht sind, inklusive sauberem Umstellschritt. Realistische Werte (kV, cm). Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+q5:{title:"Trifft das Elektron die Platte? (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Ein mittig eintretendes Elektron darf höchstens um \\(d/2\\) abgelenkt werden, sonst schlägt es auf der Platte auf.</p>
+  <div class="given-box">U&#8336; = 2500 V<br>U_y = 2000 V<br>d = 5,0 cm<br>l = 8,0 cm</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Prüfen Sie rechnerisch, ob das Elektron die Platten verlässt.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Leiten Sie die Grenzbedingung her und berechnen Sie die größtmögliche Ablenkspannung \\(U_{y,\\max}\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Bestimmen Sie für den Fall aus a) die Stelle \\(x\\), an der das Elektron auftrifft.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Bedingung \\(y(l) \\le d/2\\) in die Bahngleichung einsetzen und nach \\(U_y\\) umstellen.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(y(l) = \\dfrac{2000 \\cdot (0{,}080)^2}{4 \\cdot 0{,}050 \\cdot 2500}\\,\\text{m} = 0{,}0256\\,\\text{m} = 2{,}56\\,\\text{cm}\\)<br>
+  Zulässig wären \\(d/2 = 2{,}5\\,\\text{cm}\\). Wegen \\(2{,}56\\,\\text{cm} > 2{,}5\\,\\text{cm}\\) trifft das Elektron die Platte &ndash; wenn auch nur knapp.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(\\dfrac{U_y\\,l^2}{4\\,d\\,U_a} \\le \\dfrac{d}{2}\\) &nbsp;&rarr;&nbsp; \\(U_y \\le \\dfrac{2\\,d^2\\,U_a}{l^2}\\)<br>
+  \\(U_{y,\\max} = \\dfrac{2 \\cdot (0{,}050)^2 \\cdot 2500}{(0{,}080)^2}\\,\\text{V} = \\dfrac{12{,}5}{0{,}0064}\\,\\text{V} = 1953\\,\\text{V}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(y(x) = d/2\\) nach \\(x\\) auflösen: \\(x = \\sqrt{\\dfrac{2\\,d^2\\,U_a}{U_y}} = \\sqrt{\\dfrac{2 \\cdot (0{,}050)^2 \\cdot 2500}{2000}}\\,\\text{m} = 0{,}079\\,\\text{m} = 7{,}9\\,\\text{cm}\\)<br>
+  Das Elektron schlägt also 1 mm vor dem Plattenende auf.
+</div></div>
+<div class="result">y(l) = 2,56 cm > 2,5 cm &rarr; Aufschlag bei x = 7,9 cm &nbsp;|&nbsp; U_y,max = 1953 V</div>`,
+prompt:`Ich übe die Grenzbedingung y(l) ≤ d/2 bei der Querfeld-Ablenkung (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben: prüfen, ob das Elektron austritt; maximale Ablenkspannung berechnen; Auftreffstelle x bestimmen, wenn es die Platte trifft. Einmal soll das Teilchen nicht mittig, sondern am Rand eintreten. Vollständige Lösungen mit Umstellschritten, Dezimalkomma.`},
+
+q6:{title:"Warum e und m herausfallen (AFB III)",
+aufgabe:`<div class="task-box">
+  <p>In der Bahngleichung \\(y(x) = \\dfrac{U_y}{4\\,d\\,U_a}\\,x^2\\) kommen weder die Ladung noch die Masse des Teilchens vor.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Zeigen Sie anhand der Herleitung genau, an welcher Stelle sich \\(e\\) und \\(m_e\\) wegkürzen.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Erläutern Sie, welche Konsequenz das für ein Proton hat, das dieselbe Anlage durchfliegt.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Bewerten Sie, ob sich mit dieser Anordnung die spezifische Ladung \\(e/m_e\\) bestimmen lässt.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  In der Querbeschleunigung steht \\(a = \\dfrac{e\\,U_y}{m_e\\,d}\\), also der Faktor \\(e/m_e\\).<br>
+  In \\(v_0^{\\,2} = \\dfrac{2eU_a}{m_e}\\) steht derselbe Faktor \\(e/m_e\\).<br>
+  Da \\(y \\sim a/v_0^{\\,2}\\), erscheint \\(e/m_e\\) einmal im Zähler und einmal im Nenner und kürzt sich vollständig heraus.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Ein Proton (gleicher Ladungsbetrag, 1836-fache Masse) wird exakt <em>gleich weit</em> abgelenkt &ndash; es ist zwar viel langsamer, bleibt dafür aber entsprechend länger im Feld. Beide Effekte heben sich auf. Dasselbe gilt für jedes andere Teilchen mit gleichem Ladungsvorzeichen; nur die Flugzeit unterscheidet sich.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Nein. Genau weil \\(e/m_e\\) herausfällt, enthält die gemessene Ablenkung keinerlei Information über die spezifische Ladung. Für deren Bestimmung braucht man eine Anordnung, in der sich die Faktoren <em>nicht</em> wegheben &ndash; etwa die Kombination aus elektrischem und magnetischem Feld (Wien-Filter) oder die Kreisbahn im Magnetfeld. Der Vorteil der reinen Querfeld-Anordnung liegt woanders: Die Ablenkung hängt nur von Spannungen und Geometrie ab und ist dadurch sehr gut reproduzierbar (Oszilloskopröhre).
+</div></div>
+<div class="result">e/m_e steht in a im Zähler und in v&#8320;² im Nenner &rarr; kürzt sich; Ablenkung ist teilchenunabhängig</div>`,
+prompt:`Ich übe die Reflexion darüber, warum in der Bahngleichung der Querfeld-Ablenkung Ladung und Masse herausfallen (Physik-LK Klasse 12, AFB III). Erstelle 3 Aufgaben: eine Nachweisaufgabe am Term, eine Vergleichsaufgabe Elektron/Proton/Alphateilchen und eine Bewertungsaufgabe, ob sich damit e/m bestimmen lässt. Vollständige, fachlich begründete Lösungen.`},
+
+q7:{title:"Qualitative Diskussion der Parameter (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Gegeben ist die Bahngleichung \\(y(l) = \\dfrac{U_y\\,l^2}{4\\,d\\,U_a}\\).</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Geben Sie für jede der vier Größen \\(U_y\\), \\(U_a\\), \\(d\\) und \\(l\\) an, wie sich eine Verdopplung auf die Ablenkung auswirkt.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Welche Änderung bringt die größte Wirkung? Begründen Sie.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Eine Röhre soll bei gleicher Ablenkung mit halber Ablenkspannung auskommen. Nennen Sie zwei konstruktive Möglichkeiten und ihre Nachteile.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(U_y\\) verdoppelt &rarr; \\(y\\) verdoppelt (\\(y \\sim U_y\\)).<br>
+  \\(U_a\\) verdoppelt &rarr; \\(y\\) halbiert (\\(y \\sim 1/U_a\\)).<br>
+  \\(d\\) verdoppelt &rarr; \\(y\\) halbiert (\\(y \\sim 1/d\\)).<br>
+  \\(l\\) verdoppelt &rarr; \\(y\\) <em>vervierfacht</em> (\\(y \\sim l^2\\)).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Die Plattenlänge \\(l\\), weil sie quadratisch eingeht: Sie bestimmt die Zeit, die die Querkraft wirken kann, und diese Zeit geht in \\(y = \\tfrac{1}{2}at^2\\) im Quadrat ein.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  (1) Plattenabstand \\(d\\) halbieren &ndash; Nachteil: das Elektron hat nur noch \\(d/2\\) Spielraum, es trifft schneller auf die Platte; außerdem Durchschlagsgefahr.<br>
+  (2) Plattenlänge \\(l\\) um den Faktor \\(\\sqrt{2}\\) verlängern &ndash; Nachteil: die Röhre wird länger, und die Ablenkung innerhalb der Platten wächst, sodass die Gefahr des Plattenkontakts ebenfalls steigt.<br>
+  Alternativ \\(U_a\\) halbieren &ndash; Nachteil: der Lichtpunkt auf dem Schirm wird lichtschwächer und das Signal langsamer.
+</div></div>
+<div class="result">y ~ U_y, y ~ 1/U&#8336;, y ~ 1/d, y ~ l² &rarr; die Plattenlänge wirkt am stärksten</div>`,
+prompt:`Ich übe die qualitative Parameterdiskussion zur Querfeld-Ablenkung (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben ohne Taschenrechner: Faktoränderungen vorhersagen, eine Konstruktionsaufgabe ("gleiche Ablenkung mit kleinerer Spannung") und eine Aufgabe, in der aus zwei Messwertpaaren auf die geänderte Größe geschlossen wird. Vollständige Begründungen, Dezimalkomma.`},
+
+q8:{title:"★ Ablenkung auf dem Schirm über den Austrittswinkel (★ AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Hinter dem Ablenkkondensator trifft das Elektron auf einen Schirm im Abstand \\(L\\) vom Plattenende.</p>
+  <div class="given-box">U&#8336; = 2500 V<br>U_y = 1200 V<br>d = 5,0 cm<br>l = 8,0 cm<br>L = 25 cm</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie \\(v_y\\) am Plattenende und den Austrittswinkel \\(\\alpha\\) aus \\(\\tan\\alpha = v_y/v_0\\).</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die gesamte Auslenkung auf dem Schirm.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Zeigen Sie, dass die geradlinige Verlängerung der Bahn scheinbar aus der <em>Mitte</em> der Platten kommt.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Gesamtauslenkung \\(= y(l) + L\\cdot\\tan\\alpha\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(v_0 = 2{,}96 \\cdot 10^{7}\\,\\text{m/s}\\), \\(a = \\dfrac{eU_y}{m_e d} = 4{,}22 \\cdot 10^{15}\\,\\text{m/s}^2\\), \\(t = l/v_0 = 2{,}70 \\cdot 10^{-9}\\,\\text{s}\\)<br>
+  \\(v_y = a\\,t = 1{,}14 \\cdot 10^{7}\\,\\tfrac{\\text{m}}{\\text{s}}\\)<br>
+  \\(\\tan\\alpha = \\dfrac{1{,}14 \\cdot 10^{7}}{2{,}96 \\cdot 10^{7}} = 0{,}384\\) &nbsp;&rarr;&nbsp; \\(\\alpha = 21^\\circ\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(y(l) = 1{,}54\\,\\text{cm}\\) (siehe Aufgabe zur Ablenkung am Plattenende)<br>
+  \\(\\Delta y = L \\cdot \\tan\\alpha = 0{,}25\\,\\text{m} \\cdot 0{,}384 = 0{,}096\\,\\text{m} = 9{,}6\\,\\text{cm}\\)<br>
+  Gesamt: \\(Y = 1{,}54\\,\\text{cm} + 9{,}6\\,\\text{cm} = 11{,}1\\,\\text{cm}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Verlängert man die Austrittsgerade rückwärts, so schneidet sie die Einschussachse dort, wo \\(y(l)/\\tan\\alpha\\) vom Plattenende entfernt liegt:<br>
+  \\(\\dfrac{y(l)}{\\tan\\alpha} = \\dfrac{0{,}0154\\,\\text{m}}{0{,}384} = 0{,}040\\,\\text{m} = l/2\\).<br>
+  Allgemein: \\(y(l) = \\tfrac{1}{2}at^2\\) und \\(\\tan\\alpha = at/v_0\\), also \\(\\dfrac{y(l)}{\\tan\\alpha} = \\dfrac{v_0 t}{2} = \\dfrac{l}{2}\\). Die Bahn sieht von außen so aus, als käme sie geradlinig aus der Plattenmitte &ndash; deshalb rechnet man in der Technik oft mit \\(Y = \\dfrac{U_y\\,l\\,(L + l/2)}{2\\,d\\,U_a}\\).
+</div></div>
+<div class="result">&alpha; = 21° &nbsp;|&nbsp; Y &asymp; 11,1 cm &nbsp;|&nbsp; scheinbarer Ursprung: Plattenmitte (l/2)</div>`,
+prompt:`Ich übe die Fortsetzung der Elektronenbahn hinter dem Ablenkkondensator bis zum Schirm (Physik-LK Klasse 12, AFB III, Knobelniveau). Erstelle 3 Aufgaben: Austrittswinkel und Schirmauslenkung berechnen, aus einer gemessenen Schirmauslenkung auf U_y zurückrechnen, und die Näherungsformel Y = U_y·l·(L + l/2)/(2·d·U_a) herleiten. Vollständige Lösungen, Dezimalkomma.`},
+
+c1:{title:"Coulombkraft zwischen zwei Punktladungen (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Zwei kleine geladene Kugeln stehen sich im Abstand \\(r\\) gegenüber.</p>
+  <div class="given-box">q&#8321; = +4,0 nC<br>q&#8322; = &minus;6,0 nC<br>r = 5,0 cm<br>k = 8,99 &middot; 10&#8313; N m²/C²</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie den Betrag der Coulombkraft und geben Sie an, ob sie anziehend oder abstoßend ist.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Feldstärke, die \\(q_1\\) am Ort von \\(q_2\\) erzeugt.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Begründen Sie, warum die Kraft auf \\(q_1\\) und die auf \\(q_2\\) betragsgleich sind, obwohl die Ladungen verschieden groß sind.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(F = k\\dfrac{|q_1 q_2|}{r^2} = 8{,}99 \\cdot 10^{9} \\cdot \\dfrac{4{,}0 \\cdot 10^{-9} \\cdot 6{,}0 \\cdot 10^{-9}}{(0{,}050)^2}\\,\\text{N} = 8{,}6 \\cdot 10^{-5}\\,\\text{N} = 86\\,\\text{µN}\\)<br>
+  Ungleichnamige Ladungen &rarr; <strong>anziehend</strong>.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(E = k\\dfrac{|q_1|}{r^2} = 8{,}99 \\cdot 10^{9} \\cdot \\dfrac{4{,}0 \\cdot 10^{-9}}{(0{,}050)^2}\\,\\tfrac{\\text{V}}{\\text{m}} = 1{,}4 \\cdot 10^{4}\\,\\tfrac{\\text{V}}{\\text{m}}\\)<br>
+  Kontrolle: \\(F = |q_2| \\cdot E = 6{,}0 \\cdot 10^{-9} \\cdot 1{,}4 \\cdot 10^{4}\\,\\text{N} = 8{,}6 \\cdot 10^{-5}\\,\\text{N}\\) &#10003;
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Im Coulombgesetz steht das <em>Produkt</em> \\(q_1 q_2\\) &ndash; dieselbe Größe für beide Richtungen. Physikalisch ist das das 3. newtonsche Gesetz (actio = reactio): Die kleinere Ladung sitzt im stärkeren Feld, die größere im schwächeren; die Produkte sind gleich.
+</div></div>
+<div class="result">F = 86 µN, anziehend &nbsp;|&nbsp; E = 1,4 &middot; 10&#8308; V/m</div>`,
+prompt:`Ich übe das Coulombgesetz F = k·q1·q2/r² (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben mit wechselnder gesuchter Größe (F, q, r), teils anziehend, teils abstoßend, davon eine mit der zugehörigen Feldstärke. Realistische Werte (nC bis µC, cm). Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+c2:{title:"Proportionalitäten im Kopf durchspielen (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Zwei Punktladungen üben aufeinander die Kraft \\(F_0 = 80\\,\\text{µN}\\) aus. Bestimmen Sie <em>ohne</em> Taschenrechner die neue Kraft, wenn ...</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">... der Abstand verdoppelt wird.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">... der Abstand gedrittelt wird.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">... eine Ladung verdoppelt und gleichzeitig der Abstand verdoppelt wird.</span></div>
+    <div class="subtask"><span class="subtask-label">d)</span><span class="subtask-body">... beide Ladungen verdoppelt und der Abstand ebenfalls verdoppelt wird.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Faktoren einzeln bilden und multiplizieren: \\(F \\sim q_1\\), \\(F \\sim q_2\\), \\(F \\sim 1/r^2\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(r \\to 2r\\): Faktor \\(1/2^2 = 1/4\\) &nbsp;&rarr;&nbsp; \\(F = 20\\,\\text{µN}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(r \\to r/3\\): Faktor \\(3^2 = 9\\) &nbsp;&rarr;&nbsp; \\(F = 720\\,\\text{µN}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Faktor \\(2 \\cdot \\tfrac{1}{4} = \\tfrac{1}{2}\\) &nbsp;&rarr;&nbsp; \\(F = 40\\,\\text{µN}\\)
+</div></div>
+<div class="sol-step"><div class="snum">d</div><div>
+  Faktor \\(2 \\cdot 2 \\cdot \\tfrac{1}{4} = 1\\) &nbsp;&rarr;&nbsp; \\(F = 80\\,\\text{µN}\\), unverändert.
+</div></div>
+<div class="result">20 µN &nbsp;|&nbsp; 720 µN &nbsp;|&nbsp; 40 µN &nbsp;|&nbsp; 80 µN</div>`,
+prompt:`Ich übe Faktorrechnung beim Coulombgesetz, also Proportionalitäten ohne Taschenrechner (Physik-LK Klasse 12, AFB I). Erstelle 6 kurze Teilaufgaben mit kombinierten Änderungen von Ladungen und Abstand, zwei davon rückwärts ("welche Änderung führt zur vierfachen Kraft?"). Vollständige, kurz begründete Lösungen, Dezimalkomma.`},
+
+c3:{title:"Messreihe linearisieren und Ladung bestimmen (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Zwei gleich große Ladungen \\(q\\) werden im Abstand \\(r\\) gegeneinander vermessen.</p>
+  <div class="given-box">r / cm&nbsp;&nbsp;&nbsp; = 5,0&nbsp;&nbsp;&nbsp; 8,0&nbsp;&nbsp;&nbsp; 10&nbsp;&nbsp;&nbsp;&nbsp; 12&nbsp;&nbsp;&nbsp;&nbsp; 16<br>F / 10&#8315;&#8308; N = 14,4&nbsp;&nbsp; 6,5&nbsp;&nbsp;&nbsp; 4,2&nbsp;&nbsp;&nbsp; 2,9&nbsp;&nbsp;&nbsp; 1,3</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Hilfsgröße \\(1/r^2\\) und beschreiben Sie, wie Sie \\(F\\) darüber auftragen.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Bestimmen Sie die Steigung der Ausgleichsgeraden und daraus die Ladung \\(q\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Die Randwerte liegen etwas neben der Geraden. Nennen Sie je einen plausiblen Grund für kleine und für große Abstände.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Die Steigung hat die Einheit N&middot;m², und es gilt \\(m = k\\,q^2\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(1/r^2\\) in \\(1/\\text{m}^2\\): 400 &nbsp;|&nbsp; 156 &nbsp;|&nbsp; 100 &nbsp;|&nbsp; 69,4 &nbsp;|&nbsp; 39,1.<br>
+  \\(F\\) über \\(1/r^2\\) auftragen: Bei Gültigkeit von \\(F \\sim 1/r^2\\) ergibt sich eine <em>Ursprungsgerade</em>.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Produktkontrolle \\(F \\cdot r^2\\): \\(3{,}6 \\cdot 10^{-6}\\) | \\(4{,}2 \\cdot 10^{-6}\\) | \\(4{,}2 \\cdot 10^{-6}\\) | \\(4{,}2 \\cdot 10^{-6}\\) | \\(3{,}3 \\cdot 10^{-6}\\) N m².<br>
+  Im mittleren Bereich (6 bis 12 cm) konstant: Steigung \\(m \\approx 4{,}17 \\cdot 10^{-6}\\,\\text{N m}^2\\).<br>
+  \\(m = k\\,q^2\\) &nbsp;&rarr;&nbsp; \\(q = \\sqrt{\\dfrac{m}{k}} = \\sqrt{\\dfrac{4{,}17 \\cdot 10^{-6}}{8{,}99 \\cdot 10^{9}}}\\,\\text{C} = 2{,}2 \\cdot 10^{-8}\\,\\text{C} = 22\\,\\text{nC}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  <strong>Kleine Abstände:</strong> Die Kugeln sind keine Punktladungen mehr. Durch Influenz verschiebt sich die Ladung auf den einander zugewandten Seiten, der wirksame Abstand ist kleiner als der Mittelpunktsabstand &ndash; gemessen wird eine andere Kraft als erwartet.<br>
+  <strong>Große Abstände:</strong> Die Kraft wird sehr klein, die Auflösung des Kraftmessers reicht kaum noch; außerdem fließt über die Zeit Ladung über Luftfeuchtigkeit und Halterung ab, sodass \\(q\\) bei späten Messungen kleiner ist.
+</div></div>
+<div class="result">F &middot; r² &asymp; 4,2 &middot; 10&#8315;&#8310; N m² &nbsp;|&nbsp; q &asymp; 22 nC</div>`,
+prompt:`Ich übe das Auswerten einer Coulomb-Messreihe durch Linearisierung F über 1/r² (Physik-LK Klasse 12, AFB II). Erstelle 2 Messwerttabellen mit je 5 bis 6 Wertepaaren und realistischen Streuungen, dazu Teilaufgaben: Hilfsgröße berechnen, Ausgleichsgerade und Steigung bestimmen, Ladung berechnen und Abweichungen diskutieren. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+c4:{title:"Superposition und die kräftefreie Stelle (AFB II)",
+aufgabe:`<div class="task-box">
+  <p><strong>Teil 1:</strong> Auf einer Geraden sitzen \\(q_A = +8{,}0\\,\\text{nC}\\) bei \\(x = 0\\) und \\(q_B = -8{,}0\\,\\text{nC}\\) bei \\(x = 12\\,\\text{cm}\\). Eine Probeladung \\(q = +2{,}0\\,\\text{nC}\\) liegt genau in der Mitte.</p>
+  <p><strong>Teil 2:</strong> Nun gilt \\(q_A = +9{,}0\\,\\text{nC}\\) bei \\(x = 0\\) und \\(q_B = +4{,}0\\,\\text{nC}\\) bei \\(x = 10\\,\\text{cm}\\).</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie in Teil 1 die Einzelkräfte auf die Probeladung und geben Sie ihre Richtungen an.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Bestimmen Sie die resultierende Kraft nach Betrag und Richtung.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Bestimmen Sie in Teil 2 die Stelle zwischen den Ladungen, an der eine Probeladung kräftefrei ist.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Für c) \\(k\\dfrac{q_A}{x^2} = k\\dfrac{q_B}{(d-x)^2}\\) &rarr; \\(\\dfrac{x}{d-x} = \\sqrt{\\dfrac{q_A}{q_B}}\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Abstand jeweils \\(r = 6{,}0\\,\\text{cm}\\):<br>
+  \\(F_A = 8{,}99 \\cdot 10^{9} \\cdot \\dfrac{8{,}0 \\cdot 10^{-9} \\cdot 2{,}0 \\cdot 10^{-9}}{(0{,}060)^2}\\,\\text{N} = 4{,}0 \\cdot 10^{-5}\\,\\text{N} = 40\\,\\text{µN}\\), abstoßend, also in \\(+x\\).<br>
+  \\(F_B\\) ist betragsgleich \\(40\\,\\text{µN}\\), anziehend &ndash; ebenfalls in \\(+x\\).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Beide Kräfte zeigen in dieselbe Richtung, also addieren sich die Beträge:<br>
+  \\(F_{\\text{ges}} = 80\\,\\text{µN}\\) in \\(+x\\)-Richtung (von \\(q_A\\) weg, auf \\(q_B\\) zu).
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(\\dfrac{x}{d-x} = \\sqrt{\\dfrac{9{,}0}{4{,}0}} = \\dfrac{3}{2}\\) &nbsp;&rarr;&nbsp; \\(2x = 3(10\\,\\text{cm} - x)\\) &nbsp;&rarr;&nbsp; \\(5x = 30\\,\\text{cm}\\) &nbsp;&rarr;&nbsp; \\(x = 6{,}0\\,\\text{cm}\\).<br>
+  Der Punkt liegt näher an der kleineren Ladung &ndash; wie zu erwarten.
+</div></div>
+<div class="result">F_A = F_B = 40 µN &nbsp;|&nbsp; F_ges = 80 µN in +x &nbsp;|&nbsp; kräftefrei bei x = 6,0 cm</div>`,
+prompt:`Ich übe die Superposition von Coulombkräften auf einer Geraden und die Bestimmung der kräftefreien Stelle (Physik-LK Klasse 12, AFB II). Erstelle 4 Aufgaben: zwei gleichnamige Ladungen, zwei ungleichnamige, eine mit drei Ladungen auf einer Geraden und eine, bei der die kräftefreie Stelle außerhalb der Strecke liegt. Vollständige Lösungen mit Vorzeichen- und Richtungsdiskussion, Dezimalkomma.`},
+
+c5:{title:"Coulombkraft und Gravitation im Vergleich (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Im bohrschen Modell des Wasserstoffatoms umkreist ein Elektron das Proton.</p>
+  <div class="given-box">r = 5,29 &middot; 10&#8315;&#185;&#185; m<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C<br>m&#8337; = 9,109 &middot; 10&#8315;&#179;&#185; kg, m&#8346; = 1,673 &middot; 10&#8315;&#178;&#8311; kg<br>G = 6,674 &middot; 10&#8315;&#185;&#185; N m²/kg²</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Coulombkraft und die Gravitationskraft zwischen beiden Teilchen.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Bestimmen Sie das Verhältnis \\(F_C / F_G\\) und bewerten Sie das Ergebnis.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Nennen Sie zwei strukturelle Gemeinsamkeiten und zwei Unterschiede der beiden Kraftgesetze.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(F_C = k\\dfrac{e^2}{r^2} = 8{,}99 \\cdot 10^{9} \\cdot \\dfrac{(1{,}602 \\cdot 10^{-19})^2}{(5{,}29 \\cdot 10^{-11})^2}\\,\\text{N} = 8{,}2 \\cdot 10^{-8}\\,\\text{N}\\)<br>
+  \\(F_G = G\\dfrac{m_e m_p}{r^2} = 6{,}674 \\cdot 10^{-11} \\cdot \\dfrac{9{,}109 \\cdot 10^{-31} \\cdot 1{,}673 \\cdot 10^{-27}}{(5{,}29 \\cdot 10^{-11})^2}\\,\\text{N} = 3{,}6 \\cdot 10^{-47}\\,\\text{N}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(\\dfrac{F_C}{F_G} = \\dfrac{8{,}2 \\cdot 10^{-8}}{3{,}6 \\cdot 10^{-47}} \\approx 2{,}3 \\cdot 10^{39}\\)<br>
+  Die elektrische Wechselwirkung ist rund 39 Zehnerpotenzen stärker. Für den Aufbau von Atomen spielt die Gravitation daher keinerlei Rolle; sie wird erst bei großen, elektrisch neutralen Massen (Planeten, Sterne) dominant &ndash; dort heben sich die elektrischen Kräfte wegen der Neutralität auf.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  <strong>Gemeinsam:</strong> (1) beide \\(\\sim 1/r^2\\) (Abstandsgesetz einer Punktquelle im Raum), (2) beide proportional zum Produkt der „Quellgrößen&ldquo; (Ladungen bzw. Massen) und mit einer Naturkonstante als Vorfaktor.<br>
+  <strong>Unterschiedlich:</strong> (1) Die Gravitation wirkt nur anziehend, die Coulombkraft je nach Vorzeichen anziehend oder abstoßend &ndash; deshalb ist Abschirmung nur elektrisch möglich. (2) Die Stärke: \\(k\\) ist gegenüber \\(G\\) um rund 20 Zehnerpotenzen größer (bezogen auf vergleichbare Quellgrößen).
+</div></div>
+<div class="result">F_C = 8,2 &middot; 10&#8315;&#8312; N &nbsp;|&nbsp; F_G = 3,6 &middot; 10&#8315;&#8308;&#8311; N &nbsp;|&nbsp; Verhältnis &asymp; 2,3 &middot; 10&#179;&#8313;</div>`,
+prompt:`Ich übe den Vergleich von Coulombgesetz und Gravitationsgesetz (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben: Kräftevergleich im Wasserstoffatom, Kräftevergleich zwischen zwei geladenen Kugeln bekannter Masse, und eine Aufgabe zur Frage, warum im Alltag die Gravitation dominiert, obwohl sie die schwächere Wechselwirkung ist. Vollständige Lösungen, Dezimalkomma.`},
+
+c6:{title:"ε₀ im Coulombgesetz und in der Kapazität (AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Im Coulombgesetz steht der Vorfaktor \\(k = \\dfrac{1}{4\\pi\\varepsilon_0}\\), in der Kapazitätsformel dieselbe Konstante \\(\\varepsilon_0\\).</p>
+  <div class="given-box">&epsilon;&#8320; = 8,854 &middot; 10&#8315;&#185;&#178; As/(Vm)</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie \\(k\\) aus \\(\\varepsilon_0\\) und vergleichen Sie mit dem Tabellenwert.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Zeigen Sie, dass die Einheit As/(Vm) zur Einheit von \\(k\\) passt.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Erläutern Sie, was \\(\\varepsilon_0\\) physikalisch beschreibt und warum dieselbe Konstante in beiden Zusammenhängen auftaucht. Wie ändert sich die Coulombkraft, wenn die Anordnung in Öl (\\(\\varepsilon_r = 2{,}2\\)) getaucht wird?</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(k = \\dfrac{1}{4\\pi\\varepsilon_0} = \\dfrac{1}{4\\pi \\cdot 8{,}854 \\cdot 10^{-12}}\\,\\tfrac{\\text{Vm}}{\\text{As}} = 8{,}988 \\cdot 10^{9}\\) &ndash; der übliche Tabellenwert \\(8{,}99 \\cdot 10^{9}\\,\\text{N m}^2/\\text{C}^2\\).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(\\left[\\dfrac{1}{\\varepsilon_0}\\right] = \\dfrac{\\text{Vm}}{\\text{As}} = \\dfrac{\\text{V}\\cdot\\text{m}}{\\text{C}}\\). Mit \\(1\\,\\text{V} = 1\\,\\text{J/C} = 1\\,\\text{Nm/C}\\) folgt \\(\\dfrac{\\text{Nm}\\cdot\\text{m}}{\\text{C}^2} = \\dfrac{\\text{N m}^2}{\\text{C}^2}\\) &#10003;
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(\\varepsilon_0\\) ist die elektrische Feldkonstante: Sie legt fest, wie stark ein Feld ist, das eine gegebene Ladung im Vakuum erzeugt. Das Coulombgesetz beschreibt das Feld einer <em>Punktladung</em>, die Kapazitätsformel das Feld einer <em>Flächenladung</em> &ndash; beide folgen aus derselben Beziehung zwischen Ladung und Feld, deshalb dieselbe Konstante. Der Faktor \\(4\\pi\\) im Coulombgesetz ist gerade die Oberfläche der Einheitskugel: Das Feld verteilt sich kugelsymmetrisch.<br>
+  In Öl wird \\(\\varepsilon_0\\) durch \\(\\varepsilon_0\\varepsilon_r\\) ersetzt: \\(F' = F/2{,}2 = 0{,}45\\,F\\) &ndash; die Kraft sinkt auf rund 45 %.
+</div></div>
+<div class="result">k = 8,988 &middot; 10&#8313; N m²/C² &nbsp;|&nbsp; in Öl nur noch rund 45 % der Kraft</div>`,
+prompt:`Ich übe den Zusammenhang zwischen der elektrischen Feldkonstante ε0 im Coulombgesetz und in der Kapazitätsformel (Physik-LK Klasse 12, AFB III). Erstelle 3 Aufgaben: k aus ε0 berechnen und Einheiten prüfen, die Wirkung eines Mediums mit εr auf Kraft und Kapazität vergleichen, und eine Erklärungsaufgabe zum Faktor 4π. Vollständige Lösungen, Dezimalkomma.`},
+
+c7:{title:"★ Zwei Coulombkräfte im rechten Winkel (★ AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Drei Ladungen sitzen an den Ecken eines rechtwinkligen Dreiecks: \\(q_3\\) im rechten Winkel, \\(q_1\\) und \\(q_2\\) jeweils im Abstand \\(a\\) davon entfernt auf den beiden Schenkeln.</p>
+  <div class="given-box">a = 4,0 cm<br>q&#8321; = q&#8322; = +5,0 nC<br>q&#8323; = +3,0 nC</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Berechnen Sie die Einzelkräfte auf \\(q_3\\).</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Bestimmen Sie Betrag und Richtung der Gesamtkraft.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Wie ändert sich das Ergebnis, wenn \\(q_2\\) negativ wird? Begründen Sie ohne vollständige Neurechnung.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Stehen zwei gleich große Kräfte senkrecht aufeinander, gilt \\(F_{\\text{ges}} = \\sqrt{2}\\,F\\) unter 45°.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(F_1 = F_2 = k\\dfrac{q_1 q_3}{a^2} = 8{,}99 \\cdot 10^{9} \\cdot \\dfrac{5{,}0 \\cdot 10^{-9} \\cdot 3{,}0 \\cdot 10^{-9}}{(0{,}040)^2}\\,\\text{N} = 8{,}4 \\cdot 10^{-5}\\,\\text{N} = 84\\,\\text{µN}\\)<br>
+  Beide abstoßend, also jeweils von \\(q_1\\) bzw. \\(q_2\\) weg &ndash; die beiden Richtungen stehen senkrecht aufeinander.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(F_{\\text{ges}} = \\sqrt{F_1^2 + F_2^2} = \\sqrt{2} \\cdot 84\\,\\text{µN} = 119\\,\\text{µN}\\)<br>
+  Richtung: Winkelhalbierende, also \\(45^\\circ\\) zu beiden Schenkeln, vom Dreieck weg nach außen.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Die Beträge bleiben gleich (\\(84\\,\\text{µN}\\)), denn im Coulombgesetz steht nur der Betrag des Produkts. Aber \\(F_2\\) kehrt sich um: Sie zeigt nun auf \\(q_2\\) zu. Die beiden Kräfte stehen weiterhin senkrecht aufeinander, also bleibt der Betrag \\(119\\,\\text{µN}\\) &ndash; nur die Richtung dreht sich um \\(90^\\circ\\) (Winkelhalbierende zwischen „von \\(q_1\\) weg&ldquo; und „zu \\(q_2\\) hin&ldquo;).
+</div></div>
+<div class="result">F&#8321; = F&#8322; = 84 µN &nbsp;|&nbsp; F_ges = 119 µN unter 45°</div>`,
+prompt:`Ich übe die vektorielle Addition von Coulombkräften in der Ebene (Physik-LK Klasse 12, AFB III, Knobelniveau). Erstelle 3 Aufgaben: rechtwinklige Anordnung mit gleichen Ladungen, gleichseitiges Dreieck (Winkel 60 Grad) und eine Anordnung, bei der die Gesamtkraft null werden soll. Vollständige Lösungen mit Komponentenzerlegung, Dezimalkomma.`},
+
+m1:{title:"Kräfte am schwebenden Öltröpfchen (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>In einer Millikan-Apparatur schwebt ein geladenes Öltröpfchen zwischen zwei waagerechten Platten.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Fertigen Sie eine Skizze mit allen am schwebenden Tröpfchen angreifenden Kräften an und benennen Sie sie.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Stellen Sie die Gleichgewichtsbedingung auf und begründen Sie, warum die Stokes-Reibung hier <em>nicht</em> vorkommt.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Das Tröpfchen ist negativ geladen. Welche Platte muss die positive sein, damit es schwebt?</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Der Auftrieb in Luft darf vernachlässigt werden (Dichte der Luft ist rund 1000-mal kleiner als die von Öl).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Nach unten: Gewichtskraft \\(F_G = m\\,g\\).<br>
+  Nach oben: elektrische Kraft \\(F_{\\text{el}} = q\\,E = \\dfrac{q\\,U}{d}\\).<br>
+  (Auftrieb vernachlässigbar, Reibung null, solange \\(v = 0\\).)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Gleichgewicht: \\(q \\cdot E = m \\cdot g\\), also \\(\\dfrac{q\\,U}{d} = m\\,g\\).<br>
+  Die Stokes-Reibung \\(F_R = 6\\pi\\eta r v\\) ist proportional zur Geschwindigkeit. Im Schwebezustand gilt \\(v = 0\\), also \\(F_R = 0\\). Genau das macht die Schwebemethode so sauber: Es gehen nur \\(q\\), \\(U\\), \\(d\\), \\(m\\) und \\(g\\) ein &ndash; keine Zähigkeit, kein Radius.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Die elektrische Kraft muss nach oben zeigen. Auf eine negative Ladung wirkt die Kraft entgegen der Feldrichtung, also muss das Feld nach unten zeigen: Die <strong>obere</strong> Platte ist die positive.
+</div></div>
+<div class="result">q &middot; U / d = m &middot; g; beim Schweben ist v = 0, also keine Reibung</div>`,
+prompt:`Ich übe die Kräftebetrachtung am schwebenden Öltröpfchen im Millikan-Versuch (Physik-LK Klasse 12, AFB I). Erstelle 3 Aufgaben: Kräfteskizze und Gleichgewichtsbedingung, Polung der Platten bei positiver und negativer Ladung, und eine Abschätzung, ob der Auftrieb in Luft vernachlässigt werden darf. Vollständige Lösungen, Dezimalkomma.`},
+
+m2:{title:"Ladung aus der Schwebespannung (AFB I)",
+aufgabe:`<div class="task-box">
+  <p>Ein Öltröpfchen bekannter Masse schwebt bei der Spannung \\(U\\).</p>
+  <div class="given-box">m = 9,18 &middot; 10&#8315;&#185;&#8310; kg<br>U = 337 V<br>d = 6,00 mm<br>g = 9,81 m/s²<br>e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Leiten Sie aus dem Kräftegleichgewicht die Formel \\(q = \\dfrac{m\\,g\\,d}{U}\\) her.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie die Ladung des Tröpfchens.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Bestimmen Sie die Anzahl der überzähligen Elektronen.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(q\\,E = m\\,g\\) mit \\(E = \\dfrac{U}{d}\\):<br>
+  \\(\\dfrac{q\\,U}{d} = m\\,g\\) &nbsp;&rarr;&nbsp; \\(q = \\dfrac{m\\,g\\,d}{U}\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(F_G = m\\,g = 9{,}18 \\cdot 10^{-16}\\,\\text{kg} \\cdot 9{,}81\\,\\tfrac{\\text{m}}{\\text{s}^2} = 9{,}00 \\cdot 10^{-15}\\,\\text{N}\\)<br>
+  \\(q = \\dfrac{9{,}00 \\cdot 10^{-15}\\,\\text{N} \\cdot 6{,}00 \\cdot 10^{-3}\\,\\text{m}}{337\\,\\text{V}} = 1{,}60 \\cdot 10^{-19}\\,\\text{C}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(n = \\dfrac{q}{e} = \\dfrac{1{,}60 \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}} = 1{,}00\\) &ndash; das Tröpfchen trägt genau <strong>ein</strong> überzähliges Elektron.
+</div></div>
+<div class="result">q = 1,60 &middot; 10&#8315;&#185;&#8313; C &nbsp;|&nbsp; n = 1</div>`,
+prompt:`Ich übe die Berechnung der Tröpfchenladung aus der Schwebespannung, q = m·g·d/U (Physik-LK Klasse 12, AFB I). Erstelle 4 Aufgaben mit verschiedenen Tröpfchenmassen und Schwebespannungen, jeweils mit Bestimmung der Elektronenzahl n = q/e; einmal soll rückwärts die nötige Schwebespannung berechnet werden. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+m3:{title:"Stokes-Reibung und die Fallmethode (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Bei abgeschaltetem Feld sinkt ein Öltröpfchen gleichförmig; es legt die Strecke \\(s\\) in der Zeit \\(t\\) zurück.</p>
+  <div class="given-box">s = 1,00 mm<br>t = 23,9 s<br>&eta; = 1,81 &middot; 10&#8315;&#8309; Pa&middot;s<br>&rho;_Öl = 875 kg/m³<br>g = 9,81 m/s²</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Begründen Sie, warum das Tröpfchen gleichförmig sinkt, und stellen Sie die Kräftebilanz auf.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Leiten Sie daraus \\(r = \\sqrt{\\dfrac{9\\eta v}{2\\varrho g}}\\) her.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Berechnen Sie Sinkgeschwindigkeit, Radius und Masse des Tröpfchens.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> \\(m = \\tfrac{4}{3}\\pi r^3 \\varrho\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Die Reibungskraft wächst mit der Geschwindigkeit. Nach sehr kurzer Anlaufzeit ist sie so groß wie die Gewichtskraft; von da an ist die Gesamtkraft null und das Tröpfchen sinkt mit konstanter Endgeschwindigkeit:<br>
+  \\(6\\pi\\eta r v = m\\,g = \\tfrac{4}{3}\\pi r^3 \\varrho\\,g\\)
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  Kürzen von \\(\\pi\\) und einem \\(r\\):<br>
+  \\(6\\eta v = \\tfrac{4}{3}r^2\\varrho g\\) &nbsp;&rarr;&nbsp; \\(r^2 = \\dfrac{18\\,\\eta v}{4\\,\\varrho g} = \\dfrac{9\\,\\eta v}{2\\,\\varrho g}\\) &nbsp;&rarr;&nbsp; \\(r = \\sqrt{\\dfrac{9\\eta v}{2\\varrho g}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  \\(v = \\dfrac{s}{t} = \\dfrac{1{,}00 \\cdot 10^{-3}\\,\\text{m}}{23{,}9\\,\\text{s}} = 4{,}18 \\cdot 10^{-5}\\,\\tfrac{\\text{m}}{\\text{s}} = 41{,}8\\,\\tfrac{\\text{µm}}{\\text{s}}\\)<br>
+  \\(r = \\sqrt{\\dfrac{9 \\cdot 1{,}81 \\cdot 10^{-5} \\cdot 4{,}18 \\cdot 10^{-5}}{2 \\cdot 875 \\cdot 9{,}81}}\\,\\text{m} = 6{,}31 \\cdot 10^{-7}\\,\\text{m} = 0{,}631\\,\\text{µm}\\)<br>
+  \\(m = \\tfrac{4}{3}\\pi r^3 \\varrho = \\tfrac{4}{3}\\pi (6{,}31 \\cdot 10^{-7})^3 \\cdot 875\\,\\text{kg} = 9{,}18 \\cdot 10^{-16}\\,\\text{kg}\\)
+</div></div>
+<div class="result">v = 41,8 µm/s &nbsp;|&nbsp; r = 0,631 µm &nbsp;|&nbsp; m = 9,18 &middot; 10&#8315;&#185;&#8310; kg</div>`,
+prompt:`Ich übe die Fallmethode beim Millikan-Versuch mit der Stokes-Reibung F_R = 6πηrv (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben: aus Fallzeit und Fallstrecke Radius und Masse bestimmen, umgekehrt aus gegebenem Radius die Sinkgeschwindigkeit, und eine Begründungsaufgabe, warum sich eine konstante Sinkgeschwindigkeit einstellt. Vollständige Lösungen, SI-Einheiten, Dezimalkomma.`},
+
+m4:{title:"Ein Tröpfchen vollständig auswerten (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Für ein Öltröpfchen wurden Fallzeit (Feld aus) und Schwebespannung (Feld an) gemessen.</p>
+  <div class="given-box">Fallstrecke s = 1,00 mm, Fallzeit t = 31,0 s<br>Schwebespannung U = 222 V<br>d = 6,00 mm<br>&eta; = 1,81 &middot; 10&#8315;&#8309; Pa&middot;s, &rho; = 875 kg/m³<br>g = 9,81 m/s², e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Führen Sie die Auswertungskette \\(v \\to r \\to m \\to q \\to q/e\\) durch.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Geben Sie alle Zwischenergebnisse mit Einheit und drei signifikanten Stellen an.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Bewerten Sie, ob das Ergebnis zur Quantelung der Ladung passt.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Nicht zwischendurch runden &ndash; nur das Endergebnis.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">1</div><div>
+  \\(v = \\dfrac{s}{t} = \\dfrac{1{,}00 \\cdot 10^{-3}}{31{,}0}\\,\\tfrac{\\text{m}}{\\text{s}} = 3{,}23 \\cdot 10^{-5}\\,\\tfrac{\\text{m}}{\\text{s}}\\)
+</div></div>
+<div class="sol-step"><div class="snum">2</div><div>
+  \\(r = \\sqrt{\\dfrac{9\\eta v}{2\\varrho g}} = \\sqrt{\\dfrac{9 \\cdot 1{,}81 \\cdot 10^{-5} \\cdot 3{,}23 \\cdot 10^{-5}}{2 \\cdot 875 \\cdot 9{,}81}}\\,\\text{m} = 5{,}54 \\cdot 10^{-7}\\,\\text{m}\\)
+</div></div>
+<div class="sol-step"><div class="snum">3</div><div>
+  \\(m = \\tfrac{4}{3}\\pi r^3\\varrho = \\tfrac{4}{3}\\pi (5{,}54 \\cdot 10^{-7})^3 \\cdot 875\\,\\text{kg} = 6{,}23 \\cdot 10^{-16}\\,\\text{kg}\\)
+</div></div>
+<div class="sol-step"><div class="snum">4</div><div>
+  \\(q = \\dfrac{m\\,g\\,d}{U} = \\dfrac{6{,}23 \\cdot 10^{-16} \\cdot 9{,}81 \\cdot 6{,}00 \\cdot 10^{-3}}{222}\\,\\text{C} = 1{,}65 \\cdot 10^{-19}\\,\\text{C}\\)
+</div></div>
+<div class="sol-step"><div class="snum">5</div><div>
+  \\(\\dfrac{q}{e} = \\dfrac{1{,}65 \\cdot 10^{-19}}{1{,}602 \\cdot 10^{-19}} = 1{,}03 \\approx 1\\)
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Der Quotient liegt mit 1,03 sehr nahe an einer ganzen Zahl. Das Tröpfchen trägt ein überzähliges Elektron; die Abweichung von 3 % liegt im Rahmen der Messgenauigkeit (vor allem der Fallzeitmessung). Das stützt die Annahme, dass Ladung nur in Vielfachen von \\(e\\) auftritt.
+</div></div>
+<div class="result">v = 3,23 &middot; 10&#8315;&#8309; m/s &rarr; r = 0,554 µm &rarr; m = 6,23 &middot; 10&#8315;&#185;&#8310; kg &rarr; q = 1,65 &middot; 10&#8315;&#185;&#8313; C &rarr; n = 1</div>`,
+prompt:`Ich übe die vollständige Auswertungskette eines Millikan-Tröpfchens: v -> r -> m -> q -> q/e (Physik-LK Klasse 12, AFB II). Erstelle 3 Aufgaben mit verschiedenen Fallzeiten und Schwebespannungen, sodass sich n = 1, n = 2 und n = 3 ergeben. Nutze η = 1,81e-5 Pa·s, ρ = 875 kg/m³, d = 6,00 mm. Vollständige Lösungen mit allen Zwischenschritten, drei signifikante Stellen, Dezimalkomma.`},
+
+m5:{title:"Quantelung aus einer Messreihe begründen (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Für zehn Tröpfchen wurden die Ladungen bestimmt (in \\(10^{-19}\\,\\text{C}\\)):</p>
+  <div class="given-box">1,60&nbsp;&nbsp; 3,21&nbsp;&nbsp; 1,61&nbsp;&nbsp; 4,80&nbsp;&nbsp; 3,19<br>1,59&nbsp;&nbsp; 6,41&nbsp;&nbsp; 4,82&nbsp;&nbsp; 3,20&nbsp;&nbsp; 9,59</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Ordnen Sie die Werte der Größe nach und beschreiben Sie das auffällige Muster.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Geben Sie zu jedem Wert die Anzahl \\(n\\) der Elementarladungen an.</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Erläutern Sie, warum diese Messreihe die Quantelung der Ladung stützt &ndash; und was man beobachtet hätte, wenn Ladung beliebig teilbar wäre.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Bilden Sie die Differenzen benachbarter Gruppen.</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Sortiert: 1,59 | 1,60 | 1,61 | 3,19 | 3,20 | 3,21 | 4,80 | 4,82 | 6,41 | 9,59.<br>
+  Die Werte bilden <em>Gruppen</em>, keine gleichmäßige Streuung. Die Gruppenmittel liegen bei rund 1,60 | 3,20 | 4,81 | 6,41 | 9,59 &ndash; die Abstände betragen stets etwa 1,60 (einmal 3 &times; 1,60).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(n = q / 1{,}60 \\cdot 10^{-19}\\,\\text{C}\\):<br>
+  1,59/1,60/1,61 &rarr; \\(n = 1\\) &nbsp;|&nbsp; 3,19/3,20/3,21 &rarr; \\(n = 2\\) &nbsp;|&nbsp; 4,80/4,82 &rarr; \\(n = 3\\) &nbsp;|&nbsp; 6,41 &rarr; \\(n = 4\\) &nbsp;|&nbsp; 9,59 &rarr; \\(n = 6\\).<br>
+  Auffällig: \\(n = 5\\) kommt nicht vor &ndash; nicht jede Zahl muss in einer kleinen Stichprobe auftreten.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Alle gemessenen Ladungen sind (im Rahmen der Messgenauigkeit) ganzzahlige Vielfache <em>einer</em> kleinsten Ladung. Es gibt keinen Wert zwischen den Gruppen, etwa 2,4 oder 5,6 Einheiten.<br>
+  Wäre Ladung beliebig teilbar, müssten die Werte bei vielen Tröpfchen gleichmäßig über den gesamten Bereich verteilt sein &ndash; ein Histogramm wäre ein breiter Block statt eines Kammspektrums. Genau dieser Befund ist Millikans Argument für die Elementarladung.
+</div></div>
+<div class="result">n = 1, 2, 3, 4, 6 &ndash; alle Ladungen sind Vielfache von rund 1,60 &middot; 10&#8315;&#185;&#8313; C</div>`,
+prompt:`Ich übe die Begründung der Ladungsquantelung aus einer Millikan-Messreihe (Physik-LK Klasse 12, AFB II). Erstelle 2 Messreihen mit je 10 bis 12 Ladungswerten und realistischer Streuung von ein bis zwei Prozent, dazu Teilaufgaben: sortieren, Gruppen erkennen, n bestimmen, Differenzen bilden und argumentieren. Vollständige Lösungen, Dezimalkomma.`},
+
+m6:{title:"Elementarladung als Mittelwert bestimmen (AFB II)",
+aufgabe:`<div class="task-box">
+  <p>Zu zehn Tröpfchen liegen Ladung \\(q\\) und bereits bestimmte Elektronenzahl \\(n\\) vor (\\(q\\) in \\(10^{-19}\\,\\text{C}\\)):</p>
+  <div class="given-box">q = 1,60&nbsp; 3,21&nbsp; 1,61&nbsp; 4,80&nbsp; 3,19&nbsp; 1,59&nbsp; 6,41&nbsp; 4,82&nbsp; 3,20&nbsp; 9,59<br>n = 1&nbsp;&nbsp;&nbsp;&nbsp; 2&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp;&nbsp; 2&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbsp; 4&nbsp;&nbsp;&nbsp;&nbsp; 3&nbsp;&nbsp;&nbsp;&nbsp; 2&nbsp;&nbsp;&nbsp;&nbsp; 6<br>Literaturwert: e = 1,602 &middot; 10&#8315;&#185;&#8313; C</div>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Erläutern Sie, warum man \\(e\\) als Mittelwert der Quotienten \\(q/n\\) bestimmt und nicht als Mittelwert der \\(q\\)-Werte.</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Berechnen Sie den Mittelwert von \\(q/n\\).</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Vergleichen Sie mit dem Literaturwert und geben Sie die prozentuale Abweichung an.</span></div>
+  </div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  Die \\(q\\)-Werte gehören zu <em>unterschiedlich</em> vielen Elektronen; ihr Mittelwert wäre physikalisch sinnlos (er hinge nur davon ab, welche Tröpfchen man zufällig erwischt hat). Erst der Quotient \\(q/n\\) ist für jedes Tröpfchen eine Schätzung <em>derselben</em> Größe \\(e\\) &ndash; diese Schätzungen darf man mitteln.
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(q/n\\) in \\(10^{-19}\\,\\text{C}\\): 1,600 | 1,605 | 1,610 | 1,600 | 1,595 | 1,590 | 1,603 | 1,607 | 1,600 | 1,598.<br>
+  Summe \\(= 16{,}008\\), Mittelwert \\(= 1{,}6008 \\cdot 10^{-19}\\,\\text{C} \\approx 1{,}60 \\cdot 10^{-19}\\,\\text{C}\\).
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  Abweichung: \\(\\dfrac{|1{,}6008 - 1{,}602|}{1{,}602} = 0{,}0007 = 0{,}07\\,\\%\\).<br>
+  Die Übereinstimmung ist also sehr gut. Dass der Mittelwert genauer ist als jede Einzelmessung, liegt daran, dass sich zufällige Fehler teilweise herausmitteln; ein <em>systematischer</em> Fehler (z. B. falsche Zähigkeit) würde dagegen nicht verschwinden.
+</div></div>
+<div class="result">Mittelwert q/n = 1,6008 &middot; 10&#8315;&#185;&#8313; C &nbsp;|&nbsp; Abweichung 0,07 %</div>`,
+prompt:`Ich übe die Bestimmung der Elementarladung als Mittelwert der Quotienten q/n aus einer Millikan-Messreihe (Physik-LK Klasse 12, AFB II). Erstelle 2 Aufgaben mit je 8 bis 10 Wertepaaren, dazu Teilaufgaben zu Mittelwert, prozentualer Abweichung vom Literaturwert und zur Unterscheidung zufälliger und systematischer Fehler. Vollständige Lösungen, Dezimalkomma.`},
+
+m7:{title:"★ Wie stark wirkt sich ein Zeitfehler aus? (★ AFB III)",
+aufgabe:`<div class="task-box">
+  <p>Bei der Fallmethode wird die Fallzeit \\(t\\) von Hand gestoppt. Untersuchen Sie, wie sich ein Fehler in \\(t\\) auf die berechnete Ladung auswirkt.</p>
+  <div class="subtasks">
+    <div class="subtask"><span class="subtask-label">a)</span><span class="subtask-body">Zeigen Sie, dass \\(q \\sim t^{-3/2}\\) gilt. Verfolgen Sie dazu die Kette \\(v \\to r \\to m \\to q\\).</span></div>
+    <div class="subtask"><span class="subtask-label">b)</span><span class="subtask-body">Um wie viel Prozent weicht \\(q\\) ab, wenn die Fallzeit um 2 % zu groß gemessen wurde?</span></div>
+    <div class="subtask"><span class="subtask-label">c)</span><span class="subtask-body">Leiten Sie daraus zwei konkrete Verbesserungen des Messverfahrens ab.</span></div>
+  </div>
+  <div class="hint-box"><strong>Tipp:</strong> Bei \\(y \\sim x^{p}\\) gilt für kleine Fehler \\(\\dfrac{\\Delta y}{y} \\approx p \\cdot \\dfrac{\\Delta x}{x}\\).</div>
+</div>`,
+loesung:`<div class="sol-step"><div class="snum">a</div><div>
+  \\(v = s/t\\) &nbsp;&rarr;&nbsp; \\(v \\sim t^{-1}\\)<br>
+  \\(r \\sim \\sqrt{v} \\sim t^{-1/2}\\)<br>
+  \\(m \\sim r^3 \\sim t^{-3/2}\\)<br>
+  \\(q = \\dfrac{m\\,g\\,d}{U} \\sim m \\sim t^{-3/2}\\) &nbsp;&#10003;<br>
+  Der Exponent \\(-3/2\\) entsteht, weil die Masse über das <em>Volumen</em> \\(\\sim r^3\\) eingeht, der Radius aber nur mit \\(\\sqrt{v}\\).
+</div></div>
+<div class="sol-step"><div class="snum">b</div><div>
+  \\(\\dfrac{\\Delta q}{q} \\approx -\\tfrac{3}{2} \\cdot 2\\,\\% = -3\\,\\%\\).<br>
+  Kontrolle exakt: \\(1{,}02^{-1{,}5} = 0{,}9709\\), also \\(-2{,}9\\,\\%\\). Eine zu lange gestoppte Fallzeit liefert ein zu kleines \\(q\\) &ndash; der Zeitfehler geht anderthalbfach verstärkt ein.
+</div></div>
+<div class="sol-step"><div class="snum">c</div><div>
+  (1) <strong>Längere Fallstrecke</strong> wählen: Die absolute Reaktionszeit beim Stoppen bleibt gleich, fällt aber relativ weniger ins Gewicht.<br>
+  (2) <strong>Mehrfachmessung</strong> desselben Tröpfchens (Hin- und Rücklauf mehrfach) und Mittelwertbildung &ndash; oder gleich eine automatische Zeitmessung per Videoauswertung bzw. Lichtschranke, die die Reaktionszeit ganz beseitigt.<br>
+  Für die Bestimmung von \\(e\\) selbst hilft zusätzlich, dass \\(q/n\\) über viele Tröpfchen gemittelt wird.
+</div></div>
+<div class="result">q ~ t&#8315;&#179;&#8338;&#178; &nbsp;|&nbsp; 2 % Zeitfehler &rarr; rund 3 % Ladungsfehler</div>`,
+prompt:`Ich übe die Fehlerfortpflanzung beim Millikan-Versuch (Physik-LK Klasse 12, AFB III, Knobelniveau). Erstelle 3 Aufgaben: Exponenten der Abhängigkeit q(t) bestimmen, prozentuale Auswirkung eines Messfehlers in der Fallzeit bzw. in der Schwebespannung abschätzen, und daraus Verbesserungen des Messverfahrens ableiten. Nutze die Näherung relative Abweichung von y = p mal relative Abweichung von x bei y ~ x hoch p. Vollständige Lösungen, Dezimalkomma.`}
+
+};
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+const KEY  = 'q2-efeld-12np';
+const KEYO = 'q2-efeld-12np-open';
+const SECS = ['feld', 'laengs', 'quer', 'coulomb', 'millikan'];
+const state = {};
+let openSecs = {};
+let curId = null;
+
+function loadState(){
+  try{ Object.assign(state, JSON.parse(sessionStorage.getItem(KEY)||'{}')); }catch(e){}
+  try{ openSecs = JSON.parse(sessionStorage.getItem(KEYO)||'null') || {}; }catch(e){ openSecs = {}; }
+}
+function saveState(){
+  try{ sessionStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function saveOpen(){
+  try{ sessionStorage.setItem(KEYO, JSON.stringify(openSecs)); }catch(e){}
+}
+
+// ─────────────────────────────────────────────
+// AKKORDEON
+// ─────────────────────────────────────────────
+function toggleSec(sec){
+  const el = document.getElementById('s-'+sec);
+  if(!el) return;
+  el.classList.toggle('open');
+  openSecs[sec] = el.classList.contains('open');
+  saveOpen();
+  updateHint();
+  if(el.classList.contains('open') && window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([el]).catch(e=>console.log(e));
+  }
+}
+function setAll(open){
+  SECS.forEach(s=>{
+    const el = document.getElementById('s-'+s);
+    if(el) el.classList.toggle('open', open);
+    openSecs[s] = open;
+  });
+  saveOpen();
+  updateHint();
+  if(open && window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([document.querySelector('main')]).catch(e=>console.log(e));
+  }
+}
+function openAll(){ setAll(true); }
+function closeAll(){ setAll(false); }
+
+function resetAll(){
+  if(!confirm('Alle Häkchen zurücksetzen?')) return;
+  Object.keys(state).forEach(k=>delete state[k]);
+  document.querySelectorAll('.comp-card.done').forEach(c=>c.classList.remove('done'));
+  saveState();
+  updateProgress();
+  SECS.forEach(s=>updateCnt(s));
+}
+
+function updateHint(){
+  const n = SECS.filter(s=>openSecs[s]).length;
+  const el = document.getElementById('toolbar-hint');
+  if(el) el.textContent = n+' von '+SECS.length+' Blöcken offen';
+}
+
+// ─────────────────────────────────────────────
+// TOGGLE
+// ─────────────────────────────────────────────
+function toggle(checkArea){
+  const card = checkArea.closest('.comp-card');
+  card.classList.toggle('done');
+  state[card.dataset.id] = card.classList.contains('done');
+  saveState();
+  updateProgress();
+  updateCnt(card.dataset.sec);
+}
+
+// ─────────────────────────────────────────────
+// PROGRESS
+// ─────────────────────────────────────────────
+function updateProgress(){
+  const all = document.querySelectorAll('.comp-card').length;
+  const done = document.querySelectorAll('.comp-card.done').length;
+  const pct = all ? done/all*100 : 0;
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-text').textContent = done+' von '+all+' Kompetenzen';
+}
+function updateCnt(sec){
+  const all  = document.querySelectorAll(`[data-sec="${sec}"]`).length;
+  const done = document.querySelectorAll(`[data-sec="${sec}"].done`).length;
+  const el   = document.getElementById('cnt-'+sec);
+  if(el) el.textContent = done+'/'+all;
+  const mini = document.getElementById('mini-'+sec);
+  if(mini) mini.style.width = (all ? done/all*100 : 0)+'%';
+}
+function initState(){
+  loadState();
+  document.querySelectorAll('.comp-card').forEach(c=>{
+    if(state[c.dataset.id]) c.classList.add('done');
+  });
+  // Beim ersten Aufruf: nur der erste Block offen
+  if(Object.keys(openSecs).length === 0){ openSecs = {}; openSecs[SECS[0]] = true; saveOpen(); }
+  SECS.forEach(s=>{
+    const el = document.getElementById('s-'+s);
+    if(el) el.classList.toggle('open', !!openSecs[s]);
+  });
+  updateProgress();
+  SECS.forEach(s=>updateCnt(s));
+  updateHint();
+}
+
+// ─────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────
+function openModal(id){
+  curId = id;
+  const d = T[id];
+  if(!d) return;
+
+  document.getElementById('m-title').textContent = d.title;
+
+  document.getElementById('tp0').innerHTML =
+    d.aufgabe +
+    `<button class="sol-toggle" onclick="toggleSol()">💡 Lösung anzeigen</button>
+     <div class="sol-box" id="sol-box">${d.loesung}</div>`;
+
+  document.getElementById('tp1').innerHTML =
+    `<div class="sol-box open">${d.loesung}</div>`;
+
+  document.getElementById('tp2').innerHTML =
+    `<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">Prompt für weitere Übungsaufgaben:</p>
+     <div class="prompt-box">${d.prompt}</div>
+     <div class="ai-btns">
+       <button class="ai-btn copy" onclick="copyPrompt()">📋 Kopieren</button>
+       <a class="ai-btn" href="https://gemini.google.com" target="_blank">🚀 Google AI</a>
+       <a class="ai-btn" href="https://chatgpt.com" target="_blank">💬 ChatGPT</a>
+     </div>`;
+
+  document.querySelectorAll('.mtab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===0));
+
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([document.getElementById('overlay')]).catch(e=>console.log(e));
+  }
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function overlayClick(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+
+function switchTab(i){
+  document.querySelectorAll('.mtab').forEach((t,j)=>t.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([document.getElementById('tp'+i)]).catch(e=>console.log(e));
+  }
+}
+
+function toggleSol(){
+  const b = document.getElementById('sol-box');
+  const btn = b.previousElementSibling;
+  b.classList.toggle('open');
+  btn.textContent = b.classList.contains('open') ? '🙈 Lösung ausblenden' : '💡 Lösung anzeigen';
+  if(b.classList.contains('open') && window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise([b]).catch(e=>console.log(e));
+  }
+}
+
+function copyPrompt(){
+  if(!T[curId]) return;
+  navigator.clipboard.writeText(T[curId].prompt).then(()=>{
+    const btn = document.querySelector('.copy');
+    btn.textContent = '✅ Kopiert!';
+    setTimeout(()=>btn.textContent='📋 Kopieren', 2000);
+  });
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', ()=>{
+  initState();
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise().catch(e=>console.log(e));
+  }
+});
+</script>
+
+</body>
+</html>
