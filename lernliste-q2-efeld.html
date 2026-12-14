@@ -224,6 +224,25 @@ main { max-width: 920px; margin: 0 auto; padding: 26px 24px 60px; }
 }
 .mtab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
 
+.comp-main { flex: 1; min-width: 200px; }
+.comp-sub { display: block; margin-top: 6px; font-size: 0.76rem; line-height: 1.55; color: var(--text-muted); }
+.comp-sub .mjx-container { display: inline !important; }
+.comp-card.done .comp-sub { opacity: 0.6; }
+.comp-btn .btn-n {
+  display: inline-block; min-width: 15px; margin-left: 3px; padding: 0 3px;
+  border-radius: 7px; background: var(--accent-light); color: var(--accent);
+  font-size: 0.68rem; font-weight: 700;
+}
+.task-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 9px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.task-pick .tp-lead { font-size: 0.72rem; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase; }
+.tpick { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.74rem; line-height: 1.3;
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text-muted); cursor: pointer; }
+.tpick:hover { border-color: #a8bed8; }
+.tpick.active { border-color: var(--accent); background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.tpick.star { border-color: #e0c060; background: var(--star-bg); color: var(--star); }
+.tpick.star.active { border-color: var(--star); font-weight: 700; }
 .modal-body { padding: 18px 20px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -457,9 +476,11 @@ footer {
 <div class="intro-box">
   <strong>So arbeiten Sie mit dieser Liste:</strong> Jeder Themenblock l&auml;sst sich auf- und zuklappen &ndash;
   arbeiten Sie einen Block nach dem anderen durch, statt alles auf einmal anzusehen.
-  Hinter jedem &bdquo;&Uuml;ben&ldquo; steckt eine Aufgabe mit vollst&auml;ndiger L&ouml;sung und ein KI&#8209;Prompt,
-  mit dem Sie sich beliebig viele weitere Aufgaben zu genau dieser Kompetenz erzeugen k&ouml;nnen.
-  Das H&auml;kchen setzen Sie erst, wenn Sie die Aufgabe <em>ohne</em> L&ouml;sung geschafft haben.
+  Die Zeile &bdquo;Dazu geh&ouml;rt&ldquo; nennt die Einzelpunkte, die in einer Kompetenz stecken.
+  Hinter jedem &bdquo;&Uuml;ben&ldquo; liegen zwei bis vier Aufgaben mit vollst&auml;ndiger L&ouml;sung &ndash;
+  die Zahl auf dem Knopf gibt die Anzahl an, oben im Fenster w&auml;hlen Sie die Aufgabe aus.
+  Dazu geh&ouml;rt jeweils ein KI&#8209;Prompt, mit dem Sie sich beliebig viele weitere Aufgaben erzeugen k&ouml;nnen.
+  Das H&auml;kchen setzen Sie erst, wenn Sie die Aufgaben <em>ohne</em> L&ouml;sung geschafft haben.
 </div>
 
 <div class="toolbar">
@@ -487,85 +508,31 @@ footer {
   </div>
   <div class="card-list" id="sec-feld">
 
-    <div class="comp-card" data-id="k1" data-sec="feld">
+    <div class="comp-card" data-id="f1" data-sec="feld">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann \(E = \frac{U}{d}\) auf den Plattenkondensator anwenden, nach \(U\) oder \(d\) umstellen und mit \(F = q \cdot E\) die Kraft auf eine Ladung berechnen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k1')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k2" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Arbeit \(W = q \cdot U\) im elektrischen Feld berechnen und die Gleichung nach jeder Größe umstellen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k2')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k3" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann begründen, dass die Arbeit im elektrischen Feld nur von der durchlaufenen Spannung und nicht vom Weg abhängt.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann im homogenen Feld mit \(E = \frac{U}{d}\), \(F = q \cdot E\) und \(W = q \cdot U\) rechnen und begr&uuml;nden, warum die Arbeit nicht vom Weg abh&auml;ngt.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Feldst&auml;rke und Plattenabstand umstellen &middot; Kraft auf eine Ladung &middot; Arbeit nach jeder Gr&ouml;&szlig;e umstellen &middot; Wegunabh&auml;ngigkeit begr&uuml;nden</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('k3')">Üben</button>
+      <button class="comp-btn" onclick="openModal('f1')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
-    <div class="comp-card" data-id="k4" data-sec="feld">
+    <div class="comp-card" data-id="f2" data-sec="feld">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann die Kapazität mit \(C = \frac{Q}{U}\) und \(C = \varepsilon_0 \varepsilon_r \frac{A}{d}\) berechnen und sicher mit pF, nF und µF rechnen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k4')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k5" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Wirkung eines Dielektrikums erklären und den Einfluss von Fläche, Abstand und \(\varepsilon_r\) auf \(C\) diskutieren.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k5')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k6" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Influenz beschreiben (Ladungsverschiebung, feldfreier Innenraum) und Elektrometer-Versuche deuten.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k6')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k7" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Energie eines geladenen Kondensators mit \(W = \tfrac{1}{2}QU = \tfrac{1}{2}CU^2 = \frac{Q^2}{2C}\) berechnen und begründen, warum \(W = Q \cdot U\) falsch ist.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k7')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k8" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann Lade- und Entladekurve auswerten: \(\tau = R \cdot C\), die 63-%/37-%-Regel und \(u_C(t) = U_0 e^{-t/\tau}\) nach \(t\) umstellen.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('k8')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="k9" data-sec="feld">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann unterscheiden, was bei einer Änderung am Kondensator konstant bleibt: Spannung bei angeschlossener Quelle, Ladung bei getrennter Quelle.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Kapazit&auml;t eines Plattenkondensators mit \(C = \frac{Q}{U}\) und \(C = \varepsilon_0 \varepsilon_r \frac{A}{d}\) bestimmen und die Wirkung von Dielektrikum und Influenz erkl&auml;ren.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> pF, nF und &micro;F sicher umrechnen &middot; Einfluss von \(A\), \(d\) und \(\varepsilon_r\) &middot; Dielektrikum &middot; Influenz und feldfreier Innenraum &middot; angeschlossene Quelle (\(U\) konstant) gegen getrennte Quelle (\(Q\) konstant)</span></div>
         <span class="afb-pill afb3 card-afb">AFB III</span>
       </div>
-      <button class="comp-btn" onclick="openModal('k9')">Üben</button>
+      <button class="comp-btn" onclick="openModal('f2')">&Uuml;ben <span class="btn-n">4</span></button>
+    </div>
+
+    <div class="comp-card" data-id="f3" data-sec="feld">
+      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
+      <div class="comp-body">
+        <div class="comp-main"><span class="comp-text">Ich kann die Energie eines geladenen Kondensators berechnen und Lade- und Entladevorg&auml;nge mit \(\tau = R \cdot C\) auswerten.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> \(W = \tfrac{1}{2}QU = \tfrac{1}{2}CU^2 = \frac{Q^2}{2C}\) &middot; warum \(W = Q \cdot U\) falsch ist &middot; 63-%/37-%-Regel &middot; \(u_C(t) = U_0 e^{-t/\tau}\) nach \(t\) umstellen</span></div>
+        <span class="afb-pill afb2 card-afb">AFB II</span>
+      </div>
+      <button class="comp-btn" onclick="openModal('f3')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
   </div>
@@ -589,49 +556,22 @@ footer {
   </div>
   <div class="card-list" id="sec-laengs">
 
-    <div class="comp-card" data-id="l1" data-sec="laengs">
+    <div class="comp-card" data-id="g1" data-sec="laengs">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann die potenzielle Energie einer Ladung im homogenen Feld mit \(E_{\text{pot}} = q\,E\,s = q\,U\) berechnen und die Analogie zu \(m\,g\,h\) erläutern.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('l1')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="l2" data-sec="laengs">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann \(v = \sqrt{\frac{2qU}{m}}\) aus \(\tfrac{1}{2}mv^2 = qU\) herleiten und die Endgeschwindigkeit nach einer Beschleunigungsspannung berechnen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('l2')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="l3" data-sec="laengs">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann den Energieerhaltungssatz als Ansatz formulieren und erläutern, welche Energieform in welche umgewandelt wird.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann den Energieumsatz einer Ladung im Feld beschreiben und die Endgeschwindigkeit nach einer Beschleunigungsspannung mit \(v = \sqrt{\frac{2qU}{m}}\) berechnen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> \(E_{\mathrm{pot}} = q E s = q U\) und die Analogie zu \(m g h\) &middot; Energieerhaltung als Ansatz &middot; Start an beliebiger Stelle im Feld</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('l3')">Üben</button>
+      <button class="comp-btn" onclick="openModal('g1')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
-    <div class="comp-card" data-id="l4" data-sec="laengs">
+    <div class="comp-card" data-id="g2" data-sec="laengs">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann Elektron und Proton bei gleicher Spannung vergleichen: gleiche Energie, aber \(\sqrt{1836} \approx 43\)-fach kleinere Geschwindigkeit.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('l4')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="l5" data-sec="laengs">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann aus \(v \sim \sqrt{U}\) Vorhersagen begründen, etwa dass der halbe Startabstand nur den Faktor \(1/\sqrt{2}\) bei der Geschwindigkeit bedeutet.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann vergleichen, wie sich verschiedene Teilchen bei gleicher Beschleunigungsspannung verhalten, und Vorhersagen aus \(v \sim \sqrt{U}\) begr&uuml;nden.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> gleiche Energie, aber verschiedene Geschwindigkeit &middot; Elektron gegen Proton (\(\sqrt{1836} \approx 43\)) &middot; die Fehlvorstellung &bdquo;doppelte Spannung, doppelte Geschwindigkeit&ldquo;</span></div>
         <span class="afb-pill afb3 card-afb">AFB III</span>
       </div>
-      <button class="comp-btn" onclick="openModal('l5')">Üben</button>
+      <button class="comp-btn" onclick="openModal('g2')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
   </div>
@@ -655,76 +595,31 @@ footer {
   </div>
   <div class="card-list" id="sec-quer">
 
-    <div class="comp-card" data-id="q1" data-sec="quer">
+    <div class="comp-card" data-id="h1" data-sec="quer">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann die Analogie zum waagerechten Wurf erklären: längs der Platten gleichförmig, quer dazu gleichmäßig beschleunigt, überlagert zu einer Parabel.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Ablenkung im Querfeld in zwei Teilbewegungen zerlegen und die Analogie zum waagerechten Wurf erkl&auml;ren.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> l&auml;ngs gleichf&ouml;rmig, quer gleichm&auml;&szlig;ig beschleunigt &middot; Unabh&auml;ngigkeitsprinzip &middot; \(a = \frac{e U_y}{m_e d}\), Eintrittsgeschwindigkeit \(v_0\) und Flugzeit \(t = l/v_0\)</span></div>
         <span class="afb-pill afb1 card-afb">AFB I</span>
       </div>
-      <button class="comp-btn" onclick="openModal('q1')">Üben</button>
+      <button class="comp-btn" onclick="openModal('h1')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
-    <div class="comp-card" data-id="q2" data-sec="quer">
+    <div class="comp-card" data-id="h2" data-sec="quer">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann die Querbeschleunigung \(a = \frac{e\,U_y}{m_e\,d}\) und die Einschussgeschwindigkeit \(v_0\) berechnen und die Flugzeit \(t = l/v_0\) bestimmen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('q2')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="q3" data-sec="quer">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Bahngleichung \(y(x) = \frac{U_y}{4\,d\,U_a}\,x^2\) vollständig herleiten und jeden Schritt begründen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Bahngleichung \(y(x) = \frac{U_y}{4 d U_a} x^2\) herleiten, anwenden und nach jeder gesuchten Gr&ouml;&szlig;e umstellen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> jeden Herleitungsschritt begr&uuml;nden &middot; Einheitenprobe &middot; Ablenkung am Plattenende berechnen &middot; qualitativ diskutieren, wie \(U_a\), \(U_y\), \(d\) und \(l\) wirken</span></div>
         <span class="afb-pill afb3 card-afb">AFB III</span>
       </div>
-      <button class="comp-btn" onclick="openModal('q3')">Üben</button>
+      <button class="comp-btn" onclick="openModal('h2')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
-    <div class="comp-card" data-id="q4" data-sec="quer">
+    <div class="comp-card" data-id="h3" data-sec="quer">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann mit der Bahngleichung die Ablenkung am Plattenende \(y(l)\) berechnen und sie nach jeder gesuchten Größe umstellen.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('q4')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="q5" data-sec="quer">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann prüfen, ob das Elektron die Platte trifft (\(y(l) \le d/2\)), und die größtmögliche Ablenkspannung \(U_y = \frac{2d^2U_a}{l^2}\) bestimmen.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('q5')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="q6" data-sec="quer">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann erklären, an welcher Stelle der Herleitung \(e\) und \(m_e\) herausfallen, und was daraus für die Messbarkeit folgt.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann beurteilen, ob das Elektron die Platte trifft, und begr&uuml;nden, warum Ladung und Masse aus der Bahngleichung herausfallen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Bedingung \(y(l) \le d/2\) &middot; gr&ouml;&szlig;tm&ouml;gliche Ablenkspannung &middot; Aufschlagstelle &middot; Folgen f&uuml;r die Messbarkeit &middot; <strong>&#9733; Zusatzaufgabe (AFB III):</strong> Ablenkung auf dem Schirm &uuml;ber den Austrittswinkel</span></div>
         <span class="afb-pill afb3 card-afb">AFB III</span>
       </div>
-      <button class="comp-btn" onclick="openModal('q6')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="q7" data-sec="quer">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann qualitativ begründen, wie sich \(U_a\), \(U_y\), \(d\) und \(l\) auf die Ablenkung auswirken, ohne neu zu rechnen.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('q7')">Üben</button>
-    </div>
-
-    <div class="comp-card star-card" data-id="q8" data-sec="quer">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">★ Ich kann die Ablenkung auf einem Schirm hinter den Platten über den Austrittswinkel \(\tan\alpha = \frac{v_y}{v_0}\) berechnen.</span>
-        <span class="afb-pill star-pill card-afb">★ AFB III</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('q8')">Üben</button>
+      <button class="comp-btn" onclick="openModal('h3')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
   </div>
@@ -748,67 +643,31 @@ footer {
   </div>
   <div class="card-list" id="sec-coulomb">
 
-    <div class="comp-card" data-id="c1" data-sec="coulomb">
+    <div class="comp-card" data-id="i1" data-sec="coulomb">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann \(F = \frac{1}{4\pi\varepsilon_0}\cdot\frac{q_1 q_2}{r^2}\) berechnen und angeben, ob die Kraft anziehend oder abstoßend ist.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('c1')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="c2" data-sec="coulomb">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann Proportionalitäten ohne Taschenrechner durchspielen (\(F \sim q_1 q_2\), \(F \sim 1/r^2\)) und das Ergebnis mit der Formel begründen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('c2')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="c3" data-sec="coulomb">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann eine Messreihe durch Auftragen von \(F\) über \(1/r^2\) linearisieren und aus der Steigung die Ladung bestimmen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Coulombkraft \(F = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\) berechnen, Proportionalit&auml;ten im Kopf durchspielen und aus einer Messreihe die Ladung bestimmen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> anziehend oder absto&szlig;end &middot; Feldst&auml;rke einer Punktladung &middot; Faktorrechnung ohne Taschenrechner &middot; Linearisierung von \(F\) &uuml;ber \(1/r^2\) und Abweichungen am Rand deuten</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('c3')">Üben</button>
+      <button class="comp-btn" onclick="openModal('i1')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
-    <div class="comp-card" data-id="c4" data-sec="coulomb">
+    <div class="comp-card" data-id="i2" data-sec="coulomb">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann die Kräfte mehrerer Ladungen überlagern (Superposition) und die kräftefreie Stelle zwischen zwei Ladungen bestimmen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Kr&auml;fte mehrerer Ladungen &uuml;berlagern &mdash; auf einer Geraden und vektoriell im rechten Winkel.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Einzelkr&auml;fte mit Richtung &middot; resultierende Kraft &middot; kr&auml;ftefreie Stelle zwischen zwei Ladungen &middot; <strong>&#9733; Zusatzaufgabe (AFB III):</strong> zwei senkrecht zueinander wirkende Kr&auml;fte addieren</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('c4')">Üben</button>
+      <button class="comp-btn" onclick="openModal('i2')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
-    <div class="comp-card" data-id="c5" data-sec="coulomb">
+    <div class="comp-card" data-id="i3" data-sec="coulomb">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann Coulombgesetz und Gravitationsgesetz \(F_G = G\frac{m_1 m_2}{r^2}\) vergleichen und das Kräfteverhältnis im Wasserstoffatom bewerten.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('c5')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="c6" data-sec="coulomb">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann \(k = \frac{1}{4\pi\varepsilon_0}\) nachrechnen und erläutern, dass \(\varepsilon_0\) im Coulombgesetz und in \(C = \varepsilon_0\varepsilon_r\frac{A}{d}\) dieselbe Konstante ist.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann Coulomb- und Gravitationsgesetz vergleichen und die Gr&ouml;&szlig;enordnungen einordnen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Kr&auml;fteverh&auml;ltnis im Wasserstoffatom &middot; Gemeinsamkeiten und Unterschiede der Kraftgesetze &middot; \(k = \frac{1}{4\pi\varepsilon_0}\) nachrechnen &middot; \(\varepsilon_0\) im Coulombgesetz und in \(C = \varepsilon_0\varepsilon_r\frac{A}{d}\)</span></div>
         <span class="afb-pill afb3 card-afb">AFB III</span>
       </div>
-      <button class="comp-btn" onclick="openModal('c6')">Üben</button>
-    </div>
-
-    <div class="comp-card star-card" data-id="c7" data-sec="coulomb">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">★ Ich kann zwei Coulombkräfte, die im rechten Winkel zueinander wirken, vektoriell zur Gesamtkraft zusammensetzen.</span>
-        <span class="afb-pill star-pill card-afb">★ AFB III</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('c7')">Üben</button>
+      <button class="comp-btn" onclick="openModal('i3')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
   </div>
@@ -832,67 +691,31 @@ footer {
   </div>
   <div class="card-list" id="sec-millikan">
 
-    <div class="comp-card" data-id="m1" data-sec="millikan">
+    <div class="comp-card" data-id="j1" data-sec="millikan">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann das schwebende Öltröpfchen mit allen Kräften skizzieren und das Kräftegleichgewicht \(q \cdot E = m \cdot g\) aufstellen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Kr&auml;fte am schwebenden &Ouml;ltr&ouml;pfchen angeben und aus der Schwebebedingung \(q \cdot E = m \cdot g\) die Ladung berechnen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Kr&auml;fteskizze &middot; Polung der Platten &middot; \(q = \frac{m g d}{U}\) herleiten &middot; Zahl der &uuml;berz&auml;hligen Elektronen</span></div>
         <span class="afb-pill afb1 card-afb">AFB I</span>
       </div>
-      <button class="comp-btn" onclick="openModal('m1')">Üben</button>
+      <button class="comp-btn" onclick="openModal('j1')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
-    <div class="comp-card" data-id="m2" data-sec="millikan">
+    <div class="comp-card" data-id="j2" data-sec="millikan">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann aus dem Gleichgewicht \(q = \frac{m\,g\,d}{U}\) herleiten und die Ladung eines Tröpfchens aus der Schwebespannung berechnen.</span>
-        <span class="afb-pill afb1 card-afb">AFB I</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('m2')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="m3" data-sec="millikan">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Stokes-Reibung \(F_R = 6\pi\eta r v\) nutzen, um bei der Fallmethode aus der Sinkgeschwindigkeit Radius und Masse zu bestimmen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann ein Tr&ouml;pfchen vollst&auml;ndig auswerten: \(v \rightarrow r \rightarrow m \rightarrow q\).</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Stokes-Reibung \(F_R = 6\pi\eta r v\) &middot; konstante Sinkgeschwindigkeit begr&uuml;nden &middot; \(r = \sqrt{\frac{9\eta v}{2\varrho g}}\) &middot; SI-Einheiten und drei signifikante Stellen</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('m3')">Üben</button>
+      <button class="comp-btn" onclick="openModal('j2')">&Uuml;ben <span class="btn-n">2</span></button>
     </div>
 
-    <div class="comp-card" data-id="m4" data-sec="millikan">
+    <div class="comp-card" data-id="j3" data-sec="millikan">
       <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
       <div class="comp-body">
-        <span class="comp-text">Ich kann ein Tröpfchen vollständig auswerten: \(v \to r \to m \to q \to q/e\) in SI-Einheiten und mit drei signifikanten Stellen.</span>
+        <div class="comp-main"><span class="comp-text">Ich kann die Quantelung der Ladung aus einer Messreihe begr&uuml;nden und \(e\) als Mittelwert der Quotienten \(q/n\) bestimmen.</span><span class="comp-sub"><strong>Dazu geh&ouml;rt:</strong> Gruppen in den Messwerten erkennen &middot; \(n\) bestimmen &middot; warum man \(q/n\) mittelt und nicht \(q\) &middot; Vergleich mit dem Literaturwert &middot; <strong>&#9733; Zusatzaufgabe (AFB III):</strong> Fehlerfortpflanzung \(q \sim t^{-3/2}\)</span></div>
         <span class="afb-pill afb2 card-afb">AFB II</span>
       </div>
-      <button class="comp-btn" onclick="openModal('m4')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="m5" data-sec="millikan">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann aus einer Messreihe die Quantelung der Ladung begründen und zu jedem Tröpfchen die Anzahl \(n\) der überzähligen Elektronen angeben.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('m5')">Üben</button>
-    </div>
-
-    <div class="comp-card" data-id="m6" data-sec="millikan">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">Ich kann die Elementarladung als Mittelwert der Quotienten \(q/n\) bestimmen (\(\approx 1{,}60 \cdot 10^{-19}\,\text{C}\)) und mit dem Literaturwert vergleichen.</span>
-        <span class="afb-pill afb2 card-afb">AFB II</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('m6')">Üben</button>
-    </div>
-
-    <div class="comp-card star-card" data-id="m7" data-sec="millikan">
-      <div class="comp-check" onclick="toggle(this)"><div class="checkbox"></div></div>
-      <div class="comp-body">
-        <span class="comp-text">★ Ich kann begründen, warum ein Zeitfehler bei der Fallmessung wegen \(q \sim t^{-3/2}\) anderthalbfach in das Ergebnis eingeht.</span>
-        <span class="afb-pill star-pill card-afb">★ AFB III</span>
-      </div>
-      <button class="comp-btn" onclick="openModal('m7')">Üben</button>
+      <button class="comp-btn" onclick="openModal('j3')">&Uuml;ben <span class="btn-n">3</span></button>
     </div>
 
   </div>
@@ -921,6 +744,7 @@ footer {
       <h3 id="m-title">Übungsaufgabe</h3>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
+    <div class="task-pick" id="m-tasks"></div>
     <div class="modal-tabs">
       <button class="mtab active" onclick="switchTab(0)">📝 Aufgabe</button>
       <button class="mtab" onclick="switchTab(1)">✅ Lösung</button>
@@ -1843,6 +1667,23 @@ prompt:`Ich übe die Fehlerfortpflanzung beim Millikan-Versuch (Physik-LK Klasse
 const KEY  = 'q2-efeld-12np';
 const KEYO = 'q2-efeld-12np-open';
 const SECS = ['feld', 'laengs', 'quer', 'coulomb', 'millikan'];
+const CARDS = {
+  f1: ['k1', 'k2', 'k3'],
+  f2: ['k4', 'k5', 'k6', 'k9'],
+  f3: ['k7', 'k8'],
+  g1: ['l1', 'l2', 'l3'],
+  g2: ['l4', 'l5'],
+  h1: ['q1', 'q2'],
+  h2: ['q3', 'q4', 'q7'],
+  h3: ['q5', 'q6', 'q8'],
+  i1: ['c1', 'c2', 'c3'],
+  i2: ['c4', 'c7'],
+  i3: ['c5', 'c6'],
+  j1: ['m1', 'm2'],
+  j2: ['m3', 'm4'],
+  j3: ['m5', 'm6', 'm7']
+};
+
 const state = {};
 let openSecs = {};
 let curId = null;
@@ -1951,38 +1792,56 @@ function initState(){
 // ─────────────────────────────────────────────
 // MODAL
 // ─────────────────────────────────────────────
-function openModal(id){
-  curId = id;
+let curList = [];
+
+function openModal(cardId){
+  curList = CARDS[cardId] || [cardId];
+  const bar = document.getElementById('m-tasks');
+  bar.innerHTML = '<span class="tp-lead">' + (curList.length > 1 ? curList.length + ' Aufgaben' : '1 Aufgabe') + '</span>' +
+    curList.map((tid,i)=>{
+      const t = T[tid]; if(!t) return '';
+      const star = t.title.indexOf('\u2605') === 0;
+      const label = t.title.replace(/\s*\((?:\u2605\s*)?AFB [IV]+\)\s*$/, '');
+      return `<button class="tpick${star?' star':''}" onclick="showTask(${i})">${label}</button>`;
+    }).join('');
+  showTask(0);
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showTask(i){
+  const id = curList[i];
   const d = T[id];
   if(!d) return;
+  curId = id;
 
+  document.querySelectorAll('#m-tasks .tpick').forEach((b,j)=>b.classList.toggle('active', i===j));
   document.getElementById('m-title').textContent = d.title;
 
   document.getElementById('tp0').innerHTML =
     d.aufgabe +
-    `<button class="sol-toggle" onclick="toggleSol()">💡 Lösung anzeigen</button>
+    `<button class="sol-toggle" onclick="toggleSol()">\ud83d\udca1 L\u00f6sung anzeigen</button>
      <div class="sol-box" id="sol-box">${d.loesung}</div>`;
 
   document.getElementById('tp1').innerHTML =
     `<div class="sol-box open">${d.loesung}</div>`;
 
   document.getElementById('tp2').innerHTML =
-    `<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">Prompt für weitere Übungsaufgaben:</p>
+    `<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">Prompt f\u00fcr weitere \u00dcbungsaufgaben:</p>
      <div class="prompt-box">${d.prompt}</div>
      <div class="ai-btns">
-       <button class="ai-btn copy" onclick="copyPrompt()">📋 Kopieren</button>
-       <a class="ai-btn" href="https://gemini.google.com" target="_blank">🚀 Google AI</a>
-       <a class="ai-btn" href="https://chatgpt.com" target="_blank">💬 ChatGPT</a>
+       <button class="ai-btn copy" onclick="copyPrompt()">\ud83d\udccb Kopieren</button>
+       <a class="ai-btn" href="https://gemini.google.com" target="_blank">\ud83d\ude80 Google AI</a>
+       <a class="ai-btn" href="https://chatgpt.com" target="_blank">\ud83d\udcac ChatGPT</a>
      </div>`;
 
-  document.querySelectorAll('.mtab').forEach((t,i)=>t.classList.toggle('active',i===0));
-  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===0));
+  document.querySelectorAll('.mtab').forEach((t,j)=>t.classList.toggle('active', j===0));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active', j===0));
 
-  document.getElementById('overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-
+  const ov = document.getElementById('overlay');
+  ov.querySelector('.modal-body').scrollTop = 0;
   if(window.MathJax && MathJax.typesetPromise){
-    MathJax.typesetPromise([document.getElementById('overlay')]).catch(e=>console.log(e));
+    MathJax.typesetPromise([ov]).catch(e=>console.log(e));
   }
 }
 
