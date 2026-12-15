@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millikan &ndash; Einf&uuml;hrung | Physik-LK 12NP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#0f172a;color:#f1f5f9;overflow:hidden}
+#stage{position:relative;height:100%;width:100%}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;
+  padding:3vh 3vw 7vh;text-align:center;overflow-y:auto}
+.slide.active{display:flex}
+h1{font-size:clamp(26px,4vw,58px);color:#93c5fd;margin-bottom:.35em;line-height:1.15}
+h2{font-size:clamp(20px,2.9vw,42px);color:#93c5fd;margin-bottom:.45em;line-height:1.2}
+.sub{font-size:clamp(14px,1.6vw,24px);color:#94a3b8;margin-bottom:.9em}
+.big{font-size:clamp(18px,2.4vw,36px);line-height:1.4}
+.mid{font-size:clamp(15px,1.8vw,28px);line-height:1.45}
+.small{font-size:clamp(12px,1.25vw,20px);color:#94a3b8}
+.hl{color:#fbbf24;font-weight:700}
+.gr{color:#4ade80;font-weight:700}
+.bl{color:#93c5fd;font-weight:700}
+.rd{color:#f87171;font-weight:700}
+.frag{opacity:0;transition:opacity .25s}
+.frag.show{opacity:1}
+.box{background:#1e293b;border:2px solid #475569;border-radius:14px;
+  padding:clamp(10px,1.6vw,22px) clamp(14px,2.2vw,30px);margin:.4em 0;max-width:1200px}
+.box.acc{border-color:#60a5fa}.box.ok{border-color:#4ade80}.box.warn{border-color:#f87171}
+.row{display:flex;gap:clamp(10px,2vw,30px);align-items:center;justify-content:center;flex-wrap:wrap}
+.row.top{align-items:flex-start}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.2em .6em;font-size:clamp(12px,1.3vw,21px);border-bottom:1px solid #334155;text-align:center}
+th{color:#94a3b8;font-weight:600}
+td.lbl,th.lbl{text-align:left;color:#cbd5e1;white-space:nowrap}
+tr.calc td{color:#fbbf24}
+.btn{background:#334155;color:#e2e8f0;border:1px solid #64748b;border-radius:9px;
+  padding:.4em .9em;font-size:clamp(12px,1.2vw,18px);cursor:pointer;font-family:inherit;margin:.15em}
+.btn:hover{background:#475569}
+.btn.prim{background:#2563eb;border-color:#60a5fa;color:#fff}
+.btn.prim:hover{background:#3b82f6}
+svg{overflow:visible}
+.formel{font-size:clamp(17px,2.1vw,32px);line-height:1.6}
+sub{font-size:.68em}sup{font-size:.68em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .22em;line-height:1.1}
+.frac .num{border-bottom:2px solid currentColor;padding:0 .25em}
+.frac .den{padding:0 .25em}
+.lnk{color:#93c5fd}
+#bar{position:fixed;left:0;right:0;bottom:0;height:32px;background:#0b1220;display:flex;align-items:center;
+  gap:14px;padding:0 14px;font-size:13px;color:#64748b;z-index:20}
+#prog{flex:1;height:5px;background:#1e293b;border-radius:3px;overflow:hidden}
+#progf{height:100%;width:0;background:#2563eb;transition:width .25s}
+#bar .nav{cursor:pointer;color:#94a3b8;user-select:none;font-size:18px;padding:0 6px}
+#bar .nav:hover{color:#e2e8f0}
+#help{position:fixed;inset:0;background:rgba(2,6,23,.95);display:none;z-index:30;flex-direction:column;
+  justify-content:center;align-items:center;gap:.7em;font-size:clamp(14px,1.6vw,24px)}
+#help.on{display:flex}
+kbd{background:#334155;border:1px solid #64748b;border-radius:6px;padding:.1em .5em;font-family:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 Titel -->
+<section class="slide">
+  <h1>Wie gro&szlig; ist die kleinste Ladung?</h1>
+  <div class="sub">Der Millikan-Versuch &nbsp;|&nbsp; Physik-LK 12NP, Elektrik 12.1</div>
+  <div class="box acc big">
+    &bdquo;Wir haben mit <span class="hl">q</span> schon oft gerechnet &ndash; aber noch nie eine Ladung
+    wirklich <span class="hl">gemessen</span>. Woher kennt man eigentlich den Wert
+    1,602&middot;10<sup>&minus;19</sup>&nbsp;C?&ldquo;
+  </div>
+  <div class="mid frag" style="margin-top:.6em">Heute: ein Experiment, das genau das leistet &ndash; mit einem einzigen &Ouml;ltr&ouml;pfchen.</div>
+  <div class="small" style="margin-top:1.6em"><kbd>&rarr;</kbd> weiter &nbsp; <kbd>&larr;</kbd> zur&uuml;ck &nbsp; <kbd>F</kbd> Vollbild &nbsp; <kbd>?</kbd> Hilfe</div>
+</section>
+
+<!-- 2 Was wir schon haben -->
+<section class="slide">
+  <h2>Was wir schon in der Hand haben</h2>
+  <div class="row" style="margin-top:.3em">
+    <div class="box acc mid" style="min-width:16em">
+      <div class="bl" style="font-size:1.15em">Kondensator</div>
+      <div class="formel"><i>E</i> = <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>d</i></span></span></div>
+      <div class="small">Feldst&auml;rke aus zwei einstellbaren Gr&ouml;&szlig;en</div>
+    </div>
+    <div class="box acc mid" style="min-width:16em">
+      <div class="bl" style="font-size:1.15em">Kraft auf Ladung</div>
+      <div class="formel"><i>F</i><sub>el</sub> = <i>q</i> &middot; <i>E</i></div>
+      <div class="small">Das Feld greift an jeder Ladung an</div>
+    </div>
+    <div class="box acc mid" style="min-width:16em">
+      <div class="bl" style="font-size:1.15em">Gewichtskraft</div>
+      <div class="formel"><i>F</i><sub>G</sub> = <i>m</i> &middot; <i>g</i></div>
+      <div class="small">Kennen wir seit Klasse 7</div>
+    </div>
+  </div>
+  <div class="box warn big frag" style="margin-top:.8em">
+    In jeder dieser Rechnungen war <span class="rd">q</span> eine <span class="rd">gegebene Zahl aus der Aufgabe</span>.<br>
+    Niemand hat sie je gemessen.
+  </div>
+  <div class="mid frag">Genau das holen wir jetzt nach.</div>
+</section>
+
+<!-- 3 Thomson 1897 -->
+<section class="slide">
+  <h2>1897: Thomson findet das Elektron &ndash; halb</h2>
+  <div class="row top">
+    <div class="box mid" style="max-width:30em;text-align:left">
+      <div class="bl">Thomsons Experiment</div>
+      <div class="small" style="margin:.4em 0 .8em">Kathodenstrahl im Querfeld &ndash; genau unsere Ablenkungsformel.</div>
+      Aus der Ablenkung folgt nur das <span class="hl">Verh&auml;ltnis</span>:
+      <div class="formel" style="text-align:center;margin:.5em 0">
+        <span class="frac"><span class="num"><i>e</i></span><span class="den"><i>m</i></span></span>
+        &asymp; 1,76 &middot; 10<sup>11</sup> <span class="small">C/kg</span>
+      </div>
+      <div class="small">Ein Teilchen mit doppelter Ladung <i>und</i> doppelter Masse liefert denselben Wert.</div>
+    </div>
+    <div class="box warn mid frag" style="max-width:26em">
+      <div class="rd" style="font-size:1.1em">Die offene Frage</div>
+      <div style="margin-top:.5em">Wie gro&szlig; ist <span class="hl">e</span> allein?<br>
+      Und: Ist Ladung &uuml;berhaupt <span class="hl">gest&uuml;ckelt</span> &ndash;<br>oder beliebig teilbar wie Wasser?</div>
+    </div>
+  </div>
+  <div class="box ok big frag" style="margin-top:.7em">
+    Man braucht ein Experiment an einem <span class="gr">einzelnen</span> Tr&auml;ger &ndash; nicht an Milliarden gleichzeitig.
+  </div>
+</section>
+
+<!-- 4 Millikans Idee -->
+<section class="slide">
+  <h2>1910: Millikans Idee</h2>
+  <div class="box acc big">
+    Nimm ein Teilchen, das <span class="hl">gro&szlig; genug zum Sehen</span>,<br>
+    aber <span class="hl">leicht genug zum Schweben</span> ist:<br>
+    ein zerst&auml;ubtes <span class="gr">&Ouml;ltr&ouml;pfchen</span>, Durchmesser etwa 1&nbsp;&micro;m.
+  </div>
+  <div class="row frag" style="margin-top:.6em">
+    <div class="box mid" style="max-width:17em">Beim Zerst&auml;uben l&auml;dt sich das Tr&ouml;pfchen durch Reibung auf &ndash; mit <span class="hl">wenigen</span> Elementarladungen.</div>
+    <div class="box mid" style="max-width:17em">Im Mikroskop sieht man es als hellen Punkt, nicht das Tr&ouml;pfchen selbst, sondern sein Streulicht.</div>
+    <div class="box mid" style="max-width:17em">Zwischen zwei Platten kann man das Feld so einstellen, dass es <span class="gr">stillsteht</span>.</div>
+  </div>
+  <div class="mid frag" style="margin-top:.8em">Und ein stillstehendes Teilchen hei&szlig;t: <span class="hl">Kr&auml;ftegleichgewicht</span>.</div>
+</section>
+
+<!-- 5 Aufbau -->
+<section class="slide">
+  <h2>Der Aufbau</h2>
+  <svg viewBox="0 0 560 300" style="width:min(92vw,820px);height:auto">
+    <!-- Platten -->
+    <rect x="120" y="90" width="300" height="9" fill="#f1f5f9"/>
+    <rect x="120" y="205" width="300" height="9" fill="#f1f5f9"/>
+    <text x="135" y="84" fill="#f87171" font-size="22">+</text>
+    <text x="135" y="233" fill="#60a5fa" font-size="22">&#8722;</text>
+    <!-- Feldlinien -->
+    <g stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5">
+      <line x1="150" y1="104" x2="150" y2="202"/><line x1="200" y1="104" x2="200" y2="202"/>
+      <line x1="250" y1="104" x2="250" y2="202"/><line x1="300" y1="104" x2="300" y2="202"/>
+      <line x1="350" y1="104" x2="350" y2="202"/><line x1="400" y1="104" x2="400" y2="202"/>
+    </g>
+    <!-- Tröpfchen -->
+    <circle cx="272" cy="152" r="6" fill="#fbbf24"/>
+    <text x="272" y="140" fill="#fbbf24" font-size="14" text-anchor="middle">q, m</text>
+    <!-- Abstand d -->
+    <line x1="440" y1="99" x2="440" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="434" y1="99" x2="446" y2="99" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="434" y1="205" x2="446" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="456" y="158" fill="#94a3b8" font-size="17" font-style="italic">d = 6 mm</text>
+    <!-- Spannungsquelle -->
+    <circle cx="50" cy="152" r="24" fill="none" stroke="#f1f5f9" stroke-width="2.5"/>
+    <text x="50" y="159" fill="#f1f5f9" font-size="18" font-style="italic" text-anchor="middle">U</text>
+    <line x1="50" y1="128" x2="50" y2="94" stroke="#f1f5f9" stroke-width="2"/>
+    <line x1="50" y1="94" x2="120" y2="94" stroke="#f1f5f9" stroke-width="2"/>
+    <line x1="50" y1="176" x2="50" y2="210" stroke="#f1f5f9" stroke-width="2"/>
+    <line x1="50" y1="210" x2="120" y2="210" stroke="#f1f5f9" stroke-width="2"/>
+    <text x="50" y="242" fill="#94a3b8" font-size="13" text-anchor="middle">0 &#8211; 600 V</text>
+    <!-- Zerstäuber -->
+    <path d="M 268 54 l -20 -14 l 0 28 z" fill="#64748b"/>
+    <text x="246" y="36" fill="#94a3b8" font-size="13" text-anchor="end">Zerst&#228;uber (&#214;lnebel)</text>
+    <line x1="270" y1="54" x2="270" y2="84" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Mikroskop -->
+    <rect x="470" y="240" width="60" height="14" fill="#64748b" rx="3"/>
+    <line x1="470" y1="247" x2="300" y2="165" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="500" y="274" fill="#94a3b8" font-size="13" text-anchor="middle">Mikroskop</text>
+  </svg>
+  <div class="mid frag" style="margin-top:.5em">Zwei Dinge sind messbar: die <span class="hl">Spannung U</span> und <span class="hl">Zeiten</span> an einer Skala im Okular.
+  Mehr nicht.</div>
+</section>
+
+<!-- 6 Schwebefall -->
+<section class="slide">
+  <h2>Schritt 1 &ndash; Das Tr&ouml;pfchen schwebt</h2>
+  <div class="row top">
+    <svg viewBox="0 0 220 260" style="width:min(40vw,220px);height:auto">
+      <rect x="10" y="20" width="200" height="8" fill="#f1f5f9"/>
+      <rect x="10" y="232" width="200" height="8" fill="#f1f5f9"/>
+      <text x="22" y="16" fill="#f87171" font-size="20">+</text>
+      <text x="22" y="256" fill="#60a5fa" font-size="20">&#8722;</text>
+      <circle cx="110" cy="130" r="8" fill="#fbbf24"/>
+      <defs>
+        <marker id="aw" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill="#f1f5f9"/></marker>
+        <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 z" fill="#60a5fa"/></marker>
+      </defs>
+      <line x1="110" y1="138" x2="110" y2="208" stroke="#f1f5f9" stroke-width="2.5" marker-end="url(#aw)"/>
+      <text x="122" y="185" fill="#f1f5f9" font-size="15">F<tspan dy="4" font-size="70%">G</tspan></text>
+      <line x1="110" y1="122" x2="110" y2="52" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#ab)"/>
+      <text x="122" y="80" fill="#60a5fa" font-size="15">F<tspan dy="4" font-size="70%">el</tspan></text>
+    </svg>
+    <div style="max-width:34em">
+      <div class="box acc formel">
+        <i>F</i><sub>el</sub> = <i>F</i><sub>G</sub><br>
+        <i>q</i> &middot; <span class="frac"><span class="num"><i>U</i></span><span class="den"><i>d</i></span></span>
+        = <i>m</i> &middot; <i>g</i>
+      </div>
+      <div class="box ok formel frag">
+        <span class="gr"><i>q</i> =
+        <span class="frac"><span class="num"><i>m</i> &middot; <i>g</i> &middot; <i>d</i></span><span class="den"><i>U</i></span></span></span>
+      </div>
+      <div class="box warn mid frag">
+        <span class="rd">Problem:</span> <i>d</i> kennen wir, <i>U</i> lesen wir ab, <i>g</i> steht in der Formelsammlung &ndash;
+        aber <span class="rd">die Masse m eines einzelnen Tr&ouml;pfchens</span> steht auf keiner Waage dieser Welt.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Fallversuch / Stokes -->
+<section class="slide">
+  <h2>Schritt 2 &ndash; Die Masse aus der Fallzeit</h2>
+  <div class="box acc big">Feld <span class="hl">aus</span>. Das Tr&ouml;pfchen f&auml;llt &ndash; aber nicht beschleunigt,
+  sondern nach kurzer Zeit mit <span class="hl">konstanter Geschwindigkeit</span>.</div>
+  <div class="row top frag" style="margin-top:.5em">
+    <div class="box mid" style="max-width:21em">
+      <div class="bl">Warum konstant?</div>
+      Die Luftreibung w&auml;chst mit der Geschwindigkeit, bis sie die Gewichtskraft gerade aufhebt.
+      Bei so kleinen, langsamen Kugeln gilt das <span class="hl">Stokes-Gesetz</span>:
+      <div class="formel" style="margin-top:.3em"><i>F</i><sub>R</sub> = 6&pi; &middot; &eta; &middot; <i>r</i> &middot; <i>v</i></div>
+    </div>
+    <div class="box mid" style="max-width:21em">
+      <div class="bl">Was man daraus bekommt</div>
+      <div class="formel" style="margin:.3em 0">6&pi;&eta;<i>r v</i> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>&pi;<i>r</i><sup>3</sup>&varrho;<i>g</i></div>
+      Nur noch <span class="hl">r</span> ist unbekannt &ndash; also nach <i>r</i> aufl&ouml;sen,
+      dann <i>V</i> und <i>m</i> = &varrho; &middot; <i>V</i>.
+    </div>
+  </div>
+  <div class="box ok big frag" style="margin-top:.6em">
+    Eine <span class="gr">gestoppte Zeit</span> &uuml;ber eine bekannte Strecke liefert die <span class="gr">Masse</span> eines Staubkorns.
+  </div>
+</section>
+
+<!-- 8 Messkette -->
+<section class="slide">
+  <h2>Die ganze Messkette auf einen Blick</h2>
+  <div class="row" style="font-size:clamp(13px,1.5vw,24px);margin-top:.4em">
+    <div class="box" style="min-width:8.5em"><span class="hl">t</span><div class="small">Fallzeit stoppen</div></div>
+    <div style="font-size:1.6em;color:#64748b">&rarr;</div>
+    <div class="box" style="min-width:8.5em"><span class="hl">v = s/t</span><div class="small">Sinkgeschwindigkeit</div></div>
+    <div style="font-size:1.6em;color:#64748b">&rarr;</div>
+    <div class="box" style="min-width:8.5em"><span class="hl">r</span><div class="small">Stokes</div></div>
+    <div style="font-size:1.6em;color:#64748b">&rarr;</div>
+    <div class="box" style="min-width:8.5em"><span class="hl">m = &varrho;V</span><div class="small">Masse</div></div>
+  </div>
+  <div class="row frag" style="margin-top:.6em;font-size:clamp(13px,1.5vw,24px)">
+    <div class="box ok" style="min-width:11em"><span class="gr">U</span> ablesen<div class="small">Schwebespannung</div></div>
+    <div style="font-size:1.6em;color:#64748b">+</div>
+    <div class="box ok" style="min-width:11em"><span class="gr">m</span> von oben</div>
+    <div style="font-size:1.6em;color:#64748b">&rarr;</div>
+    <div class="box ok formel" style="min-width:11em"><i>q</i> = <span class="frac"><span class="num"><i>mgd</i></span><span class="den"><i>U</i></span></span></div>
+  </div>
+  <div class="mid frag" style="margin-top:.8em">Zwei Messungen am <span class="hl">selben</span> Tr&ouml;pfchen &ndash; eine mit Feld, eine ohne.</div>
+</section>
+
+<!-- 9 Die Pointe -->
+<section class="slide">
+  <h2>Und jetzt das Entscheidende</h2>
+  <div class="sub">Millikan hat das nicht einmal gemacht, sondern an tausenden Tr&ouml;pfchen.</div>
+  <table>
+    <tr><th class="lbl">Tr&ouml;pfchen</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><td class="lbl"><i>q</i> in 10<sup>&minus;19</sup> C</td>
+      <td>1,60</td><td>3,21</td><td>4,81</td><td>6,37</td><td>7,98</td><td>9,59</td></tr>
+  </table>
+  <div class="box acc big frag" style="margin-top:.8em">
+    Was f&auml;llt auf? &ndash; Es kommen <span class="hl">nicht</span> beliebige Werte vor.
+  </div>
+  <div class="box ok mid frag">
+    Teilt man jeden Wert durch den kleinsten, ergibt sich
+    <span class="gr">1,00 &nbsp; 2,01 &nbsp; 3,01 &nbsp; 3,98 &nbsp; 4,99 &nbsp; 5,99</span><br>
+    &ndash; also saubere <span class="gr">ganze Zahlen</span>.
+  </div>
+  <div class="mid frag"><span class="hl">Ladung ist gest&uuml;ckelt.</span> Jedes Tr&ouml;pfchen tr&auml;gt ein ganzzahliges Vielfaches
+  <i>q</i> = <i>n</i> &middot; <i>e</i> ein und derselben kleinsten Portion.</div>
+</section>
+
+<!-- 10 ggT-Gedanke -->
+<section class="slide">
+  <h2>Der Trick dahinter: gr&ouml;&szlig;ter gemeinsamer Teiler</h2>
+  <div class="box acc mid" style="max-width:40em">
+    Man braucht gar kein Tr&ouml;pfchen mit genau <span class="hl">einer</span> Elementarladung zu erwischen.
+    Es gen&uuml;gt, viele Ladungen zu messen und die gr&ouml;&szlig;te Zahl zu suchen, die in <span class="hl">alle</span> hineinpasst.
+  </div>
+  <div class="row frag" style="margin-top:.5em">
+    <div class="box mid" style="max-width:19em">
+      <div class="bl">Beispiel ohne Physik</div>
+      Jemand hat nur gewogene Pakete: 300&nbsp;g, 750&nbsp;g, 450&nbsp;g, 1200&nbsp;g.<br>
+      Kleinste Einheit? <span class="hl">150&nbsp;g</span> &ndash; obwohl kein Paket 150&nbsp;g wiegt.
+    </div>
+    <div class="box mid" style="max-width:19em">
+      <div class="bl">Beim Millikan-Versuch</div>
+      Jede Ladung durch ihr <i>n</i> geteilt und gemittelt:
+      <div class="formel" style="margin-top:.3em"><span class="gr"><i>e</i> &asymp; 1,602 &middot; 10<sup>&minus;19</sup> C</span></div>
+    </div>
+  </div>
+  <div class="small frag" style="margin-top:.8em">Millikan bekam 1923 daf&uuml;r den Nobelpreis &ndash;
+  und lag mit 1,592&middot;10<sup>&minus;19</sup>&nbsp;C nur rund 0,6&nbsp;% daneben.
+  Der Fehler steckte in einem damals ungenauen Wert f&uuml;r die Z&auml;higkeit der Luft.</div>
+</section>
+
+<!-- 11 Heute -->
+<section class="slide">
+  <h2>Heute steht <i>e</i> im Gesetzbuch</h2>
+  <div class="box ok big">
+    Seit dem 20.&nbsp;Mai 2019 ist die Elementarladung keine Messgr&ouml;&szlig;e mehr, sondern <span class="gr">per Definition festgelegt</span>:
+    <div class="formel" style="margin-top:.4em"><i>e</i> = 1,602&nbsp;176&nbsp;634 &middot; 10<sup>&minus;19</sup> C &nbsp;<span class="small">(exakt)</span></div>
+  </div>
+  <div class="mid frag" style="margin-top:.6em">&Uuml;ber diese Festlegung ist das <span class="hl">Ampere</span> definiert:
+  1&nbsp;A ist der Strom, bei dem pro Sekunde 1/<i>e</i> &asymp; 6,24&middot;10<sup>18</sup> Elementarladungen flie&szlig;en.</div>
+  <div class="box acc mid frag">
+    Was wir gleich nachrechnen, ist also keine Formalie:<br>
+    <span class="hl">Diese eine Zahl tr&auml;gt heute die gesamte Elektrotechnik.</span>
+  </div>
+</section>
+
+<!-- 12 Auftrag -->
+<section class="slide">
+  <h2>Euer Auftrag</h2>
+  <div class="row top" style="margin-top:.3em">
+    <div class="box acc mid" style="max-width:22em;text-align:left">
+      <div class="bl" style="font-size:1.15em">1 &ndash; Rechnen</div>
+      Arbeitsblatt <span class="hl">Millikan und die Elementarladung</span>:
+      Kr&auml;fte, ein Tr&ouml;pfchen komplett durchrechnen, dann die ganze Messreihe auswerten.
+    </div>
+    <div class="box ok mid" style="max-width:22em;text-align:left">
+      <div class="bl" style="font-size:1.15em">2 &ndash; Messen</div>
+      Wir haben keinen Millikan-Apparat. Daf&uuml;r gibt es die
+      <span class="gr">Simulation</span>: Spannung regeln, Fallzeit stoppen, eigene Messreihe aufnehmen.
+      <div class="small" style="margin-top:.5em">Link in der Materialsammlung &ndash; Kachel &bdquo;Millikan-Simulation&ldquo;</div>
+    </div>
+  </div>
+  <div class="box warn mid frag" style="margin-top:.7em">
+    Denkt beim Rechnen an das Vorsilben-Blatt: <span class="hl">Zehnerpotenzen</span> (&micro;m, nF, kV) sauber einsetzen
+    und <span class="hl">Einheiten k&uuml;rzen</span> &ndash; genau hier geht es sonst schief.
+  </div>
+  <div class="small" style="margin-top:1.2em">Physik-LK 12NP &middot; Lore-Lorentz-Schule</div>
+</section>
+
+</div>
+
+<div id="bar">
+  <span class="nav" onclick="go(-1)">&#9664;</span><span id="pos">1 / 12</span><span class="nav" onclick="go(1)">&#9654;</span>
+  <div id="prog"><div id="progf"></div></div>
+  <span class="nav" onclick="fs()" title="Vollbild">&#9974;</span>
+  <span class="nav" onclick="document.getElementById('help').classList.toggle('on')">?</span>
+</div>
+
+<div id="help" onclick="this.classList.remove('on')">
+  <div><kbd>&rarr;</kbd> / <kbd>Leertaste</kbd> n&auml;chster Schritt &nbsp;&middot;&nbsp; <kbd>&larr;</kbd> zur&uuml;ck</div>
+  <div><kbd>F</kbd> Vollbild &nbsp;&middot;&nbsp; <kbd>Pos1</kbd> erste Folie</div>
+  <div class="small" style="margin-top:1em">Klick zum Schlie&szlig;en</div>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let s=0,f=0;
+function frags(i){return [...slides[i].querySelectorAll('.frag')];}
+function render(){
+  slides.forEach((e,i)=>e.classList.toggle('active',i===s));
+  frags(s).forEach((e,i)=>e.classList.toggle('show',i<f));
+  document.getElementById('pos').textContent=(s+1)+' / '+slides.length;
+  document.getElementById('progf').style.width=((s+1)/slides.length*100)+'%';
+}
+function go(d){
+  if(d>0){ if(f<frags(s).length)f++; else if(s<slides.length-1){s++;f=0;} }
+  else { if(f>0)f--; else if(s>0){s--;f=frags(s).length;} }
+  render();
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+  else if(e.key==='Home'){s=0;f=0;render();}
+  else if(e.key==='f'||e.key==='F'){fs();}
+  else if(e.key==='?'){document.getElementById('help').classList.toggle('on');}
+});
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+render();
+</script>
+<!-- legal-links --><footer style="text-align:center;margin-top:2rem;padding:1.5rem 1rem;font-size:0.8rem;color:#888"><a href="impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>
