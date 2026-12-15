@@ -225,23 +225,100 @@ kbd{background:#334155;border:1px solid #64748b;border-radius:6px;padding:.1em .
   </div>
 </section>
 
-<!-- 7 Fallversuch / Stokes -->
+<!-- 7 Warum gleichfoermig -->
+<section class="slide">
+  <h2>Feld aus &ndash; und jetzt?</h2>
+  <div class="box acc big">Das Tr&ouml;pfchen f&auml;llt &ndash; aber <span class="hl">nicht beschleunigt</span>.
+  Nach kurzer Zeit sinkt es mit <span class="hl">konstanter Geschwindigkeit</span>.</div>
+  <div class="row top frag" style="margin-top:.5em">
+    <div class="box mid" style="max-width:20em">
+      <div class="bl">Was das bedeutet</div>
+      Konstante Geschwindigkeit hei&szlig;t <i>a</i> = 0, also
+      <div class="formel" style="margin-top:.3em"><i>F</i><sub>R</sub> = <i>F</i><sub>G</sub></div>
+      Die Luftreibung ist genau so gro&szlig; geworden wie die Gewichtskraft.
+    </div>
+    <div class="box mid" style="max-width:20em">
+      <div class="bl">Warum wird sie das?</div>
+      Beim Start ist <i>v</i> = 0, also auch <i>F</i><sub>R</sub> = 0 &ndash; es f&auml;llt los.
+      Je schneller es wird, desto gr&ouml;&szlig;er die Reibung &ndash; bis sie die Gewichtskraft
+      gerade aufhebt. Dann bleibt <i>v</i> stehen.
+    </div>
+  </div>
+  <div class="box big frag" style="margin-top:.6em">
+    Offene Frage: <span class="hl">Wie genau</span> h&auml;ngt diese Reibungskraft von <i>v</i>, von der
+    Gr&ouml;&szlig;e des Tr&ouml;pfchens und von der Luft ab?
+  </div>
+</section>
+
+<!-- 8a Bausteine -->
+<section class="slide">
+  <h2>Woher kommt die Reibungskraft?</h2>
+  <div class="box">Wovon kann <i>F</i><sub>R</sub> &uuml;berhaupt abh&auml;ngen? Es gibt nur drei Kandidaten.</div>
+  <div class="row top frag" style="margin-top:.5em;font-size:clamp(13px,1.5vw,21px)">
+    <div class="box mid" style="max-width:12em">
+      <div class="bl">Die Luft</div>
+      Je z&auml;her, desto mehr Reibung.
+      <div class="formel" style="margin-top:.2em"><i>F</i><sub>R</sub> ~ &eta;</div>
+      <div class="small">&eta; = Viskosit&auml;t; Luft: 1,81&middot;10<sup>&minus;5</sup> Pa&middot;s</div>
+    </div>
+    <div class="box mid" style="max-width:12em">
+      <div class="bl">Die Geschwindigkeit</div>
+      Doppelt so schnell, doppelt so viel Widerstand.
+      <div class="formel" style="margin-top:.2em"><i>F</i><sub>R</sub> ~ <i>v</i></div>
+      <div class="small">nur bei <em>sehr</em> langsamer Str&ouml;mung</div>
+    </div>
+    <div class="box mid" style="max-width:12em">
+      <div class="bl">Die Gr&ouml;&szlig;e</div>
+      Je gr&ouml;&szlig;er die Kugel, desto mehr Luft muss zur Seite.
+      <div class="formel" style="margin-top:.2em"><i>F</i><sub>R</sub> ~ <i>r</i></div>
+      <div class="small">&uuml;berraschend: <i>r</i>, nicht <i>r</i><sup>2</sup></div>
+    </div>
+  </div>
+  <div class="box ok frag" style="margin-top:.6em">
+    <div class="bl">Probe mit den Einheiten</div>
+    [&eta;]&middot;[<i>r</i>]&middot;[<i>v</i>] = Pa&middot;s &middot; m &middot; <span class="frac"><span class="num">m</span><span class="den">s</span></span>
+    = Pa&middot;m<sup>2</sup> = <span class="gr">N</span> &nbsp;&mdash;&nbsp;
+    das Produkt &eta;&middot;<i>r</i>&middot;<i>v</i> <em>ist</em> schon eine Kraft. Fehlen kann nur noch eine reine Zahl.
+  </div>
+</section>
+
+<!-- 8b Der Zahlenfaktor -->
+<section class="slide">
+  <h2>Der Faktor, den man nicht raten kann</h2>
+  <div class="box acc big">Diese Zahl ist <span class="hl">6&pi;</span>.</div>
+  <div class="formel" style="font-size:clamp(22px,3.6vw,54px);margin:.4em 0">
+    <i>F</i><sub>R</sub> = 6&pi; &middot; &eta; &middot; <i>r</i> &middot; <i>v</i></div>
+  <div class="box mid frag" style="max-width:34em">
+    Sie f&auml;llt aus der Str&ouml;mungsrechnung: der <span class="hl">Navier&ndash;Stokes-Gleichung</span>
+    f&uuml;r sehr langsame Str&ouml;mung, gel&ouml;st von George Stokes 1851.
+    Wir <span class="hl">&uuml;bernehmen</span> sie &ndash; hergeleitet wird sie hier nicht.
+  </div>
+  <div class="box frag" style="margin-top:.5em;max-width:34em">
+    <div class="bl">Wann das Gesetz gilt</div>
+    Kugelf&ouml;rmig &middot; sehr langsam &middot; Luft als gleichm&auml;&szlig;iges Medium.
+    Bei <i>r</i> &asymp; 1 &micro;m ist der letzte Punkt schon grenzwertig &ndash; genau daf&uuml;r gibt es sp&auml;ter
+    die <span class="gr">Cunningham-Korrektur</span>.
+  </div>
+</section>
+
+<!-- 9 Masse aus der Fallzeit -->
 <section class="slide">
   <h2>Schritt 2 &ndash; Die Masse aus der Fallzeit</h2>
-  <div class="box acc big">Feld <span class="hl">aus</span>. Das Tr&ouml;pfchen f&auml;llt &ndash; aber nicht beschleunigt,
-  sondern nach kurzer Zeit mit <span class="hl">konstanter Geschwindigkeit</span>.</div>
+  <div class="box acc big">Beim gleichf&ouml;rmigen Sinken halten sich Reibung und Gewicht die Waage &ndash;
+  und beide kennen wir jetzt als Formel.</div>
+  <div class="box ok frag" style="margin-top:.5em">
+    <div class="formel" style="text-align:center">6&pi;&eta;<i>r v</i> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>&pi;<i>r</i><sup>3</sup>&varrho;<i>g</i></div>
+  </div>
   <div class="row top frag" style="margin-top:.5em">
-    <div class="box mid" style="max-width:21em">
-      <div class="bl">Warum konstant?</div>
-      Die Luftreibung w&auml;chst mit der Geschwindigkeit, bis sie die Gewichtskraft gerade aufhebt.
-      Bei so kleinen, langsamen Kugeln gilt das <span class="hl">Stokes-Gesetz</span>:
-      <div class="formel" style="margin-top:.3em"><i>F</i><sub>R</sub> = 6&pi; &middot; &eta; &middot; <i>r</i> &middot; <i>v</i></div>
+    <div class="box mid" style="max-width:20em">
+      <div class="bl">Was bekannt ist</div>
+      &eta; (Tabelle), &varrho; (&Ouml;l), <i>g</i>, und <i>v</i> aus Strecke durch gestoppte Zeit.
     </div>
-    <div class="box mid" style="max-width:21em">
-      <div class="bl">Was man daraus bekommt</div>
-      <div class="formel" style="margin:.3em 0">6&pi;&eta;<i>r v</i> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>&pi;<i>r</i><sup>3</sup>&varrho;<i>g</i></div>
-      Nur noch <span class="hl">r</span> ist unbekannt &ndash; also nach <i>r</i> aufl&ouml;sen,
-      dann <i>V</i> und <i>m</i> = &varrho; &middot; <i>V</i>.
+    <div class="box mid" style="max-width:20em">
+      <div class="bl">Was &uuml;brig bleibt</div>
+      Nur noch <span class="hl">r</span> &ndash; also nach <i>r</i> aufl&ouml;sen,
+      dann <i>V</i> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>&pi;<i>r</i><sup>3</sup>
+      und <i>m</i> = &varrho; &middot; <i>V</i>.
     </div>
   </div>
   <div class="box ok big frag" style="margin-top:.6em">
