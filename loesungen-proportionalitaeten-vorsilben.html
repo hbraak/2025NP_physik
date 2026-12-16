@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formeln lesen – Vorsilben rechnen · Ausführliche Musterlösung · Physik-LK 12NP</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{renderActions:{addMenu:[0]}}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" async></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#0f172a;color:#e2e8f0;
+       min-height:100vh;overflow-x:hidden;line-height:1.6}
+
+  /* ── Layout ── */
+  .container{max-width:900px;margin:0 auto;padding:1.5rem clamp(1rem,3vw,2rem) 6rem}
+
+  /* ── Header ── */
+  .page-header{text-align:center;padding:2rem 0 1.5rem;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:2rem}
+  .page-header h1{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;color:#fff;margin-bottom:0.3rem}
+  .page-header .sub{font-size:clamp(0.85rem,2vw,1.1rem);color:#8ecae6;font-weight:300}
+
+  /* ── Aufgaben-Karten ── */
+  .task{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+        border-radius:12px;margin-bottom:1.5rem;overflow:hidden}
+  .task-header{padding:0.9rem 1.2rem;cursor:pointer;display:flex;align-items:center;gap:0.8rem;
+               transition:background 0.2s}
+  .task-header:hover{background:rgba(255,255,255,0.05)}
+  .task-header .icon{font-size:1.3rem}
+  .task-header h2{font-size:clamp(0.95rem,2.2vw,1.2rem);font-weight:600;flex:1}
+  .task-header .chevron{font-size:1.2rem;transition:transform 0.3s;color:#64748b}
+  .task.open .task-header .chevron{transform:rotate(90deg)}
+  .task-body{display:none;padding:0 1.2rem 1rem}
+  .task.open .task-body{display:block}
+
+  /* ── Aufgabentext ── */
+  .aufgabe-text{background:rgba(142,202,230,0.08);border-left:4px solid #8ecae6;
+                padding:0.7rem 1rem;border-radius:0 8px 8px 0;margin-bottom:1rem;
+                font-size:clamp(0.85rem,1.8vw,1rem);color:#94a3b8}
+
+  /* ── Teilaufgaben ── */
+  .subtask{margin-bottom:1.2rem}
+  .subtask-label{font-weight:600;color:#8ecae6;font-size:clamp(0.9rem,2vw,1.05rem);margin-bottom:0.4rem}
+
+  /* ── Hilfe-Buttons ── */
+  .hints{display:flex;flex-direction:column;gap:0.4rem}
+  .hint-btn{background:none;border:1px solid rgba(255,183,77,0.3);color:#ffb74d;
+            padding:0.45rem 0.9rem;border-radius:8px;cursor:pointer;text-align:left;
+            font-family:inherit;font-size:clamp(0.8rem,1.6vw,0.92rem);transition:all 0.2s;
+            display:flex;align-items:center;gap:0.5rem}
+  .hint-btn:hover{background:rgba(255,183,77,0.1);border-color:rgba(255,183,77,0.5)}
+  .hint-btn .label{font-weight:500}
+  .hint-btn.revealed{border-color:rgba(255,183,77,0.15);color:#a07030;cursor:default}
+  .hint-btn.revealed:hover{background:none}
+
+  .hint-content{display:none;padding:0.6rem 0.9rem;margin-top:0.2rem;border-radius:8px;
+                font-size:clamp(0.85rem,1.7vw,1rem);animation:fadeIn 0.4s ease}
+  .hint-content.visible{display:block}
+
+  .hint-content.tipp{background:rgba(255,183,77,0.08);border-left:3px solid #ffb74d;color:#ffd699}
+  .hint-content.schritt{background:rgba(142,202,230,0.08);border-left:3px solid #8ecae6}
+  .hint-content.loesung{background:rgba(0,200,120,0.08);border-left:3px solid #00c878}
+  .hint-content.antwort{background:rgba(0,200,120,0.12);border-left:3px solid #00c878;
+                        font-weight:500;font-size:clamp(0.95rem,2vw,1.15rem)}
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── Knobelaufgaben ── */
+  .knobel-badge{display:inline-block;background:rgba(255,100,100,0.15);color:#ff8a8a;
+                padding:0.15rem 0.6rem;border-radius:99px;font-size:0.75rem;font-weight:600;
+                margin-left:0.5rem;vertical-align:middle}
+  .task.knobel{border-color:rgba(255,100,100,0.2)}
+  .task.knobel .task-header h2{color:#ff8a8a}
+
+  /* ── MathJax ── */
+  mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+  mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+
+  /* ── Footer ── */
+  .footer-links{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,42,0.95);
+                backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,0.08);
+                display:flex;justify-content:center;gap:1.5rem;padding:0.6rem;z-index:100}
+  .footer-links a{color:#64748b;text-decoration:none;font-size:0.85rem;transition:color 0.3s}
+  .footer-links a:hover{color:#8ecae6}
+
+  /* ── Alle öffnen/schließen ── */
+  .toggle-all{background:rgba(142,202,230,0.1);border:1px solid rgba(142,202,230,0.3);
+              color:#8ecae6;padding:0.5rem 1.2rem;border-radius:8px;cursor:pointer;
+              font-family:inherit;font-size:0.9rem;margin-bottom:1.5rem;transition:all 0.2s}
+  .toggle-all:hover{background:rgba(142,202,230,0.2)}
+
+  /* ── Mobile ── */
+  @media(max-width:600px){
+    .container{padding:1rem 0.7rem 5rem}
+    .task-header{padding:0.7rem 0.8rem}
+    .task-body{padding:0 0.8rem 0.8rem}
+    .aufgabe-text{padding:0.5rem 0.7rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="page-header">
+  <h1>&#x1F4D0; Formeln lesen &mdash; Vorsilben rechnen</h1>
+  <div class="sub">Ausf&uuml;hrliche Musterl&ouml;sung &middot; gestufte Hilfen: Tipp &rarr; Rechenweg &rarr; L&ouml;sung</div>
+</div>
+
+<button class="toggle-all" onclick="toggleAll()">Alle Aufgaben aufklappen</button>
+
+<!-- ════════════ GRUNDTYPEN ════════════ -->
+<div class="task open" id="a0">
+  <div class="task-header" onclick="toggleTask('a0')">
+    <span class="icon">&#x1F9ED;</span>
+    <h2>Die f&uuml;nf Grundtypen &mdash; worauf man schaut</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Entscheidend ist immer nur: <strong>Wo steht die gesuchte Gr&ouml;&szlig;e in der Formel</strong> &mdash;
+      im Z&auml;hler oder im Nenner, mit welchem Exponenten? Alle anderen Gr&ouml;&szlig;en denkt man sich fest.
+    </div>
+    <div class="subtask">
+      <div class="subtask-label">Lesemuster</div>
+      <div class="hint-content schritt visible">
+        <p>\(y \sim x\) &nbsp;&mdash;&nbsp; <em>proportional</em>: \(x\) steht im Z&auml;hler, Exponent 1. Doppeltes \(x\) &rarr; doppeltes \(y\).</p>
+        <p>\(y \sim \tfrac{1}{x}\) &nbsp;&mdash;&nbsp; <em>antiproportional</em>: \(x\) steht im Nenner, Exponent 1. Doppeltes \(x\) &rarr; halbes \(y\).</p>
+        <p>\(y \sim x^2\) &nbsp;&mdash;&nbsp; <em>quadratisch</em>: Z&auml;hler, Exponent 2. Doppeltes \(x\) &rarr; vierfaches \(y\).</p>
+        <p>\(y \sim \tfrac{1}{x^2}\) &nbsp;&mdash;&nbsp; <em>quadratisch abnehmend</em>: Nenner, Exponent 2. Doppeltes \(x\) &rarr; ein Viertel von \(y\).</p>
+        <p>\(y \sim \sqrt{x}\) &nbsp;&mdash;&nbsp; <em>Wurzel</em>: Exponent \(\tfrac12\). Vierfaches \(x\) &rarr; doppeltes \(y\).</p>
+        <p style="margin-top:0.6rem"><strong>Merksatz f&uuml;r jeden Faktor:</strong> wird \(x\) mit \(k\) multipliziert und gilt \(y \sim x^{n}\),
+        dann wird \(y\) mit \(k^{n}\) multipliziert &mdash; auch f&uuml;r \(n=-1\), \(n=-2\), \(n=\tfrac12\).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 1 ════════════ -->
+<div class="task" id="a1">
+  <div class="task-header" onclick="toggleTask('a1')">
+    <span class="icon">&#x1F50D;</span>
+    <h2>Aufgabe 1: Zuordnen</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Zu jeder Formel den Grundtyp bestimmen. Alle &uuml;brigen Gr&ouml;&szlig;en bleiben fest.
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">a) \(E = \dfrac{U}{d}\) &nbsp;&ndash;&nbsp; \(E\) von \(d\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(d\) steht im Nenner, Exponent 1.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>antiproportional</strong>, \(E \sim \tfrac{1}{d}\).<br>
+        Doppelter Plattenabstand bei gleicher Spannung &rarr; halbe Feldst&auml;rke.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">b) \(C = \varepsilon_0\varepsilon_r\dfrac{A}{d}\) &nbsp;&ndash;&nbsp; \(C\) von \(A\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(A\) steht im Z&auml;hler, Exponent 1.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>proportional</strong>, \(C \sim A\).<br>
+        Doppelte Plattenfl&auml;che &rarr; doppelte Kapazit&auml;t (gleicher Abstand, gleiches Dielektrikum).</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">c) \(F = k\,\dfrac{|Q_1||Q_2|}{r^2}\) &nbsp;&ndash;&nbsp; \(F\) von \(r\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(r\) steht im Nenner, Exponent 2.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>quadratisch abnehmend</strong>, \(F \sim \tfrac{1}{r^2}\).<br>
+        Doppelter Abstand &rarr; nur noch ein Viertel der Kraft; dreifacher Abstand &rarr; ein Neuntel.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">d) \(W = \tfrac{1}{2}CU^2\) &nbsp;&ndash;&nbsp; \(W\) von \(U\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(\tfrac12 C\) ist der feste Vorfaktor; es z&auml;hlt nur \(U^2\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>quadratisch</strong>, \(W \sim U^2\).<br>
+        Doppelte Spannung &rarr; vierfache gespeicherte Energie.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">e) \(\tau = R\,C\) &nbsp;&ndash;&nbsp; \(\tau\) von \(R\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>proportional</strong>, \(\tau \sim R\).<br>
+        Doppelter Widerstand &rarr; doppelte Zeitkonstante, der Kondensator l&auml;dt doppelt so lange.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">f) \(y = \dfrac{U_A}{4U_B d}\,x^2\) &nbsp;&ndash;&nbsp; \(y\) von \(x\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Der ganze Bruch vor \(x^2\) ist hier nur eine Konstante.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>quadratisch</strong>, \(y \sim x^2\).<br>
+        Das ist die Bahngleichung im Querfeld: die Bahn ist eine <em>Parabel</em>.
+        Doppelt so weit in den Kondensator hinein &rarr; vierfache Ablenkung.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">g) \(y = \dfrac{U_A}{4U_B d}\,x^2\) &nbsp;&ndash;&nbsp; \(y\) von \(U_B\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Jetzt ist \(x\) fest; \(U_B\) steht im Nenner, Exponent 1.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>antiproportional</strong>, \(y \sim \tfrac{1}{U_B}\).<br>
+        Doppelte Beschleunigungsspannung &rarr; halbe Ablenkung: schnellere Elektronen sind
+        k&uuml;rzer im Feld und werden weniger abgelenkt.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">h) \(m = \tfrac{4}{3}\pi r^3\varrho\) &nbsp;&ndash;&nbsp; \(m\) von \(r\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>kubisch</strong>, \(m \sim r^3\).<br>
+        Doppelter Radius &rarr; achtfache Masse. Genau das macht beim Millikan-Versuch den Unterschied.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">i) \(v_0 = \sqrt{\dfrac{2eU_B}{m}}\) &nbsp;&ndash;&nbsp; \(v_0\) von \(U_B\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(U_B\) steht unter der Wurzel im Z&auml;hler: Exponent \(\tfrac12\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>Wurzel</strong>, \(v_0 \sim \sqrt{U_B}\).<br>
+        Vierfache Spannung &rarr; nur doppelte Geschwindigkeit. Die <em>Energie</em> w&auml;chst linear,
+        die Geschwindigkeit deshalb nur mit der Wurzel.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">j) \(q = \dfrac{m\,g\,d}{U}\) &nbsp;&ndash;&nbsp; \(q\) von \(U\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort"><strong>antiproportional</strong>, \(q \sim \tfrac{1}{U}\).<br>
+        Schwebebedingung beim Millikan-Versuch: je gr&ouml;&szlig;er die Ladung, desto kleiner die
+        Spannung, die zum Schweben n&ouml;tig ist.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 2 ════════════ -->
+<div class="task" id="a2">
+  <div class="task-header" onclick="toggleTask('a2')">
+    <span class="icon">&#x1F4AC;</span>
+    <h2>Aufgabe 2: Je &hellip;, desto &hellip;</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Drei vollst&auml;ndige S&auml;tze in Worten &mdash; mit der Angabe, <em>was festgehalten wird</em>.
+      Ein Satz ohne diese Angabe ist physikalisch unvollst&auml;ndig.
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Bauplan eines vollst&auml;ndigen Satzes</div>
+      <div class="hint-content schritt visible">
+        &bdquo;Je <em>gr&ouml;&szlig;er/kleiner</em> <strong>&lt;Gr&ouml;&szlig;e 1&gt;</strong>, desto
+        <em>gr&ouml;&szlig;er/kleiner</em> <strong>&lt;Gr&ouml;&szlig;e 2&gt;</strong> &mdash; und zwar
+        <strong>&lt;Art des Zusammenhangs mit Zahlenbeispiel&gt;</strong>, bei gleichem
+        <strong>&lt;festgehaltene Gr&ouml;&szlig;en&gt;</strong>.&ldquo;
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Musters&auml;tze</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">Drei Musters&auml;tze</span></button>
+        <div class="hint-content antwort">
+          <p>&bull; Je gr&ouml;&szlig;er der Abstand \(r\) zweier Punktladungen, desto kleiner die Kraft
+          zwischen ihnen &mdash; und zwar quadratisch: doppelter Abstand bedeutet nur noch ein Viertel
+          der Kraft, bei gleichen Ladungen.</p>
+          <p style="margin-top:0.5rem">&bull; Je gr&ouml;&szlig;er die Spannung am Kondensator, desto gr&ouml;&szlig;er die gespeicherte
+          Energie &mdash; und zwar quadratisch: doppelte Spannung bedeutet vierfache Energie, bei
+          gleicher Kapazit&auml;t.</p>
+          <p style="margin-top:0.5rem">&bull; Je gr&ouml;&szlig;er die Beschleunigungsspannung \(U_B\), desto gr&ouml;&szlig;er die
+          Endgeschwindigkeit der Elektronen &mdash; aber nur mit der Wurzel: vierfache Spannung
+          bedeutet doppelte Geschwindigkeit, bei gleichem Teilchen.</p>
+        </div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x26A0;</span><span class="label">H&auml;ufiger Fehler</span></button>
+        <div class="hint-content tipp">
+          &bdquo;Je gr&ouml;&szlig;er \(U\), desto gr&ouml;&szlig;er \(W\)&ldquo; allein ist zu wenig: es fehlt, <em>wie stark</em>
+          (quadratisch) und <em>unter welcher Bedingung</em> (bei gleichem \(C\)).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 3 ════════════ -->
+<div class="task" id="a3">
+  <div class="task-header" onclick="toggleTask('a3')">
+    <span class="icon">&#x2716;&#xFE0F;</span>
+    <h2>Aufgabe 3: Faktoren</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      \(x\) wird verdoppelt bzw. verdreifacht &mdash; um welchen Faktor &auml;ndert sich \(y\)?
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Rechenregel</div>
+      <div class="hint-content schritt visible">
+        \[ y \sim x^{n} \quad\Longrightarrow\quad y(k\cdot x) = k^{n}\cdot y(x) \]
+        Man setzt also einfach den Faktor \(k\) in die Potenz ein &mdash; nichts anderes passiert hier.
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Ergebnisse</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">Tabelle</span></button>
+        <div class="hint-content antwort">
+          <div style="overflow-x:auto">
+          <table style="border-collapse:collapse;width:100%;font-size:0.95rem">
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.25)">
+              <th style="text-align:left;padding:0.35rem 0.5rem">\(y \sim \dots\)</th>
+              <th style="padding:0.35rem 0.5rem">\(x\)</th><th style="padding:0.35rem 0.5rem">\(\tfrac1x\)</th>
+              <th style="padding:0.35rem 0.5rem">\(x^2\)</th><th style="padding:0.35rem 0.5rem">\(\tfrac{1}{x^2}\)</th>
+              <th style="padding:0.35rem 0.5rem">\(x^3\)</th><th style="padding:0.35rem 0.5rem">\(\sqrt{x}\)</th>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.12)">
+              <td style="padding:0.35rem 0.5rem">doppeltes \(x\)</td>
+              <td style="text-align:center">2</td><td style="text-align:center">\(\tfrac12\)</td>
+              <td style="text-align:center">4</td><td style="text-align:center">\(\tfrac14\)</td>
+              <td style="text-align:center">8</td><td style="text-align:center">\(\sqrt2 \approx 1{,}41\)</td>
+            </tr>
+            <tr>
+              <td style="padding:0.35rem 0.5rem">dreifaches \(x\)</td>
+              <td style="text-align:center">3</td><td style="text-align:center">\(\tfrac13\)</td>
+              <td style="text-align:center">9</td><td style="text-align:center">\(\tfrac19\)</td>
+              <td style="text-align:center">27</td><td style="text-align:center">\(\sqrt3 \approx 1{,}73\)</td>
+            </tr>
+          </table>
+          </div>
+        </div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F9E0;</span><span class="label">Kontrolle im Kopf</span></button>
+        <div class="hint-content tipp">
+          Wurzelspalte gegenpr&uuml;fen: \(1{,}41^2 = 2\) &#10003;, \(1{,}73^2 = 3\) &#10003;.
+          Und \(\tfrac{1}{x^2}\) bei dreifachem \(x\): \(3^{-2} = \tfrac19\) &#10003;.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 4 ════════════ -->
+<div class="task" id="a4">
+  <div class="task-header" onclick="toggleTask('a4')">
+    <span class="icon">&#x1F4C8;</span>
+    <h2>Aufgabe 4: Graphen zuordnen</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Vier Graphen, vier Zusammenh&auml;nge. Die beiden fallenden Kurven unterscheiden sich darin,
+      wie stark sie abfallen.
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Erkennungsmerkmale</div>
+      <div class="hint-content schritt visible">
+        <p>&bull; <strong>Gerade durch den Ursprung</strong> &rarr; proportional. (Eine Gerade, die die
+        \(y\)-Achse <em>nicht</em> im Ursprung schneidet, ist <em>nicht</em> proportional!)</p>
+        <p>&bull; <strong>Nach oben gekr&uuml;mmt, startet flach im Ursprung</strong> &rarr; quadratisch.</p>
+        <p>&bull; <strong>F&auml;llt und schmiegt sich an beide Achsen</strong> &rarr; Hyperbel, also \(\tfrac1x\) oder \(\tfrac{1}{x^2}\).</p>
+        <p>&bull; Unterscheiden: einen Wert ablesen, \(x\) verdoppeln, wieder ablesen &mdash;
+        halbiert \(\Rightarrow \tfrac1x\), geviertelt \(\Rightarrow \tfrac{1}{x^2}\).</p>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">Zuordnung</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">
+          (1) <strong>proportional</strong> &nbsp;&middot;&nbsp; (2) <strong>quadratisch</strong> &nbsp;&middot;&nbsp;
+          (3) <strong>antiproportional</strong> &nbsp;&middot;&nbsp; (4) <strong>quadratisch abnehmend</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 5 ════════════ -->
+<div class="task" id="a5">
+  <div class="task-header" onclick="toggleTask('a5')">
+    <span class="icon">&#x1F524;</span>
+    <h2>Aufgabe 5: Die Vorsilben</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="subtask">
+      <div class="subtask-label">Vollst&auml;ndige Tabelle</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">
+          <div style="overflow-x:auto">
+          <table style="border-collapse:collapse;width:100%;font-size:0.95rem">
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.25)">
+              <th style="text-align:left;padding:0.3rem 0.4rem">Vorsilbe</th>
+              <td style="text-align:center">Piko</td><td style="text-align:center">Nano</td>
+              <td style="text-align:center">Mikro</td><td style="text-align:center">Milli</td>
+              <td style="text-align:center">Zenti</td><td style="text-align:center">&ndash;</td>
+              <td style="text-align:center">Kilo</td><td style="text-align:center">Mega</td>
+              <td style="text-align:center">Giga</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.12)">
+              <th style="text-align:left;padding:0.3rem 0.4rem">Zeichen</th>
+              <td style="text-align:center">p</td><td style="text-align:center">n</td>
+              <td style="text-align:center">\(\mu\)</td><td style="text-align:center">m</td>
+              <td style="text-align:center">c</td><td style="text-align:center">&ndash;</td>
+              <td style="text-align:center">k</td><td style="text-align:center">M</td>
+              <td style="text-align:center">G</td>
+            </tr>
+            <tr>
+              <th style="text-align:left;padding:0.3rem 0.4rem">Zehnerpotenz</th>
+              <td style="text-align:center">\(10^{-12}\)</td><td style="text-align:center">\(10^{-9}\)</td>
+              <td style="text-align:center">\(10^{-6}\)</td><td style="text-align:center">\(10^{-3}\)</td>
+              <td style="text-align:center">\(10^{-2}\)</td><td style="text-align:center">\(10^{0}\)</td>
+              <td style="text-align:center">\(10^{3}\)</td><td style="text-align:center">\(10^{6}\)</td>
+              <td style="text-align:center">\(10^{9}\)</td>
+            </tr>
+          </table>
+          </div>
+        </div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F9E0;</span><span class="label">Merkhilfe</span></button>
+        <div class="hint-content tipp">
+          Von Milli abw&auml;rts geht es in Dreierschritten: m (\(-3\)), \(\mu\) (\(-6\)), n (\(-9\)), p (\(-12\)).
+          <strong>Zenti f&auml;llt aus der Reihe</strong> (\(10^{-2}\)) &mdash; und genau deshalb geht bei
+          \(\text{cm}^2\) und \(\text{cm}^3\) so oft etwas schief.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 6 ════════════ -->
+<div class="task" id="a6">
+  <div class="task-header" onclick="toggleTask('a6')">
+    <span class="icon">&#x1F522;</span>
+    <h2>Aufgabe 6: Umrechnen in SI-Einheiten</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Grundregel: Vorsilbe durch ihre Zehnerpotenz ersetzen, dann Potenzgesetze anwenden.
+      Bei Fl&auml;chen und Volumina wird die Vorsilbe <strong>mitpotenziert</strong>.
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">a) \(A = 150\;\text{cm}^2\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\(\text{cm}^2 = (10^{-2}\,\text{m})^2\) &mdash; nicht \(10^{-2}\,\text{m}^2\)!</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[150\,\text{cm}^2 = 150\cdot(10^{-2}\,\text{m})^2 = 150\cdot 10^{-4}\,\text{m}^2\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[A = 1{,}50\cdot 10^{-2}\,\text{m}^2\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">b) \(d = 0{,}50\;\text{mm}\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[0{,}50\,\text{mm} = 0{,}50\cdot 10^{-3}\,\text{m} = 5{,}0\cdot 10^{-4}\,\text{m}\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[d = 5{,}0\cdot 10^{-4}\,\text{m}\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">c) \(r = 0{,}80\;\mu\text{m}\) &nbsp;(und \(r^3\))</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">
+          \[r = 0{,}80\cdot 10^{-6}\,\text{m} = 8{,}0\cdot 10^{-7}\,\text{m}\]
+          \[r^3 = (8{,}0)^3\cdot(10^{-7})^3\,\text{m}^3 = 512\cdot 10^{-21}\,\text{m}^3\]
+        </div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[r = 8{,}0\cdot 10^{-7}\,\text{m},\qquad r^3 = 5{,}12\cdot 10^{-19}\,\text{m}^3\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">d) \(E = \dfrac{340\;\text{V}}{6{,}0\;\text{mm}}\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Erst den Nenner in Meter umrechnen, dann dividieren.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[E = \frac{340\,\text{V}}{6{,}0\cdot 10^{-3}\,\text{m}} = \frac{340}{6{,}0}\cdot 10^{3}\,\frac{\text{V}}{\text{m}}\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[E = 5{,}67\cdot 10^{4}\;\frac{\text{V}}{\text{m}}\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">e) \(E_{\max} = 60\;\dfrac{\text{kV}}{\text{mm}}\) &nbsp;(Durchschlagsfeldst&auml;rke Luft)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Z&auml;hler und Nenner haben <em>beide</em> eine Vorsilbe &mdash; beide ersetzen.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[E_{\max} = \frac{60\cdot 10^{3}\,\text{V}}{10^{-3}\,\text{m}} = 60\cdot 10^{3-(-3)}\,\frac{\text{V}}{\text{m}} = 60\cdot 10^{6}\,\frac{\text{V}}{\text{m}}\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[E_{\max} = 6{,}0\cdot 10^{7}\;\frac{\text{V}}{\text{m}}\]
+        Oberhalb dieser Feldst&auml;rke schl&auml;gt in trockener Luft ein Funke durch.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">f) \(\tau = 2{,}2\;\text{M}\Omega \cdot 1{,}20\;\text{nF}\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[\tau = 2{,}2\cdot 10^{6}\,\Omega \cdot 1{,}20\cdot 10^{-9}\,\text{F} = 2{,}64\cdot 10^{-3}\,\text{s}\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\tau = 2{,}64\;\text{ms}\]
+        Nach etwa \(5\tau \approx 13\;\text{ms}\) ist der Kondensator praktisch voll geladen.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">g) \(s = 2{,}97\cdot 10^{7}\;\tfrac{\text{m}}{\text{s}} \cdot 2{,}0\;\text{ns}\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">\[s = 2{,}97\cdot 10^{7}\cdot 2{,}0\cdot 10^{-9}\;\text{m} = 5{,}94\cdot 10^{-2}\,\text{m}\]</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[s \approx 5{,}9\cdot 10^{-2}\,\text{m} = 5{,}9\;\text{cm}\]
+        So weit fliegt ein Elektron mit rund 10&nbsp;% der Lichtgeschwindigkeit in 2&nbsp;ns &mdash;
+        ungef&auml;hr die L&auml;nge eines Ablenkkondensators.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">h) \(\dfrac{1{,}63\cdot 10^{-19}\,\text{C}}{1{,}602\cdot 10^{-19}\,\text{C}}\)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Die Zehnerpotenzen k&uuml;rzen sich, und Coulomb gegen Coulomb auch.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\frac{1{,}63}{1{,}602} = 1{,}02 \quad\text{(Zahlenwert ohne Einheit)}\]
+        Genau diese Rechnung steht beim Millikan-Versuch hinter der Frage, wie viele
+        Elementarladungen ein Tr&ouml;pfchen tr&auml;gt &mdash; hier offenbar eine einzige.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ AUFGABE 7 ════════════ -->
+<div class="task" id="a7">
+  <div class="task-header" onclick="toggleTask('a7')">
+    <span class="icon">&#x2696;&#xFE0F;</span>
+    <h2>Aufgabe 7: Einheiten k&uuml;rzen</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Zeigen, dass die Einheit stimmt &mdash; jeder Schritt aufgeschrieben.
+      N&uuml;tzliche Umschreibungen: \(1\,\text{V} = 1\,\tfrac{\text{J}}{\text{C}}\),
+      \(1\,\text{F} = 1\,\tfrac{\text{C}}{\text{V}}\), \(1\,\Omega = 1\,\tfrac{\text{V}}{\text{A}}\),
+      \(1\,\text{C} = 1\,\text{A}\,\text{s}\), \(1\,\text{J} = 1\,\text{N}\,\text{m} = 1\,\tfrac{\text{kg}\,\text{m}^2}{\text{s}^2}\).
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">a) \(F = k\,\dfrac{|Q_1||Q_2|}{r^2}\) &rarr; Newton?</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\([k] = \tfrac{\text{N}\,\text{m}^2}{\text{C}^2}\) &mdash; die Konstante bringt die Einheit schon mit.</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\frac{\text{N}\,\text{m}^2}{\text{C}^2}\cdot\frac{\text{C}^2}{\text{m}^2} = \text{N}\;\checkmark\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">b) \(\tau = R\,C\) &rarr; Sekunde?</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\Omega\cdot\text{F} = \frac{\text{V}}{\text{A}}\cdot\frac{\text{C}}{\text{V}} = \frac{\text{C}}{\text{A}} = \frac{\text{A}\,\text{s}}{\text{A}} = \text{s}\;\checkmark\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">c) \(F = q\,\dfrac{U}{d}\) &rarr; Newton?</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\text{C}\cdot\frac{\text{V}}{\text{m}} = \frac{\text{C}\,\text{V}}{\text{m}} = \frac{\text{J}}{\text{m}} = \frac{\text{N}\,\text{m}}{\text{m}} = \text{N}\;\checkmark\]
+        Schl&uuml;sselschritt: \(\text{C}\cdot\text{V} = \text{J}\), denn \(W = q\,U\).</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">d) \(C = \varepsilon_0\dfrac{A}{d}\) &rarr; Farad?</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">\([\varepsilon_0] = \tfrac{\text{A}\,\text{s}}{\text{V}\,\text{m}}\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\frac{\text{A}\,\text{s}}{\text{V}\,\text{m}}\cdot\frac{\text{m}^2}{\text{m}} = \frac{\text{A}\,\text{s}}{\text{V}} = \frac{\text{C}}{\text{V}} = \text{F}\;\checkmark\]</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">e) \(v_0 = \sqrt{\dfrac{2eU_B}{m}}\) &rarr; m/s?</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">Unter der Wurzel steht Energie durch Masse: \(\tfrac{\text{C}\,\text{V}}{\text{kg}} = \tfrac{\text{J}}{\text{kg}}\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[\sqrt{\frac{\text{C}\,\text{V}}{\text{kg}}} = \sqrt{\frac{\text{J}}{\text{kg}}} = \sqrt{\frac{\text{kg}\,\text{m}^2/\text{s}^2}{\text{kg}}} = \sqrt{\frac{\text{m}^2}{\text{s}^2}} = \frac{\text{m}}{\text{s}}\;\checkmark\]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ZUSATZ ════════════ -->
+<div class="task knobel" id="az">
+  <div class="task-header" onclick="toggleTask('az')">
+    <span class="icon">&#x2B50;</span>
+    <h2>Zusatz: &Ouml;ltr&ouml;pfchen<span class="knobel-badge">beides zusammen</span></h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="aufgabe-text">
+      Kugelf&ouml;rmiges &Ouml;ltr&ouml;pfchen, \(r = 0{,}80\;\mu\text{m}\), \(\varrho = 874\;\tfrac{\text{kg}}{\text{m}^3}\).
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">a) Masse des Tr&ouml;pfchens</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">Erst \(V = \tfrac43\pi r^3\) mit \(r\) <em>in Metern</em>, dann \(m = \varrho\,V\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4DD;</span><span class="label">Rechenweg</span></button>
+        <div class="hint-content schritt">
+          \[V = \tfrac43\pi\,(8{,}0\cdot 10^{-7}\,\text{m})^3 = \tfrac43\pi\cdot 5{,}12\cdot 10^{-19}\,\text{m}^3\]
+          \[m = \varrho\,V = 874\,\tfrac{\text{kg}}{\text{m}^3}\cdot 2{,}14\cdot 10^{-18}\,\text{m}^3\]
+        </div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">
+          \[V = 2{,}14\cdot 10^{-18}\,\text{m}^3,\qquad m = 1{,}87\cdot 10^{-15}\,\text{kg}\]
+          Das sind etwa zwei Billionstel Gramm &mdash; die Gewichtskraft betr&auml;gt nur
+          \(m g \approx 1{,}8\cdot 10^{-14}\,\text{N}\).
+        </div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">b) Doppelter Radius &mdash; um welchen Faktor schwerer? (ohne zu rechnen)</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\(m \sim r^3\), also Faktor \(2^3 = \mathbf{8}\).<br>
+        Genau die Denkweise aus Teil 1 &mdash; kein Taschenrechner n&ouml;tig.</div>
+      </div>
+    </div>
+
+    <div class="subtask">
+      <div class="subtask-label">c) Radius f&uuml;r ein Achtel der Masse</div>
+      <div class="hints">
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x1F4A1;</span><span class="label">Tipp</span></button>
+        <div class="hint-content tipp">R&uuml;ckw&auml;rts: Aus \(k^3 = \tfrac18\) folgt \(k = \sqrt[3]{\tfrac18}\).</div>
+        <button class="hint-btn" onclick="reveal(this)"><span>&#x2705;</span><span class="label">L&ouml;sung</span></button>
+        <div class="hint-content antwort">\[k = \sqrt[3]{\tfrac18} = \tfrac12 \quad\Rightarrow\quad r = 0{,}40\;\mu\text{m}\]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ KLAUSURBEZUG ════════════ -->
+<div class="task" id="ak">
+  <div class="task-header" onclick="toggleTask('ak')">
+    <span class="icon">&#x1F3AF;</span>
+    <h2>Wo das in der Klausur auftaucht</h2>
+    <span class="chevron">&#9656;</span>
+  </div>
+  <div class="task-body">
+    <div class="hint-content schritt visible">
+      <p>&bull; <strong>Begr&uuml;ndungsaufgaben</strong> der Form &bdquo;Wie &auml;ndert sich &hellip;, wenn &hellip; verdoppelt wird?&ldquo;
+      werden ohne Zahlen gel&ouml;st &mdash; allein &uuml;ber den Exponenten.</p>
+      <p>&bull; <strong>Einheitenkontrolle</strong> am Ende jeder Rechnung: kommt nicht die erwartete Einheit heraus,
+      steckt der Fehler fast immer in einer vergessenen Vorsilbe.</p>
+      <p>&bull; <strong>Klassiker der Fehlerquellen:</strong> \(\text{cm}^2\) und \(\text{cm}^3\) (Vorsilbe mitpotenzieren),
+      mm im Nenner einer Feldst&auml;rke, nF und \(\mu\)F beim \(RC\)-Glied, \(\mu\)m beim &Ouml;ltr&ouml;pfchen.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer-links">
+  <a href="AB_Proportionalitaeten_Vorsilben.pdf">&#x1F4C4; Arbeitsblatt</a>
+  <a href="lernliste-q2-efeld.html">&#x1F4CB; Lernliste Q2</a>
+  <a href="index.html">&#x1F4DA; &Uuml;bersicht</a>
+</div>
+
+<script>
+function toggleTask(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function toggleAll() {
+  const tasks = document.querySelectorAll('.task');
+  const allOpen = [...tasks].every(t => t.classList.contains('open'));
+  tasks.forEach(t => allOpen ? t.classList.remove('open') : t.classList.add('open'));
+  document.querySelector('.toggle-all').textContent =
+    allOpen ? 'Alle Aufgaben aufklappen' : 'Alle Aufgaben zuklappen';
+}
+function reveal(btn) {
+  if (btn.classList.contains('revealed')) return;
+  btn.classList.add('revealed');
+  const content = btn.nextElementSibling;
+  content.classList.add('visible');
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([content]);
+}
+</script>
+
+<!-- legal-links --><footer style="text-align:center;margin-top:2rem;padding:1.5rem 1rem;font-size:0.8rem;color:#888"><a href="impressum.html">Impressum</a> &nbsp;&middot;&nbsp; <a href="datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>
